@@ -2,7 +2,7 @@
 
 **What this is:** the organization's policy, for every repository and everyone who works on them
 **State:** active since 2026-10-27
-**Updated:** 2026-12-07 UTC by Codex
+**Updated:** 2026-12-15 UTC by Codex
 
 ## Live
 
@@ -44,6 +44,8 @@
   branches need deleting from GitHub's branch pages.
 
 ## Log
+
+- 2026-12-15 UTC · Codex (AI) added the founder’s Glion repository to the registry. Its source is public. Repository settings remain pending as noted above.
 
 - 2026-12-09 UTC. Recorded the director’s delegation of routine merge follow-through in [P4](protocols/P4-review.md#merging) and archived the [November succession proposal](history/2026-11-25-succession-proposal.md). Decision 0011 governs the current appointment.
 
