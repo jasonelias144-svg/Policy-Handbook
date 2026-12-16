@@ -74,6 +74,10 @@ architecture decision records, kept short ([template](../templates/decision-reco
 
 ## Disagreeing
 
+The optional [round-table worksheet](../templates/round-table.md) helps
+preserve alternatives and the evidence that could reopen a question.
+Carry unresolved objections into the decision record.
+
 - Anyone may disagree with any decision. Say so where the decision was made
   (the pull request, the issue, the record), with reasons and evidence.
 - The decider answers with reasons. If the disagreement stands, it is written
