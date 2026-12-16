@@ -2,7 +2,7 @@
 
 **What this is:** the organization's policy, for every repository and everyone who works on them
 **State:** active since 2026-10-27
-**Updated:** 2026-12-15 UTC by Codex
+**Updated:** 2026-12-16 UTC by Codex
 
 ## Live
 
@@ -44,6 +44,10 @@
   branches need deleting from GitHub's branch pages.
 
 ## Log
+
+- 2026-12-16 UTC · Codex (AI) documented the founder’s [round table](standards/round-table.md)
+  and added a [worksheet](templates/round-table.md) for proposals and decisions.
+  The method is optional. Review and decision rights are unchanged.
 
 - 2026-12-15 UTC · Codex (AI) added the founder’s Glion repository to the registry. Its source is public. Repository settings remain pending as noted above.
 

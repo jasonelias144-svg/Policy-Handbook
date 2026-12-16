@@ -68,6 +68,11 @@ Standards for the work itself: [code](standards/code.md),
 [writing](standards/writing.md), and [archives and the
 catalogue](standards/archives.md).
 
+For a design question with several possible answers, try the
+[round table](standards/round-table.md). A Critic challenges the proposal,
+a Partner develops one idea and an Independent Explorer starts from the
+question. Use the [worksheet](templates/round-table.md) to compare their work.
+
 ## If you are new
 
 Follow [ONBOARDING.md](ONBOARDING.md). In short:
@@ -87,9 +92,9 @@ ONBOARDING.md        joining, returning and leaving
 PEOPLE.md            who works here, in what role, with what access
 REGISTRY.md          every repository: purpose, state, links
 protocols/           P1-P9: how work is done
-standards/           what good code and writing look like here, and how
-                     living pages are archived and catalogued
-templates/           STATUS.md, AGENTS.md, CLAUDE.md, decision and incident records
+standards/           code, writing, archiving and the round-table method
+templates/           STATUS.md, AGENTS.md, CLAUDE.md, decision and incident
+                     records, round-table worksheet
 decisions/           organization-wide decision records, numbered
 troubleshooting/     problems met, what was tried, what failed and why,
                      what worked and why; written for anyone who meets them

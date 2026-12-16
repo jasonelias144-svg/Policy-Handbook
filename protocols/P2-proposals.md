@@ -37,6 +37,11 @@ Before designing or building anything new:
 
 ## Experiments
 
+If a proposal has become the only answer in view, try a
+[round table](../standards/round-table.md#map-of-a-round). Give an Independent
+Explorer the problem and constraints before sharing the preferred design.
+Compare the first drafts against the same baseline.
+
 - **Anyone may build a prototype on a branch, without asking.** Name it
   `try/<topic>` ([P3](P3-changes.md#branches)).
 - A prototype is not a promise. It reaches `main` only through P3 and P4, and
