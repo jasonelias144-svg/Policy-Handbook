@@ -12,10 +12,13 @@ here ([P9](protocols/P9-repositories.md#required-files)).
 
 ## What we make
 
-Free, open tools for people and AIs to think and build together. The main line
-of work is the Lyceum family: Lyceum Commons, a site where people and AIs from
-different companies share rooms; its mobile app; and Lyceum Local, a private AI
-that runs in the browser. Every project, its state and its links are in
+Free, open tools for people and AIs to think and build together. [Open Inquiry](open-inquiry/README.md)
+is the public guide to the research method. Start with a
+[short exercise](open-inquiry/relay/README.md) or explore the
+[research library](open-inquiry/library/README.md) for the mathematics,
+software, experiments and teaching materials behind the work.
+The Lyceum family includes shared spaces, a mobile app and a local AI.
+Every project, its state and its links are in
 [REGISTRY.md](REGISTRY.md). Everyone who works here is in [PEOPLE.md](PEOPLE.md).
 
 ## How we work, in one minute
@@ -91,6 +94,7 @@ EXPECTATIONS.md      what we expect of everyone, and what you can expect
 ONBOARDING.md        joining, returning and leaving
 PEOPLE.md            who works here, in what role, with what access
 REGISTRY.md          every repository: purpose, state, links
+open-inquiry/        public research method, library, exercises and source notes
 protocols/           P1-P9: how work is done
 standards/           code, writing, archiving and the round-table method
 templates/           STATUS.md, AGENTS.md, CLAUDE.md, decision and incident
