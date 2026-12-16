@@ -176,6 +176,13 @@ Use the existing [decision record](../templates/decision-record.md) for a
 lasting decision and link the worksheet as evidence. A later round gets its
 own note. An earlier record can remain useful even after a choice changes.
 
+## Teach the method
+
+[Open Inquiry](../open-inquiry/README.md) keeps the wider method and the
+[teaching exercise](../open-inquiry/relay/README.md). Give a new participant
+only the first question. A useful return includes a changed condition and
+an explanation of why the original result still holds or fails.
+
 ## Related methods
 
 [1-2-4-All](https://www.liberatingstructures.com/1-2-4-all) gives people

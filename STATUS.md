@@ -8,7 +8,7 @@
 
 - Where: https://github.com/jasonelias144-svg/policy-handbook
 - Version: first version
-- Last check: 2026-10-27, `tools/check_links.py`: 0 problems
+- Last check: 2026-12-16, local links, Open Inquiry inventory and starter kit
 
 ## Now
 
@@ -44,6 +44,12 @@
   branches need deleting from GitHub's branch pages.
 
 ## Log
+
+- 2026-12-16 UTC · Codex (AI) prepared [Open Inquiry](open-inquiry/README.md)
+  for public use at the founder’s request. The [edition record](open-inquiry/RELEASE.md)
+  accounts for six private trees, preserves existing access controls and
+  describes the checks and limits. The [short exercise](open-inquiry/relay/README.md)
+  gives readers a way to test the method and send a new problem onward.
 
 - 2026-12-16 UTC · Codex (AI) added [a first application](standards/round-table.md#what-the-explorer-added)
   of the method. A separate Explorer proposed a paired test. The executable

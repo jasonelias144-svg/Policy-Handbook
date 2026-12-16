@@ -3,6 +3,8 @@
 Usage: python3 tools/check_links.py   (from the repository root; exits 1 on problems)
 """
 import glob
+import hashlib
+from functools import lru_cache
 import os
 import re
 import sys
@@ -22,20 +24,50 @@ def text(path):
         return FENCE.sub("", handle.read())
 
 
+NAMED = re.compile(r"""<a\s+(?:name|id)=["']([^"']+)["']""", re.I)
+INLINE_MATH = re.compile(r"\\\([^\n]*?\\\)|(?<![\w\\])\$(?=\S)[^$\n]*?(?<=\S)\$(?!\w)")
+# Pages counted with pdfinfo. Bind the count to the exact reader edition.
+BOOK_PAGES = {"3e5e16f5940a1e92170330934db7e40b75555bc6de6840a436ab14de507b657d": 1123}
+
+
+def destinations(body):
+    return {slug(h) for h in HEADING.findall(body)} | set(NAMED.findall(body))
+
+
+def links(body):
+    # Function application in TeX can look like a Markdown link.
+    return LINK.findall(INLINE_MATH.sub("", body))
+
+
+@lru_cache(maxsize=32)
+def pdf_count(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(block)
+    return BOOK_PAGES.get(digest.hexdigest(), 0)
+
+
+def has_anchor(target, anchor, anchors):
+    if target.lower().endswith(".pdf") and re.fullmatch(r"page=[1-9][0-9]{0,6}", anchor):
+        return int(anchor[5:]) <= pdf_count(target)
+    return anchor in anchors.get(target, set())
+
+
 def main():
     files = sorted(set(glob.glob("**/*.md", recursive=True) + glob.glob(".github/**/*.md", recursive=True)))
-    anchors = {os.path.normpath(f): {slug(h) for h in HEADING.findall(text(f))} for f in files}
+    anchors = {os.path.normpath(f): destinations(text(f)) for f in files}
     problems = []
     for f in files:
-        for url in LINK.findall(text(f)):
+        for url in links(text(f)):
             if url.startswith(("http://", "https://", "mailto:")):
                 continue
             path, _, anchor = url.partition("#")
             target = os.path.normpath(os.path.join(os.path.dirname(f), path)) if path else os.path.normpath(f)
             if not os.path.exists(target):
                 problems.append(f"{f}: missing target {url}")
-            elif anchor and anchor not in anchors.get(target, set()):
-                problems.append(f"{f}: no heading for #{anchor} in {target}")
+            elif anchor and not has_anchor(target, anchor, anchors):
+                problems.append(f"{f}: missing destination #{anchor} in {target}")
     for problem in problems:
         print(problem)
     print(f"checked {len(files)} files, {len(problems)} problems")
@@ -43,4 +75,10 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    result = main()
+    # The handbook CI runs this command from a Git checkout. Source ZIPs
+    # can still use the link checks and verify SHA256SUMS separately.
+    if os.path.exists(".git"):
+        from inquiry import check
+        check()
+    sys.exit(result)
