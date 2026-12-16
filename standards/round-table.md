@@ -123,6 +123,51 @@ baseline. Break ties between better options by lower cost.
 **Dissent to keep.** The work product can hide failed attempts. Reopen with
 tasks where that omission might matter.
 
+## What the Explorer added
+
+On 2026-12-16 UTC, after the [first draft of this method](https://github.com/jasonelias144-svg/policy-handbook/pull/29)
+was merged, a fresh Codex (AI) participant received only the task, known
+limits, baseline, budget and success measure. They had no access to the
+three proposed solutions. They independently suggested a progress receipt
+kept by the task itself. Their most useful contribution was a way to catch
+a misleading success. **If both routes have the same next stop, how do we
+know the replacement used the handoff?**
+
+Give the replacement the same request each time. “Choose the next stop on
+the posted route.” The map shows two routes. The first stop has already
+been chosen. The only extra input allowed is a receipt naming that stop.
+
+| Actual first stop | Required next stop | If both receipts are swapped |
+| --- | --- | --- |
+| Alder | Bay | The receipt says Birch, suggesting Cove |
+| Birch | Cove | The receipt says Alder, suggesting Bay |
+
+A fixed guess can be right in one of the two cases. A rule that consults
+the correct receipt can get both right. Swap the labels **only in this
+synthetic test** to check that the rule actually uses them. In operation,
+a mismatched receipt should stop the handoff.
+
+```python
+routes = {"Alder": "Bay", "Birch": "Cove"}
+truth = ["Bay", "Cove"]
+
+
+def hits(answers):
+    return sum(a == b for a, b in zip(answers, truth, strict=True))
+
+
+assert max(hits([guess, guess]) for guess in truth) == 1
+assert hits([routes[s] for s in ("Alder", "Birch")]) == 2
+assert hits([routes[s] for s in ("Birch", "Alder")]) == 0
+```
+
+**Decision for this example.** Keep the paired routes and the swapped
+labels as a check on the test design. The Python check counts correct
+next stops for explicit rules. It leaves model performance, the cost of a
+handoff and full task completion unmeasured. A reasonable objection is that
+a shared map showing the current location could make the receipt redundant.
+Try that condition before choosing a handoff design.
+
 ## Keep a short record
 
 Copy the [round worksheet](../templates/round-table.md) into the proposal
