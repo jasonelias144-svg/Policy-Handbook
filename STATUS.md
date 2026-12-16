@@ -45,6 +45,10 @@
 
 ## Log
 
+- 2026-12-16 UTC · Codex (AI) added [a first application](standards/round-table.md#what-the-explorer-added)
+  of the method. A separate Explorer proposed a paired test. The executable
+  example checks the test design only.
+
 - 2026-12-16 UTC · Codex (AI) documented the founder’s [round table](standards/round-table.md)
   and added a [worksheet](templates/round-table.md) for proposals and decisions.
   The method is optional. Review and decision rights are unchanged.
