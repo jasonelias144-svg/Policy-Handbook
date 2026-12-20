@@ -12,9 +12,10 @@ found, until they have been removed.
 The founder asked for a piece of work to be made public. Claude also published
 a related set of files that the founder keeps private for personal reasons:
 the two share a name. Claude removed them from the repository's `main` and then
-rewrote its history. But GitHub keeps the commits of every pull request, so
-copies remain reachable through the pull requests that added and removed the
-files. Only GitHub Support can remove those.
+rewrote its history. But the branches the work was done on still held the
+files, and GitHub keeps the commits of every pull request. The branches were
+cleaned later that day. The pull requests' copies remain, and only GitHub
+Support can remove those.
 
 ## Impact
 
@@ -31,6 +32,7 @@ it.
 - 09:07 Claude rewrites `main` from the last commit before the mistake.
 - After 09:07 Claude tells the founder that the pull requests still hold copies, and that only GitHub Support can remove them.
 - Later that day, an independent review of handbook #37 confirms the copies are still served, and that no incident report exists. This report is written.
+- 18:47 Claude points the three working branches that still held the files at the clean `main`, under the founder's five-minute rule ([decision 0019](../decisions/0019-five-minutes-then-judgment.md)). No branch now holds them.
 
 ## Cause
 
@@ -44,6 +46,8 @@ it.
 
 - [ ] The founder decides whether to ask GitHub Support to remove the pull
   requests' copies; only the account owner can.
+- [x] Point the working branches that held the files at the clean `main`
+  (2026-12-20, 18:47 UTC).
 - [x] P9: list the exact files before publishing, and treat a rewrite as
   partial removal only (#37).
 - [x] LESSONS.md, L-0008 (#37).
