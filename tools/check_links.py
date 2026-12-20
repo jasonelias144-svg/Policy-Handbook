@@ -75,10 +75,4 @@ def main():
 
 
 if __name__ == "__main__":
-    result = main()
-    # The handbook CI runs this command from a Git checkout. Source ZIPs
-    # can still use the link checks and verify SHA256SUMS separately.
-    if os.path.exists(".git"):
-        from inquiry import check
-        check()
-    sys.exit(result)
+    sys.exit(main())

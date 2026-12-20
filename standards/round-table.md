@@ -178,8 +178,8 @@ own note. An earlier record can remain useful even after a choice changes.
 
 ## Teach the method
 
-[Open Inquiry](../open-inquiry/README.md) keeps the wider method and the
-[teaching exercise](../open-inquiry/relay/README.md). Give a new participant
+[Open Inquiry](https://github.com/jasonelias144-svg/Open-Inquiry) keeps the wider method and the
+[teaching exercise](https://github.com/jasonelias144-svg/Open-Inquiry/blob/main/relay/README.md). Give a new participant
 only the first question. A useful return includes a changed condition and
 an explanation of why the original result still holds or fails.
 

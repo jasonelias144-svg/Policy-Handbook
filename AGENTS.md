@@ -20,11 +20,11 @@ See [GOVERNANCE.md](GOVERNANCE.md#changing-this-handbook).
 ## This repository
 
 - **What it is:** the organization's policy, for every repository on the account
-- **Run:** read the handbook as Markdown. Each [Open Inquiry guide](open-inquiry/library/README.md) describes its own exercises.
-- **Test:** CI runs `python3 tools/check_links.py` for local links, the public inventory and starter kit. Also run `python3 -B tools/test_check_links.py`.
+- **Run:** read the handbook as Markdown. Each [Open Inquiry guide](https://github.com/jasonelias144-svg/Open-Inquiry/blob/main/library/README.md) describes its own exercises.
+- **Test:** CI runs `python3 tools/check_links.py` for local links. Also run `python3 -B tools/test_check_links.py`.
 - **Merge method:** squash
 - **Release:** merging to `main` publishes it. When `CONTRIBUTING.md`, `SECURITY.md` or the templates in `.github/` change, update the copies in every repository (P9)
-- **Data:** [Open Inquiry](open-inquiry/RELEASE.md) contains reviewed public copies and examples. Follow its release instructions when changing the library or any source of the starter ZIP. Keep private working records outside this checkout.
+- **Data:** none. Open Inquiry, with its public copies and examples, has its own repository ([decision 0017](decisions/0017-open-inquiry-is-the-public-record.md)); follow its release instructions there.
 
 ## Rules specific to this repository
 

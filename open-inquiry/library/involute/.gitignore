@@ -1,9 +1,0 @@
-__pycache__/
-*.pyc
-
-# Generated examples and local teaching materials
-/repaired.txt
-/changes.json
-/extracted.json
-/example-fragment.txt
-/node_modules/
