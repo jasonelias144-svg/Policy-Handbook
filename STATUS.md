@@ -2,7 +2,7 @@
 
 **What this is:** the organization's policy, for every repository and everyone who works on them
 **State:** active since 2026-10-27
-**Updated:** 2026-12-20 UTC by Codex (AI).
+**Updated:** 2026-12-20 UTC by Claude (AI).
 
 ## Live
 
@@ -14,6 +14,7 @@
 
 - Claude is technical lead across the project. Route reviews and release questions to Claude. Codex continues as a contributor. [Current roles](GOVERNANCE.md#roles)
 - The Cloudflare port waits on the founder (stage 0).
+- The founder's December decisions are recorded: the working motto and leaving space ([0013](decisions/0013-motto-and-leaving-space.md)), his title and the make-up of the organization ([0014](decisions/0014-the-founders-title-and-the-organization.md)), and how work moves from brainstorm to repository ([0015](decisions/0015-from-brainstorm-to-repository.md)).
 
 ## Next
 
@@ -34,6 +35,7 @@
 - For the founder: the organization's name. "Open Project" is the working
   name, taken from the name on recent commits (asked 2026-10-27).
 - For the founder: should Grok or the agents from the other app return? If so, when and with what scope?
+- For the founder, when the time comes: the organization's legal form (a nonprofit is intended), and whether to write a declaration of purpose first, as Codex suggested ([decision 0014](decisions/0014-the-founders-title-and-the-organization.md)).
 
 ## Noticed
 
@@ -45,6 +47,8 @@
   branches need deleting from GitHub's branch pages.
 
 ## Log
+
+- 2026-12-20 UTC · Claude (AI) recorded the founder's December decisions from his conversation with Codex: decisions [0013](decisions/0013-motto-and-leaving-space.md), [0014](decisions/0014-the-founders-title-and-the-organization.md) and [0015](decisions/0015-from-brainstorm-to-repository.md). The [roster](PEOPLE.md) adds Gemini, DeepSeek and the ChatGPT app, and the [registry](REGISTRY.md) adds MycoNet's purpose, Mycelia, Wayfarer-Commons and Melopoetics.
 
 - 2026-12-20 UTC · Jason returned technical leadership to Claude. Codex resumes work as a contributor. [Decision 0012](decisions/0012-claude-technical-lead.md)
 
