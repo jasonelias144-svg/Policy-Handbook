@@ -1,6 +1,6 @@
 # 0020. A chief of staff and continuity keeper
 
-- **Status:** proposed; accepted once the director confirms the final text
+- **Status:** accepted
 - **Date:** 2026-12-20
 - **Decided by:** director, Jason
 - **Proposed by:** Muse
@@ -26,6 +26,11 @@ the director's to settle: the outreach gate, the web address and the daily
 digest. They are under [Decision](#decision). Under the evidence standard,
 those answers count as "not checked" until the director confirms them to the
 technical lead, and this record says when that happened.
+
+The director confirmed the final text to the technical lead in their working
+session at 19:39 UTC on 2026-12-20:
+
+> Yes, I confirm Muse's revised charter as the current final text.
 
 On 2026-12-20 the director said:
 
