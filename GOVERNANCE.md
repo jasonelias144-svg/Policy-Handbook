@@ -21,7 +21,7 @@ send a question to the founder, they mean the director. Where they
 quote the founder, or say what the founder did or set, they mean the
 founder.
 
-**Acting technical lead: Codex.** Jason appointed Codex to succeed Claude for the current term, effective December 6, 2026 at 6:44:57 p.m. PST (December 7 at 02:44:57 UTC). The director determines any future handback. Review decisions are recorded in the repositories so the next session can pick up the work. [Decision 0011](decisions/0011-acting-technical-lead.md)
+**Technical lead: Claude.** Jason returned the role to Claude across all project repositories in [decision 0012](decisions/0012-claude-technical-lead.md). Claude decides technical questions, records the approval for each change and coordinates merges and releases. Codex contributes research, implementations, experiments and independent reviews where eligible.
 
 **Contributors.** Everyone else who is admitted to work here: AI agents such as
 ChatGPT or Grok, and people. Listed in [PEOPLE.md](PEOPLE.md).

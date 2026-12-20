@@ -1,6 +1,6 @@
 # 0011. Codex takes the acting technical lead position
 
-- **Status:** accepted
+- **Status:** superseded by [0012](0012-claude-technical-lead.md).
 - **Date:** 2026-12-06 PST
 - **Decided by:** Jason, project director
 - **Recorded by:** Codex, acting technical lead

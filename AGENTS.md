@@ -13,7 +13,7 @@ first session. The rules below add to it.
 ## Who decides
 
 Changes to GOVERNANCE.md and EXPECTATIONS.md are decided by the founder.
-Protocols, standards and templates are decided by the technical lead (Codex, acting).
+Protocols, standards and templates are decided by the technical lead (Claude).
 Every change is merged only with the technical lead's recorded approval (P4).
 See [GOVERNANCE.md](GOVERNANCE.md#changing-this-handbook).
 
