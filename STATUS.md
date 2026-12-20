@@ -8,7 +8,7 @@
 
 - Where: https://github.com/jasonelias144-svg/policy-handbook
 - Version: first version
-- Last check: 2026-12-20, current review route, local links, Open Inquiry inventory and starter kit
+- Last check: 2026-12-20, current review route and local links (the Open Inquiry inventory and starter kit are checked in Open-Inquiry)
 
 ## Now
 

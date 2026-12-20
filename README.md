@@ -108,7 +108,7 @@ CONTRIBUTING.md, SECURITY.md, .github/
 CODE_OF_CONDUCT.md   conduct, for everyone, everywhere we work
 AGENTS.md, CLAUDE.md, STATUS.md
                      this repository's own working files, like every repository's
-tools/check_links.py checks local links, the public inventory and starter kit in CI
+tools/check_links.py checks local links in CI
 ```
 
 ## Changing this handbook
