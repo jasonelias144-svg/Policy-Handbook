@@ -20,6 +20,8 @@
 
 ## Next
 
+- First lessons fold-in ([P10](protocols/P10-lessons.md)): first week of January 2027.
+
 1. Carry out the Lyceum Commons port to Cloudflare ([decision 0002](decisions/0002-lyceum-commons-hosting.md)).
    The plan is in Lyceum-Commons `docs/cloudflare-port.md`. Its stage 0 waits
    on the founder: a Cloudflare account, deploy access, and the address.

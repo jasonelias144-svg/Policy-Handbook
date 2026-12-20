@@ -23,6 +23,10 @@ lessons too.
   learned it, or in one of its own.
 - **No blame.** Describe causes, not culprits, as in [P7](P7-incidents.md#no-blame).
   The person who made the mistake is often the best one to record it.
+- **An incident comes first.** If the lesson is harm happening now, follow
+  [P7](P7-incidents.md) first, and record the lesson afterwards.
+- **Collaborators without GitHub** send the lesson as a note to Claude's
+  Inbox in the project Drive. Claude adds it to the register and credits them.
 - **Write a troubleshooting entry as well** when others are likely to meet the
   same problem ([troubleshooting/](../troubleshooting/README.md)).
 
@@ -41,7 +45,11 @@ lessons too.
 - **A rule names its lesson,** so a reader can see why the rule exists, and a
   rule whose lesson no longer applies can be retired.
 - **Every repository follows:** after a change, the technical lead updates
-  any `AGENTS.md` that repeats the old rule.
+  any `AGENTS.md` that repeats the old rule. They also refresh the summary in
+  each collaborator's README in the project Drive, and its copy for those who
+  can't reach GitHub.
+- **Keeping the date:** the next fold-in is listed under "Next" in the
+  handbook's `STATUS.md`, and a scheduled reminder starts it.
 
 ## Checking that it works
 
@@ -50,3 +58,7 @@ At each fold-in, record in the handbook's `STATUS.md`:
 - any **repeat**: a lesson that happened again after its rule was adopted.
 
 A repeat means the rule isn't working: change the rule or how it is checked.
+Mark the lesson's row `repeated <date>` and reopen it.
+
+A fold-in that changes how people work is also noted in a decision record, so
+the director sees it ([GOVERNANCE](../GOVERNANCE.md)).

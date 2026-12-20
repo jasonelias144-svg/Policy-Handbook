@@ -29,9 +29,11 @@ that is hard to read must earn its place with a measured need, and explain itsel
   wrong, fix the test in its own commit and say why.
 - Break what a new test guards once, on purpose, and see the test fail, before
   relying on it ([evidence](evidence.md#rules), rule 2).
-- Generated files (compiled bytecode, build output, caches, local data) are
-  never committed. A `.gitignore` keeps them out, and files are staged by name
-  or checked with `git status` before each commit (L-0005).
+- Compiled bytecode, caches and build directories are never committed. A
+  `.gitignore` keeps them out, and files are staged by name or checked with
+  `git status` before each commit (L-0005). Outputs kept on purpose as a
+  record (run logs, evidence, checksums, release files) are committed
+  deliberately, as the repository's `AGENTS.md` says.
 - Any claim about how something performs follows the
   [evidence standard](evidence.md).
 

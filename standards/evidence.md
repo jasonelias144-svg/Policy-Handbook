@@ -1,15 +1,15 @@
 # Evidence: what counts as a result
 
-What the technical lead checks before a claim about how something performs goes
-into a pull request, a `STATUS.md`, a README, a report or the public record
-([P4](../protocols/P4-review.md)). It applies to code, models, circuits and
+What the technical lead checks before a claim about how something performs
+(a result) goes into a pull request, a `STATUS.md`, a README, a report or the
+public record ([P4](../protocols/P4-review.md)). It applies to code, models, circuits and
 methods alike, whoever made them, a person or an AI. Each rule names the
 lessons it came from ([LESSONS.md](../LESSONS.md)), so anyone can see why it
 exists.
 
 ## Say what kind of claim it is
 
-Every figure or finding is one of four kinds, and says which:
+Every claimed result is one of four kinds, and says which:
 
 | Kind | What it means |
 |---|---|
@@ -17,6 +17,13 @@ Every figure or finding is one of four kinds, and says which:
 | **Set by the code** | The code fixes the outcome: a table, a constant, a contender that reads the answer. It shows the harness works, nothing more. |
 | **Predicted** | Expected, not run. Never reported as a result. |
 | **Not checked** | Stated by someone, and not yet verified here. |
+
+## What this does not cover
+
+- **Exploration and brainstorms** are welcome as they are. The rules apply
+  when a result is claimed from them.
+- **Records kept as written** ([decision 0015](../decisions/0015-from-brainstorm-to-repository.md))
+  stay as written. A claim drawn from one is labelled like any other.
 
 ## Rules
 
@@ -31,7 +38,10 @@ Every figure or finding is one of four kinds, and says which:
 3. **The contender never sees the answer.** Nothing under test may read the
    label, the hidden state or the scorer's key. Check this by searching the
    code, and by a test that changes the hidden answer while leaving everything
-   the contender observes alone. *([troubleshooting 001](../troubleshooting/001-a-benchmark-with-a-shortcut.md); L-0002)*
+   the contender observes alone. *(L-0002)*
+   - Score a trivial baseline too, one that can't know the answer. If it does
+     well, the benchmark has a shortcut. *([troubleshooting 001](../troubleshooting/001-a-benchmark-with-a-shortcut.md))*
+   - Test the scorer itself on cases whose answers you know. *([troubleshooting 005](../troubleshooting/005-scoring-one-character-early.md))*
 4. **Compare fairly.** A baseline gets the same information, budget and tuning
    effort as the contender, and isn't written to lose. Where the best possible
    result can be computed, report results against it. *(L-0002)*
@@ -43,7 +53,7 @@ Every figure or finding is one of four kinds, and says which:
    competition entry:
    - write the prediction before the final run;
    - develop on one set of seeds or data, and test on held-out ones, used once;
-   - report intervals and the number of attempts;
+   - report intervals where results vary, and the number of attempts;
    - report a result that shows no difference like any other.
 
    *(L-0009)*
@@ -51,11 +61,15 @@ Every figure or finding is one of four kinds, and says which:
    it decides whether a result counts, not our own version of it. Run it the
    way the official process does, every salt or seed included. *(L-0009)*
 8. **Reproduce from a clean copy.** Pin versions and keep one documented
-   command. A reviewer reruns it from a fresh clone, not from the author's
-   working copy. Name any known source of variation between runs.
+   command. Where a run is cheap, the reviewer reruns it from a fresh clone,
+   not from the author's working copy. For paid, long or one-time runs, keep
+   the logs and outputs so they can be checked instead. Name any known source
+   of variation between runs.
    *([troubleshooting 004](../troubleshooting/004-library-versions.md), [006](../troubleshooting/006-results-change-with-thread-count.md))*
 9. **Copied work keeps its provenance:** where it came from, its SHA-256, and
-   what was changed and why. A check script verifies the record.
+   what was changed and why. In a repository that copies many files, a check
+   script verifies the record, as Melopoetics and MycoNet do with their
+   `PROVENANCE.json`. For a single small copy, the commit message is enough.
 
 ## In reports
 

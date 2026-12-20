@@ -11,8 +11,9 @@ On 2026-12-20 the work turned up several lessons in one day. Code that passed
 its own verifiers turned out to be setting its own results. Predicted outputs
 had never been run. A check could pass when it should have failed. A
 compiled file went into a commit. A private record nearly reached a public
-repository. The handbook had a short testing section in its code standard and
-a troubleshooting folder, but no definition of what counts as a result, and
+repository, and private files that did reach one are still reachable through
+its pull requests. The handbook had a short testing section in its code
+standard and a troubleshooting folder, but no definition of what counts as a result, and
 no regular way to turn lessons into rules.
 
 The founder:
@@ -27,7 +28,24 @@ And, the same day: "add those standards to the Google drive files. And in each
 individuals README, so everyone is on the same page. And make sure it aligns
 with GitHub to get everything documented and set in place."
 
+## Options considered
+
+The founder decided the direction: lessons become the standard, through a
+regular process. Its form is the technical lead's, since code and process
+rules are theirs ([GOVERNANCE](../GOVERNANCE.md)). The lead considered:
+
+- **Rules only in each repository's `AGENTS.md`.** Rejected: the same lesson
+  applies everywhere, and copies drift.
+- **Extending the code standard alone.** Rejected: evidence covers models,
+  circuits and methods as well as code, and needs room of its own.
+- **A separate evidence standard, a lessons protocol and one register.**
+  Chosen. A monthly fold-in is often enough to keep up with the work, and
+  rare enough that each change gets a proper review.
+
 ## Decision
+
+The direction is the founder's; items 1 to 3 and the monthly cadence are the
+technical lead's.
 
 1. **An evidence standard** ([standards/evidence.md](../standards/evidence.md))
    defines what counts as a result: four kinds of claim, and nine rules for

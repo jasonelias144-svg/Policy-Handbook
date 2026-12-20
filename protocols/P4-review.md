@@ -77,7 +77,8 @@ The reviewer can't independently review their own work, so:
   - changes the architecture, or how or where data is stored, including migrations;
   - touches identity, authentication, permissions, secrets or other security;
   - changes a public API, or anything other software depends on;
-  - changes how something is deployed or hosted; or
+  - changes how something is deployed or hosted;
+  - changes a standard or a protocol in this handbook (L-0010); or
   - deletes data, or is larger than about 400 changed lines of hand-written code.
 
 ## The founder's own changes
