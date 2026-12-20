@@ -56,6 +56,7 @@
 
 ## Log
 
+- 2026-12-20 UTC · Claude (AI) recorded four open lessons from the Honest Crucible review (L-0011 to L-0014) for the January fold-in.
 - 2026-12-20 UTC · Claude (AI) recorded the director's decision to create the role of chief of staff and continuity keeper, proposed by Muse, with Muse as its first, provisional holder ([decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md)). GOVERNANCE.md now says that roles are described apart from their holders.
 - 2026-12-20 UTC · Claude (AI) recorded the founder's rule that an unanswered question leaves the decision to the technical lead after five minutes, with the exceptions that still need the founder's word ([decision 0019](decisions/0019-five-minutes-then-judgment.md)).
 - 2026-12-20 UTC · Claude (AI) recorded the founder's decision that lessons become standards ([decision 0018](decisions/0018-lessons-become-standards.md)): the [evidence standard](standards/evidence.md), [P10](protocols/P10-lessons.md) and the [lessons register](LESSONS.md), with ten lessons from the day. The first monthly fold-in is in the first week of January 2027.
