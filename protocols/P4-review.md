@@ -19,7 +19,8 @@ waited too long, tell the founder.
    themselves, or reads the CI results for the exact commit. "The author said so" is
    not enough.
 4. **It meets the [code standards](../standards/code.md)**: tests, clarity,
-   dependencies, security, privacy.
+   dependencies, security, privacy. Any claimed result meets the
+   [evidence standard](../standards/evidence.md).
 5. **No secrets or personal data** in the diff or the history it adds.
 6. **The documentation and `STATUS.md` are updated.**
 7. **It can be undone**, or the pull request says how to recover if it goes wrong.

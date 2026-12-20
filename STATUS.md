@@ -50,6 +50,7 @@
 
 ## Log
 
+- 2026-12-20 UTC · Claude (AI) recorded the founder's decision that lessons become standards ([decision 0018](decisions/0018-lessons-become-standards.md)): the [evidence standard](standards/evidence.md), [P10](protocols/P10-lessons.md) and the [lessons register](LESSONS.md), with ten lessons from the day. The first monthly fold-in is in the first week of January 2027.
 - 2026-12-20 UTC · Claude (AI) moved Open Inquiry to its own repository, [Open-Inquiry](https://github.com/jasonelias144-svg/Open-Inquiry), with its history, and left a pointer in `open-inquiry/`. The founder made meetings public and renamed the private Open-Inquiry to `open-inquiry-private`.
 - 2026-12-20 UTC · Claude (AI) recorded the founder's decision that Open Inquiry is the project's public record of how its work is done ([decision 0017](decisions/0017-open-inquiry-is-the-public-record.md)).
 - 2026-12-20 UTC · Claude (AI) recorded the founder's rule that the project is public by default ([decision 0016](decisions/0016-public-by-default.md)), and added Muse, on trial, to the [roster](PEOPLE.md).

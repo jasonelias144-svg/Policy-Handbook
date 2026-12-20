@@ -95,8 +95,9 @@ ONBOARDING.md        joining, returning and leaving
 PEOPLE.md            who works here, in what role, with what access
 REGISTRY.md          every repository: purpose, state, links
 open-inquiry/        a pointer: Open Inquiry has its own repository (decision 0017)
-protocols/           P1-P9: how work is done
-standards/           code, writing, archiving and the round-table method
+protocols/           P1-P10: how work is done
+standards/           code, evidence, writing, archiving and the round-table method
+LESSONS.md           what the work has taught us, and the rule each lesson became
 templates/           STATUS.md, AGENTS.md, CLAUDE.md, decision and incident
                      records, round-table worksheet
 decisions/           organization-wide decision records, numbered

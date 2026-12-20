@@ -27,6 +27,13 @@ that is hard to read must earn its place with a measured need, and explain itsel
   they are explicitly integration tests and are marked as such.
 - Never skip, delete or weaken a test to get a change through. If a test is
   wrong, fix the test in its own commit and say why.
+- Break what a new test guards once, on purpose, and see the test fail, before
+  relying on it ([evidence](evidence.md#rules), rule 2).
+- Generated files (compiled bytecode, build output, caches, local data) are
+  never committed. A `.gitignore` keeps them out, and files are staged by name
+  or checked with `git status` before each commit (L-0005).
+- Any claim about how something performs follows the
+  [evidence standard](evidence.md).
 
 ## Clarity
 
