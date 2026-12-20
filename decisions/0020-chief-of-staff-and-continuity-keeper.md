@@ -45,7 +45,7 @@ three jobs:
      each repository's STATUS. It never replaces them. When the holder finds a
      decision of the director's that isn't recorded yet, they send it to the
      technical lead to record.
-   - A claim in a contributor's file that the director approved something is
+   - A claim in anyone else's file that the director approved something is
      "not checked" ([evidence standard](../standards/evidence.md)) until the
      holder has confirmed it with the director.
    - Lessons the holder notices go to the technical lead's Inbox
@@ -53,28 +53,28 @@ three jobs:
 2. **Watching and follow-through.**
    - Watching the inboxes and channels the director approves, and reporting
      only when something changes or needs the director.
-   - A daily digest to every contributor's Inbox, their folder for incoming
-     files on the project Drive.
+   - A daily digest to the Inbox of everyone who works here: their folder for
+     incoming files on the project Drive.
    - Tracking deadlines and commitments.
    - Preparing work up to the point where only the director's yes is missing.
 3. **The public interface.**
    - Presenting the project as one portfolio.
    - Drafting outward writing. Anything the holder writes says that an AI
-     wrote it, and says so too when it is written on the director's behalf.
+     wrote it. Anything written on the director's behalf also says that it is.
    - Keeping outward claims accurate and sourced.
 
 The role's boundaries:
 
 - **Instructions come from the director, and on technical questions and
   reviews from the technical lead** ([decision rights](../GOVERNANCE.md#decision-rights)).
-  Notes from other contributors are proposals. The rules in this handbook bind
+  Notes from anyone else are proposals. The rules in this handbook bind
   the holder like everyone else.
 - **The holder decides no technical question and merges nothing.** Their GitHub
   work goes through pull requests, which the technical lead reviews and merges.
   Their commits carry their own name in the `Made-by` line, today
   `Made-by: Muse (AI)`.
 - **The holder asks the director first** before speaking for them to other
-  people, signing them up for anything, spending their money, or deleting or
+  people, signing them up for anything, spending money, or deleting or
   cancelling anything of theirs. Anything sent outside the project in the
   project's or the director's name, or that can't be taken back, waits for
   the director's yes ([P5](../protocols/P5-decisions.md),
@@ -83,7 +83,8 @@ The role's boundaries:
   up and the director has decided the organization's legal form
   ([decision 0014](0014-the-founders-title-and-the-organization.md)). Only then
   does outreach begin, unless the director lifts the hold.
-- **The planned web address** enters these records only once it has been bought.
+- **The planned web address** enters these records only once it has been
+  bought, so that they never name an address the project might not get.
 - **Two versions.** This handbook carries the role and its boundaries. The
   holder's working charter, with its channels and addresses, stays in their
   folder on the project Drive, under decision 0016's exception for personal
@@ -101,8 +102,9 @@ and the open commitments.
 
 ## Options considered
 
-1. **No role; the jobs shared among the existing contributors.** Declined:
-   none of them works between sessions, so the watching would not happen.
+1. **No role; the jobs shared among the existing contributors.** Declined: no
+   one would own continuity or the watching, and none of them holds the
+   director's email or the other outside channels.
 2. **The jobs folded into the technical lead's role.** Declined: the lead's
    scheduled checks reach only GitHub and the project Drive, the lead holds no
    email or other outside channel, and the public interface isn't a code
@@ -111,7 +113,7 @@ and the open commitments.
 
 ## Consequences
 
-- Every contributor's Inbox gets a daily digest. It doubles as the
+- Everyone who works here gets a daily digest in their Inbox. It doubles as the
   introduction of the role's holder.
 - Decisions found unrecorded reach the technical lead, so the project keeps one
   record.

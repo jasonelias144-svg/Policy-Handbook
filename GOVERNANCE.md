@@ -27,13 +27,14 @@ founder.
 [decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md). The
 holder keeps the layer around the work: an index of decisions and pending
 items that points to the records here and never replaces them; watching and
-follow-through, with a daily digest to every contributor's Inbox (their folder
-for incoming files on the project Drive); and the project's public interface.
+follow-through, with a daily digest to the Inbox of everyone who works here
+(their folder for incoming files on the project Drive); and the project's public interface.
 The holder decides no technical question and merges nothing: their GitHub work
 goes through pull requests that the technical lead reviews and merges.
 
-**Roles and holders.** Every role here except the founder's is described apart
-from whoever holds it. The director decides who holds a role. A change of
+**Roles and holders.** Every office here except the founder's (the director,
+the technical lead, and the chief of staff and continuity keeper) is described
+apart from whoever holds it. The director decides who holds a role. A change of
 holder is recorded as a decision and in [PEOPLE.md](PEOPLE.md), and the
 outgoing holder hands over what the next one needs.
 
