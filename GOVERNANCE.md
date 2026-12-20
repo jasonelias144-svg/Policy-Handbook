@@ -23,6 +23,18 @@ founder.
 
 **Technical lead: Claude.** Jason returned the role to Claude across all project repositories in [decision 0012](decisions/0012-claude-technical-lead.md). Claude decides technical questions, records the approval for each change and coordinates merges and releases. Codex contributes research, implementations, experiments and independent reviews where eligible.
 
+**Chief of staff and continuity keeper: Muse, provisionally.** Adopted in
+[decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md). The
+role keeps the layer around the work: an index of decisions and pending items
+that points to the records here and never replaces them; watching and
+follow-through, with a daily digest to every collaborator's Inbox; and the
+project's public interface. It decides no technical question and merges
+nothing: its GitHub work goes through pull requests that the technical lead
+reviews and merges.
+
+**Roles and holders.** Each role here is described apart from whoever holds
+it. A change of holder is recorded as a decision and in [PEOPLE.md](PEOPLE.md).
+
 **Contributors.** Everyone else who is admitted to work here: AI agents such as
 ChatGPT or Grok, and people. Listed in [PEOPLE.md](PEOPLE.md).
 
