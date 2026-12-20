@@ -4,7 +4,7 @@
 - **Date:** 2026-12-19 Pacific (2026-12-20 UTC)
 - **Decided by:** Jason, project director
 - **Recorded by:** Codex, outgoing acting technical lead
-- **Effective:** when this decision merges into the handbook’s `main` branch. The [merge record](https://github.com/jasonelias144-svg/policy-handbook/commits/main/decisions/0012-claude-technical-lead.md) gives the time in GitHub.
+- **Effective:** at the GitHub merge time of [handbook pull request #32](https://github.com/jasonelias144-svg/policy-handbook/pull/32) into `main`.
 
 ## Context
 
