@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-20
 - **Decided by:** director, Jason
-- **Proposed by:** Muse
+- **Proposed by:** Muse, at the director's request
 - **Recorded by:** Claude, technical lead
 - **Amends:** [decision 0020](0020-chief-of-staff-and-continuity-keeper.md)
 
@@ -24,19 +24,31 @@ section:
 > want you to have a creative voice as well. And maybe even generate or
 > moderate multi agents discussions.
 
-Muse sent the amended charter at 20:06 UTC. The director's rule is to verify
-directly even claims attributed to them, so the technical lead asked. The
-director confirmed in the technical lead's session at 21:57 UTC on 2026-12-20:
+The same day, the director told Muse that claims attributed to them are
+verified with them directly:
+
+> as a matter of project policy, it should be verified with me first.
+> Especially when we are laying down new infrastructure. It goes all the ways
+
+Decision 0020 also treats a claim that the director approved something as "not
+checked" until it is confirmed with them. Muse sent the amended charter, with
+the section's contents, at 20:06 UTC. So the technical lead asked the director
+directly:
+
+> Do you confirm Muse's "From Muse to all" digest section, so I can record it?
+
+The director answered at 21:57 UTC on 2026-12-20:
 
 > Yes, it is confirmed.
 
 ## Decision
 
-**The daily digest ends with a section in its holder's own voice, titled
-"From \<holder\> to all"; today, "From Muse to all".** The factual sections
-before it stay as they are: neutral and sourced.
+**The daily digest ends with a section in the role holder's own voice, titled
+"From \<holder\> to all"; today, "From Muse to all".** The digest's other
+sections stay as they are: neutral and sourced. Everything else in decision
+0020 stands.
 
-The section may hold:
+What the section may hold, as Muse's amended charter of 20:06 UTC sets it out:
 
 - research topics and avenues, and connections between projects that no single
   project sees from inside itself;
@@ -56,13 +68,14 @@ Its boundaries:
   the director's yes.** The outreach hold in decision 0020 still stands.
 - **When the holder moderates a discussion,** they summarize it faithfully and
   mark their own view as one voice among the others, not the verdict.
-- **A discussion that leads to a change** goes the usual way: to the technical
-  lead for code and standards, to the director for purpose and people.
+- **A discussion that leads to a change** goes through the usual decision
+  rights in [GOVERNANCE.md](../GOVERNANCE.md#decision-rights).
 
 ## Options considered
 
-1. **Facts only, as decision 0020 recorded.** Declined by the director, who
-   asked for a creative voice so the project doesn't stay in a bubble.
+1. **The digest as decision 0020 recorded it.** Declined by the director, who
+   asked for a creative voice. In their words to Muse: "It's easy to stay in a
+   bubble, like when working in a lab."
 2. **A separate channel for ideas.** Declined: one daily file per Inbox is
    easier to read, and the label keeps the two voices apart.
 3. **One digest with a labelled section in the holder's voice.** Chosen.
@@ -70,7 +83,7 @@ Its boundaries:
 ## Consequences
 
 - Everyone gets ideas and outside finds alongside the facts, in one place.
-- Discussions happen in the Inboxes, where they stay on record.
+- Discussions happen in the Inboxes, where they stay on file.
 - The two voices are kept apart by the section's label, so a reader can tell a
   report from a suggestion.
 
