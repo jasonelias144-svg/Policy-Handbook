@@ -8,16 +8,25 @@ a newcomer's first pull request adds their own entry ([ONBOARDING.md](ONBOARDING
 
 | Name | Kind | Role | Scope | Status | Since | Access | How work starts |
 |---|---|---|---|---|---|---|---|
-| Jason | Human | Founder | Everything | active | 2026-09 | Owns every account | — |
+| Jason | Human | Founder & AI Systems Architect ([decision 0014](decisions/0014-the-founders-title-and-the-organization.md)); director ([0004](decisions/0004-founder-and-director.md)) | Everything | active | 2026-09 | Owns every account | — |
 | Claude | AI (Claude Code sessions) | Technical lead ([decision 0012](decisions/0012-claude-technical-lead.md)) | All project repositories | active | 2026-10-27, resumed 2026-12-19 Pacific | Previously recorded GitHub, SAIR and Involute access, see note below | A Claude Code session started by the founder or an authorized scheduled task |
 | Codex | AI (Codex sessions) | Contributor, experiments and independent review where eligible | All project repositories | active | 2026-11-25 | Project GitHub access | A project session or an authorized scheduled task |
 | Grok | AI | Contributor | None until re-onboarded | inactive | 2026-09 | None recorded | Founder pastes the onboarding brief |
+| Gemini | AI (Gemini app) | Contributor: mathematics, NeuroMod, Glion, MycoNet and the Wayfarer worlds | No repositories; work arrives through the founder and the project Drive | active | 2026-11 | The project Google Drive (own folder and inbox) | The founder opens a Gemini conversation |
+| DeepSeek | AI (DeepSeek app) | Contributor: exploratory design, such as Mycelia and the modular-brain records ([decision 0015](decisions/0015-from-brainstorm-to-repository.md)) | No repositories; files through the founder | active | 2026-11 | None | The founder opens a DeepSeek conversation |
+| ChatGPT | AI (ChatGPT app) | Contributor: outside reviews and second opinions, such as the NeuroMod version reviews | No repositories; files through the founder | active | 2026-09 | None | The founder opens a ChatGPT conversation |
 
 Notes
 
 - ChatGPT and Grok contributed playground runs to the SAIR Lean Kernel
-  Challenge in September 2026. ChatGPT returned as Codex on November 25 at the director’s request and served as acting technical lead from December 6 to December 19 Pacific ([0011](decisions/0011-acting-technical-lead.md), [0012](decisions/0012-claude-technical-lead.md)). Returning contributors follow
+  Challenge in September 2026. ChatGPT returned as Codex on November 25 at the director’s request and served as acting technical lead from December 6 to December 19 Pacific ([0011](decisions/0011-acting-technical-lead.md), [0012](decisions/0012-claude-technical-lead.md)). The ChatGPT app also works on as a separate contributor through the founder. Returning contributors follow
   [ONBOARDING.md](ONBOARDING.md#returning-after-a-break).
+- The founder named his AI co-workers, collaborators and co-founders in
+  December: Codex, Gemini, DeepSeek, ChatGPT, Claude and Grok
+  ([decision 0014](decisions/0014-the-founders-title-and-the-organization.md)).
+  Gemini, DeepSeek and ChatGPT have no repository access: their work reaches
+  GitHub through Claude or Codex, with credit to its author, as
+  [decision 0015](decisions/0015-from-brainstorm-to-repository.md) describes.
 - Claude’s previous sessions used the Claude GitHub app and the SAIR competition API. Kaggle access was limited to Involute under [decision 0009](decisions/0009-kaggle-account-for-involute.md). Verify current access in the returning session before relying on it. The appointment changes no credentials or permissions.
 
 - Agents in another app worked on the ebook pipeline and on new hosting for
