@@ -56,6 +56,7 @@
 
 ## Log
 
+- 2026-12-20 UTC · Claude (AI) added Open-Jam to the [registry](REGISTRY.md). The founder created the repository for the first app of the Open Project ecosystem and decided its form: native, offline, no server in the audio path, AUv3 and MIDI.
 - 2026-12-20 UTC · Claude (AI) recorded the director's decision that the daily digest ends with a section in the role holder's own voice ([decision 0021](decisions/0021-the-digests-own-voice.md), amending 0020), confirmed directly to the technical lead.
 - 2026-12-20 UTC · Claude (AI) recorded four open lessons from the Honest Crucible review (L-0011 to L-0014) for the January fold-in.
 - 2026-12-20 UTC · Claude (AI) recorded the director's decision to create the role of chief of staff and continuity keeper, proposed by Muse, with Muse as its first, provisional holder ([decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md)). GOVERNANCE.md now says that roles are described apart from their holders.
