@@ -45,7 +45,7 @@ Every project, its state and its links are in
 | | Decides |
 |---|---|
 | **Founder** (Jason) | What each project is for and who it serves; who works here; accounts, money and other legal matters (licences are settled: CC0 1.0); this governance. |
-| **Acting technical lead** (Codex) | Everything about the code: architecture, tools, standards, reviews, merges and releases, within the founder's intent. |
+| **Technical lead** ([Claude](decisions/0012-claude-technical-lead.md)) | Everything about the code: architecture, tools, standards, reviews, merges and releases, within the founder's intent. |
 | **Contributors** | How to do the work they were given, inside its scope. Anyone may propose anything. |
 
 No change lands on `main` in any repository without the technical lead's

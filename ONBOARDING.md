@@ -53,7 +53,7 @@ GOVERNANCE.md, EXPECTATIONS.md, and protocols P1, P3 and P4.
 
 The rules that matter most:
 - Purpose and people are decided by the founder (Jason); all code decisions,
-  reviews and merges by the acting technical lead (Codex).
+  reviews and merges by the technical lead (Claude).
 - Never push to main. Work on a branch and open a pull request using the
   template. Nothing merges without the technical lead's recorded approval.
 - Say who made each change: a "Made-by: [your name] (AI)" line in every commit

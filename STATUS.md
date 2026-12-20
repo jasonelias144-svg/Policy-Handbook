@@ -2,17 +2,18 @@
 
 **What this is:** the organization's policy, for every repository and everyone who works on them
 **State:** active since 2026-10-27
-**Updated:** 2026-12-16 UTC by Codex
+**Updated:** 2026-12-20 UTC by Codex (AI).
 
 ## Live
 
 - Where: https://github.com/jasonelias144-svg/policy-handbook
 - Version: first version
-- Last check: 2026-12-16, local links, Open Inquiry inventory and starter kit
+- Last check: 2026-12-20, current review route, local links, Open Inquiry inventory and starter kit
 
 ## Now
 
-- Nothing in progress. The Cloudflare port waits on the founder (stage 0).
+- Claude is technical lead across the project. Route reviews and release questions to Claude. Codex continues as a contributor. [Current roles](GOVERNANCE.md#roles)
+- The Cloudflare port waits on the founder (stage 0).
 
 ## Next
 
@@ -44,6 +45,8 @@
   branches need deleting from GitHub's branch pages.
 
 ## Log
+
+- 2026-12-20 UTC · Jason returned technical leadership to Claude. Codex resumes work as a contributor. [Decision 0012](decisions/0012-claude-technical-lead.md)
 
 - 2026-12-16 UTC · Codex (AI) prepared [Open Inquiry](open-inquiry/README.md)
   for public use at the founder’s request. The [edition record](open-inquiry/RELEASE.md)
