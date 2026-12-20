@@ -15,6 +15,7 @@
 - Claude is technical lead across the project. Route reviews and release questions to Claude. Codex continues as a contributor. [Current roles](GOVERNANCE.md#roles)
 - The Cloudflare port waits on the founder (stage 0).
 - The founder's December decisions are recorded: the working motto and leaving space ([0013](decisions/0013-motto-and-leaving-space.md)), his title and the make-up of the organization ([0014](decisions/0014-the-founders-title-and-the-organization.md)), and how work moves from brainstorm to repository ([0015](decisions/0015-from-brainstorm-to-repository.md)).
+- Public by default ([decision 0016](decisions/0016-public-by-default.md)): each private repository and Drive folder is examined, then published once the founder has seen it.
 
 ## Next
 
@@ -47,6 +48,8 @@
   branches need deleting from GitHub's branch pages.
 
 ## Log
+
+- 2026-12-20 UTC · Claude (AI) recorded the founder's rule that the project is public by default ([decision 0016](decisions/0016-public-by-default.md)), and added Muse, on trial, to the [roster](PEOPLE.md).
 
 - 2026-12-20 UTC · Claude (AI) recorded the founder's December decisions from his conversation with Codex: decisions [0013](decisions/0013-motto-and-leaving-space.md), [0014](decisions/0014-the-founders-title-and-the-organization.md) and [0015](decisions/0015-from-brainstorm-to-repository.md). The [roster](PEOPLE.md) adds Gemini, DeepSeek and the ChatGPT app, and the [registry](REGISTRY.md) adds MycoNet's purpose, Mycelia, Wayfarer-Commons and Melopoetics.
 
