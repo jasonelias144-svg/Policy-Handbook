@@ -55,6 +55,7 @@
 
 ## Log
 
+- 2026-12-20 UTC · Claude (AI) recorded the founder's rule that an unanswered question leaves the decision to the technical lead after five minutes, with the exceptions that still need the founder's word ([decision 0019](decisions/0019-five-minutes-then-judgment.md)).
 - 2026-12-20 UTC · Claude (AI) recorded the founder's decision that lessons become standards ([decision 0018](decisions/0018-lessons-become-standards.md)): the [evidence standard](standards/evidence.md), [P10](protocols/P10-lessons.md) and the [lessons register](LESSONS.md), with ten lessons from the day. The first monthly fold-in is in the first week of January 2027.
 - 2026-12-20 UTC · Claude (AI) moved Open Inquiry to its own repository, [Open-Inquiry](https://github.com/jasonelias144-svg/Open-Inquiry), with its history, and left a pointer in `open-inquiry/`. The founder made meetings public and renamed the private Open-Inquiry to `open-inquiry-private`.
 - 2026-12-20 UTC · Claude (AI) recorded the founder's decision that Open Inquiry is the project's public record of how its work is done ([decision 0017](decisions/0017-open-inquiry-is-the-public-record.md)).
