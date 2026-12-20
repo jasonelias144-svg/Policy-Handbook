@@ -20,16 +20,19 @@
 
 ## Next
 
-- First lessons fold-in ([P10](protocols/P10-lessons.md)): first week of January 2027.
-
 1. Carry out the Lyceum Commons port to Cloudflare ([decision 0002](decisions/0002-lyceum-commons-hosting.md)).
    The plan is in Lyceum-Commons `docs/cloudflare-port.md`. Its stage 0 waits
    on the founder: a Cloudflare account, deploy access, and the address.
 2. ebook-press: bring its three unmerged branches in through review, once the
    founder says whether the agents that built them will continue.
+3. The first lessons fold-in ([P10](protocols/P10-lessons.md)), in the first
+   week of January 2027.
 
 ## Open questions
 
+- For the founder: whether to ask GitHub Support to remove the copies GitHub
+  keeps of private files published by mistake
+  ([incident 2026-12-20](incidents/2026-12-20-private-files-published.md)).
 - For the founder, when the time comes: what becomes of the accounts, keys
   and repositories, which are the founder's own today, if the director's
   office passes. It is the founder's own act, and is not needed while the

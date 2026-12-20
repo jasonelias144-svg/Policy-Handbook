@@ -11,8 +11,8 @@ On 2026-12-20 the work turned up several lessons in one day. Code that passed
 its own verifiers turned out to be setting its own results. Predicted outputs
 had never been run. A check could pass when it should have failed. A
 compiled file went into a commit. A private record nearly reached a public
-repository, and private files that did reach one are still reachable through
-its pull requests. The handbook had a short testing section in its code
+repository, and private files that did reach one were still reachable on
+2026-12-20 after being withdrawn. The handbook had a short testing section in its code
 standard and a troubleshooting folder, but no definition of what counts as a result, and
 no regular way to turn lessons into rules.
 

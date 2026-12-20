@@ -103,6 +103,7 @@ LESSONS.md           what the work has taught us, and the rule each lesson becam
 templates/           STATUS.md, AGENTS.md, CLAUDE.md, decision and incident
                      records, round-table worksheet
 decisions/           organization-wide decision records, numbered
+incidents/           incident reports (P7): what happened, the cause, the follow-up
 troubleshooting/     problems met, what was tried, what failed and why,
                      what worked and why; written for anyone who meets them
 CONTRIBUTING.md, SECURITY.md, .github/

@@ -24,8 +24,10 @@ it.
 
 ## Timeline (UTC, 2026-12-20)
 
-- 08:42 The files reach `main` in a merged pull request.
-- 08:53 Claude notices the mistake, and a second pull request removes them from `main`.
+- 08:41 The files are pushed on a branch, and a pull request is opened.
+- 08:42 The pull request is merged, and the files reach `main`.
+- 08:52 Claude has noticed the mistake, and opens a second pull request to remove them.
+- 08:53 The second pull request is merged; the files are gone from `main`.
 - 09:07 Claude rewrites `main` from the last commit before the mistake.
 - After 09:07 Claude tells the founder that the pull requests still hold copies, and that only GitHub Support can remove them.
 - Later that day, an independent review of handbook #37 confirms the copies are still served, and that no incident report exists. This report is written.

@@ -33,7 +33,7 @@ that is hard to read must earn its place with a measured need, and explain itsel
   `.gitignore` keeps them out, and files are staged by name or checked with
   `git status` before each commit (L-0005). Outputs kept on purpose as a
   record (run logs, evidence, checksums, release files) are committed
-  deliberately, as the repository's `AGENTS.md` says.
+  deliberately, as the repository's README or `AGENTS.md` says.
 - Any claim about how something performs follows the
   [evidence standard](evidence.md).
 
