@@ -21,7 +21,22 @@ send a question to the founder, they mean the director. Where they
 quote the founder, or say what the founder did or set, they mean the
 founder.
 
-**Technical lead: Claude.** Jason returned the role to Claude across all project repositories in [decision 0012](decisions/0012-claude-technical-lead.md). Claude decides technical questions, records the approval for each change and coordinates merges and releases. Codex contributes research, implementations, experiments and independent reviews where eligible.
+**Technical lead: Claude.** Jason returned the role to Claude across all project repositories in [decision 0012](decisions/0012-claude-technical-lead.md). The technical lead decides technical questions, records the approval for each change and coordinates merges and releases. Codex contributes research, implementations, experiments and independent reviews where eligible.
+
+**Chief of staff and continuity keeper: Muse, provisionally.** Adopted in
+[decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md). The
+holder keeps the layer around the work: an index of decisions and pending
+items that points to the records here and never replaces them; watching and
+follow-through, with a daily digest to the Inbox of everyone who works here
+(their folder for incoming files on the project Drive); and the project's public interface.
+The holder decides no technical question and merges nothing: their GitHub work
+goes through pull requests that the technical lead reviews and merges.
+
+**Roles and holders.** Every office here except the founder's (the director,
+the technical lead, and the chief of staff and continuity keeper) is described
+apart from whoever holds it. The director decides who holds a role. A change of
+holder is recorded as a decision and in [PEOPLE.md](PEOPLE.md), and the
+outgoing holder hands over what the next one needs.
 
 **Contributors.** Everyone else who is admitted to work here: AI agents such as
 ChatGPT or Grok, and people. Listed in [PEOPLE.md](PEOPLE.md).
