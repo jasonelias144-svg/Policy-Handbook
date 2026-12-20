@@ -17,7 +17,7 @@
 - The founder's December decisions are recorded: the working motto and leaving space ([0013](decisions/0013-motto-and-leaving-space.md)), his title and the make-up of the organization ([0014](decisions/0014-the-founders-title-and-the-organization.md)), and how work moves from brainstorm to repository ([0015](decisions/0015-from-brainstorm-to-repository.md)).
 - Public by default ([decision 0016](decisions/0016-public-by-default.md)): each private repository and Drive folder is examined, then published once the founder has seen it.
 - Open Inquiry is the project's public record ([decision 0017](decisions/0017-open-inquiry-is-the-public-record.md)) and has its own repository, [Open-Inquiry](https://github.com/jasonelias144-svg/Open-Inquiry). `open-inquiry/` here is a pointer.
-- Muse is chief of staff and continuity keeper, provisionally ([decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md)). [Current roles](GOVERNANCE.md#roles)
+- Muse is chief of staff and continuity keeper, provisionally ([decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md)). New professional outreach waits until the organization's website is up and the director has decided its legal form. [Current roles](GOVERNANCE.md#roles)
 
 ## Next
 
