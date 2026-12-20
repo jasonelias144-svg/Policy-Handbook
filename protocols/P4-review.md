@@ -19,7 +19,8 @@ waited too long, tell the founder.
    themselves, or reads the CI results for the exact commit. "The author said so" is
    not enough.
 4. **It meets the [code standards](../standards/code.md)**: tests, clarity,
-   dependencies, security, privacy.
+   dependencies, security, privacy. Any claimed result meets the
+   [evidence standard](../standards/evidence.md).
 5. **No secrets or personal data** in the diff or the history it adds.
 6. **The documentation and `STATUS.md` are updated.**
 7. **It can be undone**, or the pull request says how to recover if it goes wrong.
@@ -76,7 +77,8 @@ The reviewer can't independently review their own work, so:
   - changes the architecture, or how or where data is stored, including migrations;
   - touches identity, authentication, permissions, secrets or other security;
   - changes a public API, or anything other software depends on;
-  - changes how something is deployed or hosted; or
+  - changes how something is deployed or hosted;
+  - changes a standard or a protocol in this handbook (L-0010); or
   - deletes data, or is larger than about 400 changed lines of hand-written code.
 
 ## The founder's own changes

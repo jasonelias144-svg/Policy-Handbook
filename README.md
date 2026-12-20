@@ -65,11 +65,13 @@ The details are in [GOVERNANCE.md](GOVERNANCE.md).
 | P6 | [Releases](protocols/P6-releases.md) | Something goes live or comes down |
 | P7 | [Incidents](protocols/P7-incidents.md) | Something is causing harm right now |
 | P8 | [Access](protocols/P8-access.md) | Accounts, keys, secrets or identity are involved |
-| P9 | [Repositories](protocols/P9-repositories.md) | A repository is created, set up or retired |
+| P9 | [Repositories](protocols/P9-repositories.md) | A repository is created, set up, renamed, made public or retired |
+| P10 | [Lessons](protocols/P10-lessons.md) | You learn something that should change how we work |
 
 Standards for the work itself: [code](standards/code.md),
-[writing](standards/writing.md), and [archives and the
-catalogue](standards/archives.md).
+[evidence](standards/evidence.md), [writing](standards/writing.md), and
+[archives and the catalogue](standards/archives.md). What the work has taught
+us, and the rule each lesson became, is in [LESSONS.md](LESSONS.md).
 
 For a design question with several possible answers, try the
 [round table](standards/round-table.md). A Critic challenges the proposal,
@@ -95,11 +97,13 @@ ONBOARDING.md        joining, returning and leaving
 PEOPLE.md            who works here, in what role, with what access
 REGISTRY.md          every repository: purpose, state, links
 open-inquiry/        a pointer: Open Inquiry has its own repository (decision 0017)
-protocols/           P1-P9: how work is done
-standards/           code, writing, archiving and the round-table method
+protocols/           P1-P10: how work is done
+standards/           code, evidence, writing, archiving and the round-table method
+LESSONS.md           what the work has taught us, and the rule each lesson became
 templates/           STATUS.md, AGENTS.md, CLAUDE.md, decision and incident
                      records, round-table worksheet
 decisions/           organization-wide decision records, numbered
+incidents/           incident reports (P7): what happened, the cause, the follow-up
 troubleshooting/     problems met, what was tried, what failed and why,
                      what worked and why; written for anyone who meets them
 CONTRIBUTING.md, SECURITY.md, .github/

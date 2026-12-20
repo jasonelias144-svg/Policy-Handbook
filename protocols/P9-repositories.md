@@ -41,6 +41,30 @@ On every repository:
 GitHub can't require the technical lead's approval, because everyone pushes
 through one account. That rule is kept by the approval record ([P4](P4-review.md)).
 
+## Renaming or making public
+
+A repository is made public only after the founder has seen what is in it
+([decision 0016](../decisions/0016-public-by-default.md)). The agents' GitHub
+connections can't change settings, so the founder makes the change on GitHub.
+Before and after:
+
+- **Before making a repository public,** check every commit on every branch
+  and pull request, not only the current files. GitHub publishes the whole
+  history, and only GitHub Support can remove a pull request's commits. If
+  private material is anywhere in it, publish a fresh copy of the clean files
+  instead.
+- **A scan is a first pass, not the decision.** Read what earlier reviewers
+  held back from any earlier public edition, and why (L-0006).
+- **When a request could cover private material,** list the exact files to be
+  published and check them against the request before pushing (L-0008).
+- **Rewriting history is not removal.** A pull request keeps its commits, and
+  GitHub keeps serving them. If private material was published, removing it
+  needs GitHub Support, which only the account owner can ask. It is also an
+  incident: report it under [P7](P7-incidents.md) (L-0008).
+- **After a rename,** point every local clone at the new address at once. If
+  a new repository later takes the old name, a stale clone would push into it
+  (L-0007).
+
 ## Branch hygiene
 
 - Merged branches are deleted.
