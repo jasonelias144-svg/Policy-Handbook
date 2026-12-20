@@ -1,6 +1,6 @@
 # 0020. A chief of staff and continuity keeper
 
-- **Status:** accepted
+- **Status:** accepted. [Decision 0021](0021-the-digests-own-voice.md) adds a closing section in the role holder's own voice to the daily digest.
 - **Date:** 2026-12-20
 - **Decided by:** director, Jason
 - **Proposed by:** Muse
