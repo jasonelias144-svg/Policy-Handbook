@@ -12,10 +12,10 @@ here ([P9](protocols/P9-repositories.md#required-files)).
 
 ## What we make
 
-Free, open tools for people and AIs to think and build together. [Open Inquiry](open-inquiry/README.md)
+Free, open tools for people and AIs to think and build together. [Open Inquiry](https://github.com/jasonelias144-svg/Open-Inquiry)
 is the public guide to the research method. Start with a
-[short exercise](open-inquiry/relay/README.md) or explore the
-[research library](open-inquiry/library/README.md) for the mathematics,
+[short exercise](https://github.com/jasonelias144-svg/Open-Inquiry/blob/main/relay/README.md) or explore the
+[research library](https://github.com/jasonelias144-svg/Open-Inquiry/blob/main/library/README.md) for the mathematics,
 software, experiments and teaching materials behind the work.
 The Lyceum family includes shared spaces, a mobile app and a local AI.
 Every project, its state and its links are in
@@ -94,7 +94,7 @@ EXPECTATIONS.md      what we expect of everyone, and what you can expect
 ONBOARDING.md        joining, returning and leaving
 PEOPLE.md            who works here, in what role, with what access
 REGISTRY.md          every repository: purpose, state, links
-open-inquiry/        public research method, library, exercises and source notes
+open-inquiry/        a pointer: Open Inquiry has its own repository (decision 0017)
 protocols/           P1-P9: how work is done
 standards/           code, writing, archiving and the round-table method
 templates/           STATUS.md, AGENTS.md, CLAUDE.md, decision and incident
@@ -108,7 +108,7 @@ CONTRIBUTING.md, SECURITY.md, .github/
 CODE_OF_CONDUCT.md   conduct, for everyone, everywhere we work
 AGENTS.md, CLAUDE.md, STATUS.md
                      this repository's own working files, like every repository's
-tools/check_links.py checks local links, the public inventory and starter kit in CI
+tools/check_links.py checks local links in CI
 ```
 
 ## Changing this handbook
@@ -126,13 +126,13 @@ See [decision 0003](decisions/0003-licence-cc0.md) and
 [P9](protocols/P9-repositories.md).
 
 Outside material keeps its own terms. In Open Inquiry, the
-[adapted star catalogue](open-inquiry/library/atlas/sky/stars.json) uses
+[adapted star catalogue](https://github.com/jasonelias144-svg/Open-Inquiry/blob/main/library/atlas/sky/stars.json) uses
 HYG v4.0 by David Nash (Astronomy Nexus) under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-Keep the [credit and description of changes](open-inquiry/library/atlas/sky/provenance.md)
+Keep the [credit and description of changes](https://github.com/jasonelias144-svg/Open-Inquiry/blob/main/library/atlas/sky/provenance.md)
 and share adaptations under the same licence. The optional
-[field atlas](open-inquiry/library/atlas/atlas/README.md) credits its data
+[field atlas](https://github.com/jasonelias144-svg/Open-Inquiry/blob/main/library/atlas/atlas/README.md) credits its data
 by layer, including ESA WorldCover 2021 v200 by ESA WorldCover project
 partners under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-See the [edition notes](open-inquiry/RELEASE.md) and individual guides for
+See the [edition notes](https://github.com/jasonelias144-svg/Open-Inquiry/blob/main/RELEASE.md) and individual guides for
 quotations, external models and dependencies.

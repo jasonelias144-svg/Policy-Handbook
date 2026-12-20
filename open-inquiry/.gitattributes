@@ -1,6 +1,0 @@
-# Preserve published byte sequences for checksum comparisons on every platform.
-* -text
-*.pdf binary
-*.epub binary
-*.zip binary
-*.webp binary
