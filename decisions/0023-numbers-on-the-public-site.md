@@ -49,8 +49,13 @@ Two of the count's three parts had in fact already been counted from the
 published weights, on 2026-12-09, in NeuroMod's
 `study/judan-commons/full-parent-parity.json`. The total had not.
 
-Asked whether the site can show numbers comparing our models with the
-standard methods we code into our own benchmarks as yardsticks, he replied:
+The technical lead explained that Glion's benchmark also runs a few simple,
+standard methods, coded by us as yardsticks (for example a running average
+kept for each input), so that MycoNet's score has something to be measured
+against. In the same exchange the founder said: "If we are using open source
+models they should be stated openly." Asked by the lead whether the site can
+show numbers comparing our models with the standard methods we code as
+yardsticks, he replied:
 
 > Sure. We can show the numbers that have been verified for comparison, not
 > competition. We are not trying to beat anyone. In fact, my goal is to
@@ -70,6 +75,8 @@ standard methods we code into our own benchmarks as yardsticks, he replied:
    - **architectural specifications with verifiable numbers of parameters;**
    - **verified comparisons with the standard methods we code as yardsticks,**
      shown for comparison, not competition. We are not trying to beat anyone.
+
+   Open-source models we use are stated openly.
 
    Each must be heavily and transparently tested. Its testing method and
    results are public and linked, so a reader can find both from the number.
@@ -92,17 +99,21 @@ may correct any of them.
 - **"Other models"** means other people's models and work, and competition
   scores and leaderboards. The standard methods we code into our own
   benchmarks as yardsticks, such as a per-channel moving average or a
-  constant policy, and computed optima such as Glion's exact Bayes ceiling,
-  are part of our method, not other models: item 3 allows verified
-  comparisons with them. Our own models are compared with each other, for
-  example one MycoNet variant against another: "Within MycoNet, conductance
-  adds most" could appear once heavily tested. Any open-source model or
-  standard method the project uses is named openly.
+  constant policy, are part of our method, not other models: item 3 allows
+  verified comparisons with them. Our own models are compared with each
+  other, for example one MycoNet variant with another: "Within MycoNet,
+  conductance adds most" could appear once heavily tested. Item 3's
+  openness covers the standard methods we use as well as open-source models.
+- **Computed optima,** such as Glion's exact Bayes ceiling, are treated like
+  yardsticks: a verified comparison with one may appear. This extends the
+  founder's answer, which was about yardsticks, and is the technical lead's
+  reading.
 - **Comparison, not competition, in the wording:** results appear side by
   side, as differences, never as one method beating, leading or winning over
-  another. Glion's "MycoNet leads PerChannel-EMA+Bias" would appear, once
-  heavily tested, as the two scores side by side and the difference between
-  them, with what that difference does and doesn't show.
+  another. Glion's "MycoNet leads PerChannel-EMA+Bias" (its
+  `benchmarks/honest-crucible-v4/REVIEW.md` at commit `f0fac13`) could
+  appear, once heavily tested, as the two scores side by side and the
+  difference between them, with what that difference does and doesn't show.
 - **Dates, stage numbers and version names are identifiers, not
   measurements.** They may appear in text and as labels, for example on a
   timeline ("2001", "stage 014", "NeuroMod v144"). They don't appear as
@@ -138,8 +149,9 @@ may correct any of them.
 - **Numbers with evidence labels,** the site's first rule ("every project
   figure … carries its status"). Replaced: a label beside a figure on a
   homepage still reads as a claim of progress.
-- **No numbers at all, ever.** Not chosen: the founder allows internal
-  comparisons and verifiable specifications, after heavy testing.
+- **No numbers at all, ever.** Not chosen: the founder allows comparisons
+  between our own models, verifiable specifications and verified comparisons
+  with our yardsticks, after heavy testing.
 
 ## Consequences
 
