@@ -34,6 +34,7 @@
 
 ## Open questions
 
+- For the founder: whether the technical lead's readings of [decision 0023](decisions/0023-numbers-on-the-public-site.md#how-the-technical-lead-applies-it) are right. They cover project files and daily reports, what counts as another model (the founder has since said verified comparisons with our yardsticks may appear, for comparison, not competition), computed optima treated like yardsticks, standard methods named openly like open-source models, wording comparisons as comparisons, identifiers, counts, numbers inside apps, "heavily tested", modesty, unverified figures (kept off the site while they are verified) and scope. Recommendation: confirm them as written. (asked 2026-12-21)
 - For the founder: whether to ask GitHub Support to remove the copies GitHub
   keeps of private files published by mistake
   ([incident 2026-12-20](incidents/2026-12-20-private-files-published.md)).
@@ -48,6 +49,13 @@
 - For the founder: should Grok or the agents from the other app return? If so, when and with what scope?
 - For the founder, when the time comes: the organization's legal form (a nonprofit is intended), and whether to write a declaration of purpose first, as Codex suggested ([decision 0014](decisions/0014-the-founders-title-and-the-organization.md)).
 
+## Figures verified under decision 0023
+
+A figure listed here has been verified. It goes on the site only after item 3's testing and a P4 review of its wording.
+
+None yet. NeuroMod v144's parameter count is being counted
+([NeuroMod #51](https://github.com/jasonelias144-svg/NeuroMod/pull/51)).
+
 ## Noticed
 
 - The P9 repository settings (protecting `main`, required checks, deleting
@@ -59,6 +67,7 @@
 
 ## Log
 
+- 2026-12-21 UTC · Claude (AI) recorded the founder's rule for numbers on the public site, in his words ([decision 0023](decisions/0023-numbers-on-the-public-site.md)): none by default; only heavily and transparently tested comparisons between our own models, verifiable architectural specifications, or verified comparisons with the standard methods we code as yardsticks, each linked to its method and results; never numbers comparing our models with other models; open-source models stated openly. The [evidence standard](standards/evidence.md) points to it, and Open-Project-Site's rules follow it (Open-Project-Site #2). It also records his follow-up: an unverified figure is investigated, not dismissed.
 - 2026-12-21 UTC · Claude (AI) added Open-Project-Site to the [registry](REGISTRY.md). The founder created the repository for the project's website; it is set up ([#1](https://github.com/jasonelias144-svg/Open-Project-Site/pull/1)) with Muse's design language. Open-Jam's row now says its web prototype is live.
 - 2026-12-21 UTC · Claude (AI) seeded the task board's code tasks (OP-28 to OP-55) from every repository's STATUS "Next" list, closed OP-1, OP-11, OP-14 and OP-16 with their evidence, and tied each repository's STATUS to the IDs (Open-Jam #13, Glion #5, Melopoetics #4, Mycelia #4, MycoNet #4, Wayfarer-Commons #8, Open-Inquiry #2, sair-lean-kernel-challenge #15, Involute #104, and this one).
 - 2026-12-21 UTC · Claude (AI) made three follow-ups from #45's review: PEOPLE.md names Meta's app the same way in both places (the Meta AI app) and says the director, the office, decides their role; one paragraph of P11 is rewrapped, with its words unchanged.
