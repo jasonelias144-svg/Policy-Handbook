@@ -38,7 +38,9 @@ Muse reports that the director approved it at 22:22 Pacific on 2026-12-20
 Muse built the board that night. The director's rule is that claims made in
 their name are checked with them
 ([decision 0021](0021-the-digests-own-voice.md)), so this record stays
-proposed until the director confirms it to the technical lead directly.
+proposed until the director confirms it to the technical lead directly. A
+reported decision is recorded as not yet checked
+([decision 0020](0020-chief-of-staff-and-continuity-keeper.md)).
 
 ## Decision
 
@@ -84,7 +86,11 @@ proposed until the director confirms it to the technical lead directly.
   workspace has a single member and predates the plan's newer limit. If a
   limit is reached, the review comes early.
 - **Who can reach Notion** is recorded in [PEOPLE.md](../PEOPLE.md): today
-  Claude and Muse, through connectors to the founder's workspace.
+  Claude and Muse, through connectors to the founder's workspace. Everyone
+  else works from the Drive mirror or the director's files
+  ([P11](../protocols/P11-tasks.md#who-reaches-what)).
+- **The chief of staff's role gains a duty:** curating the board, as
+  [GOVERNANCE.md](../GOVERNANCE.md#roles) now says.
 
 ## Dissent
 

@@ -84,45 +84,61 @@ board.
     replacement.
   - Dead end: record what was learned in Salvage, and add a lesson if one
     applies ([P10](P10-lessons.md)).
-- **Stale work.** A task In progress or In review, untouched for 7 days,
-  appears under board health. The chief of staff asks its claimant, and
-  returns it to the pool if the claim has lapsed. A task Queued for 7 days is
-  looked at again when the queues are restocked.
+- **Stale work.** Board health lists any task untouched for 7 days that is
+  In progress, In review, or Blocked waiting for the director.
+  - In progress: the chief of staff asks its claimant, and returns it to the
+    pool if the claim has lapsed.
+  - In review: the chief of staff asks the reviewer ([P4](P4-review.md)).
+  - Waiting for the director: it goes into the digest's questions for them.
+  - A task Queued for 7 days is looked at again when the queues are
+    restocked.
 
 ## Steps only the director can take
 
-Tick **Needs director** when the work includes a step that only the director
-can take:
-- the actions that still wait for their word under
-  [decision 0019](../decisions/0019-five-minutes-then-judgment.md): spending
-  money, publishing anything that might be private, deleting data that can't
-  be recovered, decisions about people, and accounts and keys;
-- questions of intent ([P5](P5-decisions.md#intent-or-code)), and acts that
-  are the founder's own;
-- anything that can't be undone.
+Tick **Needs director** when the work includes a step that still waits for
+the director's word, whatever the time:
+- the actions [decision 0019](../decisions/0019-five-minutes-then-judgment.md)
+  keeps for them: spending money, publishing anything that might be private,
+  deleting data that can't be recovered, decisions about people, and accounts
+  and keys;
+- outreach, speaking for the director, signing them up for anything, and
+  cancelling anything of theirs
+  ([decision 0020](../decisions/0020-chief-of-staff-and-continuity-keeper.md),
+  [decision 0021](../decisions/0021-the-digests-own-voice.md));
+- acts that are the founder's own ([P5](P5-decisions.md)), and outward acts
+  that can't be undone.
+
+An intent question with a recommendation is not on this list. It follows
+[P5](P5-decisions.md) and decision 0019: after five minutes without an
+answer, the technical lead decides it.
 
 The work up to that step can be queued and done as usual. At the step:
 - **Wait:** the task is Blocked, waiting for the director.
 - **Ask:** the technical lead or the chief of staff asks the director
   directly, with a recommendation.
-- **Record the answer** where the work is recorded: in the pull request, a
-  decision record, or a note quoting the director. A yes written only on the
-  board doesn't count. Everyone edits the board through the founder's
-  account, so a yes there is a claim made in the director's name, and such
-  claims are checked with them ([decision 0021](../decisions/0021-the-digests-own-voice.md)).
-- **Clear the tick:** whoever received the answer unticks the box and links
-  the record.
+- **The answer must be heard first-hand.** Whoever takes the step must have
+  the director's answer from the director, or confirm it with them first. A
+  yes relayed by someone else, or written on the board, is a claim made in
+  the director's name, and such claims are checked with them
+  ([decision 0021](../decisions/0021-the-digests-own-voice.md)). Everyone
+  edits the board through the founder's account.
+- **Record it** where the work is recorded: in the pull request, a decision
+  record, or the receipt of the person who heard it.
+- **Clear the tick:** that person unticks the box and links the record.
 
-## Collaborators without Notion
+## Who reaches what
 
-Collaborators who can't reach Notion work from the Drive mirror; today that
-is Gemini (the director, 2026-12-20). They claim and report by a note in the
-chief of staff's or the technical lead's Inbox. The one who reads the note
-copies the change into Notion and sets Made by to the note's author.
+[PEOPLE.md](../PEOPLE.md) records who can reach Notion and the Drive. Today
+only Claude and Muse can reach Notion. The director expected that only Gemini
+would lack a connector; PEOPLE.md is updated as each connection is made.
 
-A collaborator with no Drive access either, such as DeepSeek, gets their
-tasks in the files the director carries to them ([PEOPLE.md](../PEOPLE.md)).
-Their results come back the same way.
+- **With the Drive but not Notion** (today Gemini and Codex): your board is
+  the Drive mirror. Claim and report by a note in the chief of staff's or the
+  technical lead's Inbox. The one who reads the note copies the change into
+  Notion and sets Made by to the note's author.
+- **With neither** (today DeepSeek and ChatGPT): your tasks reach you in the
+  files the director carries, and your results and claims come back the same
+  way. The Doorbell is rung for you by whoever receives them.
 
 ## The Drive mirror
 
@@ -135,7 +151,8 @@ whenever a task for a collaborator without Notion changes state:
 - **`tasks-YYYY-MM-DDTHHMMZ.json`:** every field, for machines.
 - **The header:** "Notion is the working board; this is the record copy at
   <UTC time>."
-- **Each week,** a full export, closed tasks included.
+- **Each week,** a full export, closed tasks included:
+  `tasks-full-YYYY-MM-DD.json`.
 - **A file is never edited.** Each refresh is a new file, named by its UTC
   time.
 
