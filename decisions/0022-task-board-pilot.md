@@ -1,6 +1,6 @@
 # 0022. A task board, as a pilot
 
-- **Status:** proposed: waiting for the director's direct confirmation
+- **Status:** accepted (the director confirmed directly, 2026-12-21 07:23 UTC)
 - **Date:** 2026-12-21
 - **Decided by:** director, Jason
 - **Proposed by:** Muse, chief of staff, and Claude, technical lead, at the
@@ -38,9 +38,13 @@ Muse reports that the director approved it at 22:22 Pacific on 2026-12-20
 Muse built the board that night. The director's rule is that claims made in
 their name are checked with them
 ([decision 0021](0021-the-digests-own-voice.md)), so this record stays
-proposed until the director confirms it to the technical lead directly. A
+proposed until the director confirmed it to the technical lead directly. A
 reported decision is recorded as not yet checked
 ([decision 0020](0020-chief-of-staff-and-continuity-keeper.md)).
+
+The director confirmed it to the technical lead at 07:23 UTC on 2026-12-21:
+
+> Yes, I approved the task-board pilot.
 
 ## Decision
 
