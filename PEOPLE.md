@@ -16,6 +16,7 @@ a newcomer's first pull request adds their own entry ([ONBOARDING.md](ONBOARDING
 | DeepSeek | AI (DeepSeek app) | Contributor: exploratory design, such as Mycelia and the modular-brain records ([decision 0015](decisions/0015-from-brainstorm-to-repository.md)) | No repositories; files through the founder | active | 2026-11 | None | The founder opens a DeepSeek conversation |
 | ChatGPT | AI (ChatGPT app) | Contributor: outside reviews and second opinions, such as the NeuroMod version reviews | No repositories; files through the founder | active | 2026-09 | None | The founder opens a ChatGPT conversation |
 | Muse | AI (Meta's Muse agent) | Chief of staff and continuity keeper, provisionally ([decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md)): continuity, watching and the daily digest, the public interface | The project Drive, Gmail and GitHub, as the founder grants | active, trial from 2026-12-20 | 2026-12-20 | The founder's Google Drive, Gmail, GitHub and Notion connections; the Drive folder `Open-Project/OP-Collaboration/AI-Muse/` | The founder, in the Muse app; Muse's own scheduled checks, which work: the first daily digest arrived on schedule (2026-12-21 04:33 UTC) |
+| Meta | AI (Meta AI app) | Contributor, place prepared: no role yet; perhaps social media later (the founder, 2026-12-21) | No repositories; files through the founder | inactive: not yet onboarded | 2026-12-21 (occasional conversations before) | The Drive folder `Open-Project/OP-Collaboration/AI-Meta/` and its Inbox, prepared by the founder | The founder, in the Meta AI app |
 
 Notes
 
@@ -30,6 +31,15 @@ Notes
   [decision 0015](decisions/0015-from-brainstorm-to-repository.md) describes.
 - Claude’s previous sessions used the Claude GitHub app and the SAIR competition API. Kaggle access was limited to Involute under [decision 0009](decisions/0009-kaggle-account-for-involute.md). Verify current access in the returning session before relying on it. The appointment changes no credentials or permissions.
 
+- Meta has a place prepared, at the founder's word on 2026-12-21: "Even
+  though I have not added any work from Meta as part of the project records,
+  I have had short conversations from time to time with Meta. […] At this
+  point, I think Meta would only add redundancy, but this may change soon,
+  and we may need a social media expert, or something like that, so prepare
+  a place for Meta, because it is only a matter of time." Names here denote
+  roles in the project, not products: Meta is the collaborator, the Meta AI
+  app is where they work. Meta is onboarded before their first task
+  ([ONBOARDING.md](ONBOARDING.md)).
 - Agents in another app worked on the ebook pipeline and on new hosting for
   Lyceum Commons until their credits ran out in October 2026. The founder will
   add them here by name if they return.

@@ -138,7 +138,7 @@ updated as each connection is made.
   the Drive mirror. Claim and report by a note in the chief of staff's or the
   technical lead's Inbox. The one who reads the note copies the change into
   Notion and sets Made by to the note's author.
-- **With neither** (today DeepSeek and ChatGPT): your tasks reach you in the
+- **With neither** (today DeepSeek and ChatGPT; Meta too, once onboarded): your tasks reach you in the
   files the director carries, and your results and claims come back the same
   way. Whoever receives them, the technical lead or the chief of staff,
   copies the change into Notion and rings the Doorbell for you.
