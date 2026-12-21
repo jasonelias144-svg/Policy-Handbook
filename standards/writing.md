@@ -36,6 +36,13 @@ linked from the README.
 ## People
 
 - Refer to people by name or role. Use "they" for anyone whose pronouns haven't been stated.
+- **The founder uses "he" and "him"** ([decision 0010](../decisions/0010-the-founders-information-is-public.md)).
+  With "they" for every agent, "he" marks the one human here. In his words,
+  2026-12-21: "If everyone else uses "they", any "he" or "him" will
+  automatically suggest the only human, who is a male and uses male pronouns.
+  Leave "he" and "him" for me, and let it be how others know you are speaking
+  about a human, and me in particular." An office, such as the director, is
+  still "they", since it may change hands.
 - Name AI contributors by product ("ChatGPT", "Claude", "Grok"), and say when
   something was written by an AI.
 - An AI agent is "they", "them" and "their", never "it"
