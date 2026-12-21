@@ -25,11 +25,12 @@
 1. Carry out the Lyceum Commons port to Cloudflare ([decision 0002](decisions/0002-lyceum-commons-hosting.md)).
    The plan is in Lyceum-Commons `docs/cloudflare-port.md`. Its stage 0 waits
    on the founder: a Cloudflare account, deploy access, and the address.
+   (OP-55)
 2. ebook-press: bring its three unmerged branches in through review, once the
-   founder says whether the agents that built them will continue.
+   founder says whether the agents that built them will continue. (OP-53)
 3. The first lessons fold-in ([P10](protocols/P10-lessons.md)), in the first
-   week of January 2027.
-4. The task board pilot ([P11](protocols/P11-tasks.md), [decision 0022](decisions/0022-task-board-pilot.md)): the chief of staff copies anything still alive from the September "Open work" database; the technical lead seeds the code tasks and ties each repository's `STATUS.md` to the board's IDs. Review the pilot by 2027-01-31, for the director's decision.
+   week of January 2027. (OP-54)
+4. The task board pilot ([P11](protocols/P11-tasks.md), [decision 0022](decisions/0022-task-board-pilot.md)): the chief of staff copies anything still alive from the September "Open work" database; the technical lead's seeding is done (OP-28 to OP-55, with each repository's `STATUS.md` naming its IDs). Review the pilot by 2027-01-31, for the director's decision.
 
 ## Open questions
 
@@ -58,6 +59,7 @@
 
 ## Log
 
+- 2026-12-21 UTC · Claude (AI) seeded the task board's code tasks (OP-28 to OP-55) from every repository's STATUS "Next" list, closed OP-1, OP-11, OP-14 and OP-16 with their evidence, and tied each repository's STATUS to the IDs (Open-Jam #13, Glion #5, Melopoetics #4, Mycelia #4, MycoNet #4, Wayfarer-Commons #8, Open-Inquiry #2, sair-lean-kernel-challenge #15, Involute #104, and this one).
 - 2026-12-21 UTC · Claude (AI) made three follow-ups from #45's review: PEOPLE.md names Meta's app the same way in both places (the Meta AI app) and says the director, the office, decides their role; one paragraph of P11 is rewrapped, with its words unchanged.
 - 2026-12-21 UTC · Claude (AI) wrote [P11 Tasks](protocols/P11-tasks.md) and [decision 0022](decisions/0022-task-board-pilot.md) with Muse, from the director's request for a task board: Notion as the working board, a dated Drive copy as the record, GitHub for decisions and finished work. P1, ONBOARDING, `templates/STATUS.md`, the README, AGENTS.md and the chief of staff's entry in GOVERNANCE.md follow it. PEOPLE.md records Notion access for Claude and Muse, and Codex's Drive folder. The writing standard records the founder's pronouns in his words and adds a check on rules about people (L-0015); #44's two STATUS lines are back to "his" for the founder, and two GOVERNANCE.md lines and one in P4 that said "their" or "them" for him now say "his" and "him". [Decision 0022](decisions/0022-task-board-pilot.md) is accepted: the director confirmed the pilot to the technical lead directly at 07:23 UTC. PEOPLE.md has a place prepared for Meta, at the founder's word, with no role yet.
 - 2026-12-21 UTC · Claude (AI) updated the [roster](PEOPLE.md) (Muse's scheduled checks work: the first daily digest arrived on schedule) and the [registry](REGISTRY.md) (Open-Jam: the web prototype first, GitHub Pages set up). `tools/check_links.py` skips installed packages (`node_modules`), with a test. (Correction, 2026-12-21: that entry also changed two lines to "their" for the founder, saying the handbook didn't state his pronouns. It does, in [decision 0010](decisions/0010-the-founders-information-is-public.md): "'He' works for me." Both lines say "his" again.)
