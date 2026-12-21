@@ -129,9 +129,10 @@ The work up to that step can be queued and done as usual. At the step:
 
 ## Who reaches what
 
-[PEOPLE.md](../PEOPLE.md) records who can reach Notion and the Drive. Today
-besides the founder, only Claude and Muse can reach Notion. The director expected that only Gemini
-would lack a connector; PEOPLE.md is updated as each connection is made.
+[PEOPLE.md](../PEOPLE.md) records who can reach Notion and the Drive.
+Today, besides the founder, only Claude and Muse can reach Notion. The
+director expected that only Gemini would lack a connector; PEOPLE.md is
+updated as each connection is made.
 
 - **With the Drive but not Notion** (today Gemini and Codex): your board is
   the Drive mirror. Claim and report by a note in the chief of staff's or the

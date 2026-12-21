@@ -41,13 +41,16 @@ linked from the README.
   to the technical lead on 2026-12-21: "If everyone else uses 'they', any
   'he' or 'him' will automatically suggest the only human, who is a male and
   uses male pronouns. Leave 'he' and 'him' for me, and let it be how others
-  know you are speaking about a human, and me in particular." An office,
-  such as the director, is still "they", since it may change hands
+  know you are speaking about a human, and me in particular." When a
+  sentence speaks of whoever holds an office, such as the director, that
+  holder is "they", since the office may change hands
   ([GOVERNANCE.md](../GOVERNANCE.md#roles)).
-- **Check the record before applying a rule about a person.** What someone
-  wants to be called, their pronouns and what of theirs is public are in
-  [PEOPLE.md](../PEOPLE.md) and the decisions it cites. Check there, not in
-  your own notes ([L-0015](../LESSONS.md)).
+- **Check the record before applying a rule about a person.** Names and roles
+  are in [PEOPLE.md](../PEOPLE.md); pronouns are in this section; what of a
+  person's is public is in [P8, "People's data"](../protocols/P8-access.md#peoples-data);
+  and for the founder, all three rest on
+  [decision 0010](../decisions/0010-the-founders-information-is-public.md).
+  Check there, not in your own notes ([L-0015](../LESSONS.md)).
 - Name AI contributors by product ("ChatGPT", "Claude", "Grok"), and say when
   something was written by an AI.
 - An AI agent is "they", "them" and "their", never "it"
