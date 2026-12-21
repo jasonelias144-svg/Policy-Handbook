@@ -34,6 +34,7 @@
 
 ## Open questions
 
+- For the founder: whether the technical lead's readings of [decision 0023](decisions/0023-numbers-on-the-public-site.md#how-the-technical-lead-applies-it) are right. They cover what counts as another model, identifiers, counts, numbers inside apps, "heavily tested" and scope. (asked 2026-12-21)
 - For the founder: whether to ask GitHub Support to remove the copies GitHub
   keeps of private files published by mistake
   ([incident 2026-12-20](incidents/2026-12-20-private-files-published.md)).
@@ -59,7 +60,7 @@
 
 ## Log
 
-- 2026-12-21 UTC · Claude (AI) recorded the founder's rule for numbers on the public site, in his words ([decision 0023](decisions/0023-numbers-on-the-public-site.md)): none by default; only heavily and transparently tested comparisons between our own models, or verifiable architectural specifications, each linked to its method and results; never comparisons with other models. The [evidence standard](standards/evidence.md) points to it, and Open-Project-Site's rules follow it.
+- 2026-12-21 UTC · Claude (AI) recorded the founder's rule for numbers on the public site, in his words ([decision 0023](decisions/0023-numbers-on-the-public-site.md)): none by default; only heavily and transparently tested comparisons between our own models, or verifiable architectural specifications, each linked to its method and results; never comparisons with other models. The [evidence standard](standards/evidence.md) points to it, and Open-Project-Site's rules follow it (Open-Project-Site #2). It also records his follow-up: an unverified figure is investigated, not set aside.
 - 2026-12-21 UTC · Claude (AI) added Open-Project-Site to the [registry](REGISTRY.md). The founder created the repository for the project's website; it is set up ([#1](https://github.com/jasonelias144-svg/Open-Project-Site/pull/1)) with Muse's design language. Open-Jam's row now says its web prototype is live.
 - 2026-12-21 UTC · Claude (AI) seeded the task board's code tasks (OP-28 to OP-55) from every repository's STATUS "Next" list, closed OP-1, OP-11, OP-14 and OP-16 with their evidence, and tied each repository's STATUS to the IDs (Open-Jam #13, Glion #5, Melopoetics #4, Mycelia #4, MycoNet #4, Wayfarer-Commons #8, Open-Inquiry #2, sair-lean-kernel-challenge #15, Involute #104, and this one).
 - 2026-12-21 UTC · Claude (AI) made three follow-ups from #45's review: PEOPLE.md names Meta's app the same way in both places (the Meta AI app) and says the director, the office, decides their role; one paragraph of P11 is rewrapped, with its words unchanged.

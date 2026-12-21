@@ -2,17 +2,19 @@
 
 - **Status:** accepted
 - **Date:** 2026-12-21
-- **Decided by:** founder, Jason
+- **Decided by:** founder and director, Jason
 - **Recorded by:** Claude, technical lead
 
 ## Context
 
-The first homepage study (Muse's midpoint design, in review for
-Open-Project-Site) showed a dozen project figures in tiles and cards: Bricks
-laid, a model's version and parameter count, the length of a run, page and
-record counts. Its claims pass found several overstated. The same day, Glion's
-Honest Crucible v4 needed five independent reviews before four small figures
-were worded honestly. On 2026-12-21 the founder set the rule, in his words:
+The third homepage study, Muse's midpoint design, in review for
+Open-Project-Site, showed more than a dozen project figures in tiles and
+cards: Bricks laid, a model's version and parameter count, the length of a run,
+page and record counts. Its claims pass found several overstated. The same day,
+Glion's Honest Crucible v4
+([Glion #7](https://github.com/jasonelias144-svg/Glion/pull/7)) needed five
+independent reviews before its small figures were worded honestly. On
+2026-12-21 the founder set the rule, in his words:
 
 > As a rule, we should not report numbers in the site, but save those for the
 > project files and the daily reports. But any number we post will be treated
@@ -31,50 +33,80 @@ were worded honestly. On 2026-12-21 the founder set the rule, in his words:
 > post numbers. We do not want to mislead that we think we are further along
 > than we are.
 
+Asked how this applies to a large figure nobody had verified (NeuroMod v144's
+parameter count), he added:
+
+> We should be able to verify the number. The code is all in existence. If the
+> number can be verified, let's verify. If verified it is significant, it
+> deserves to be taken seriously, and to investigates critically. Not just
+> dismissed and reported and not verified. That potentially neglects to give
+> attention to potentially significant results. Let's not assume numbers are
+> off because they are large or haven't been verified. Those are the numbers we
+> should investigate.
+
 ## Decision
 
 1. **The public site posts no numbers by default.** It describes what the
-   project is doing, objectively, in words. Numbers belong in the
-   repositories and the daily digest, beside their methods.
-2. **Two kinds of number may appear, and only after heavy, transparent
-   testing:**
+   project is doing objectively, in words. Numbers belong in the project files
+   (the repositories and the project Drive) and the daily digest, beside their
+   methods.
+2. **Any number the site does post is treated as a scientific claim.**
+3. **Only the most modest results, and only two kinds of number:**
    - **comparisons between our own models**, such as one MycoNet variant
      against another;
-   - **architectural specifications**, such as a parameter count, that anyone
-     can verify from a published file.
+   - **architectural specifications with verifiable numbers of parameters.**
 
-   Each one links to its testing method and results, so a reader can find
-   both from the number.
-3. **No comparisons with other models or other people's work.** We are not
-   competing. That covers rival baselines inside our own benchmarks and
-   competition scores and leaderboards.
-4. **Modest by default.** Where a result can be stated more or less strongly,
-   the site states it less strongly, as the project's reviews found it.
+   Each must be heavily and transparently tested. Its testing method and
+   results are public and linked, so a reader can find both from the number.
+4. **No numbers comparing our models with other models.** We are not competing.
+5. **Never suggest that we are further along than we are.** Where a result can
+   be stated more or less strongly, the site states it less strongly, as the
+   project's reviews found it.
+6. **An unverified figure is investigated, not set aside.** Where the code and
+   data exist, the figure is verified, and a significant one is examined
+   critically. Until it is verified, it stays off the site.
 
 ## How the technical lead applies it
 
-These are the technical lead's readings of the rule, for the founder to
-correct:
+These readings are the technical lead's, not the founder's. They are put to
+him as an open question in [STATUS.md](../STATUS.md#open-questions), and he
+may correct any of them.
 
+- **"Other models"** includes rival baselines inside our own benchmarks, other
+  people's models and work, and competition scores and leaderboards. So Glion's
+  "MycoNet leads the best rival" stays off the site. "Within MycoNet,
+  conductance adds most" could appear once heavily tested.
+- **Trivial baselines and computed optima are part of the method,** not other
+  models. Examples are a constant policy, or Glion's percentage of the exact
+  Bayes ceiling. They belong on the method page a number links to, not on the
+  site itself.
 - **Dates, stage numbers and version names are identifiers, not
-  measurements.** They may appear in text ("since 2001", "stage 014", "NeuroMod
-  v144"), but not as headline figures or tiles.
-- **Counts that describe the record**, such as pages, records, links, Bricks
-  or hours of a run, are numbers under the rule and stay off the site by
-  default.
-- **A reported figure nobody has verified**, such as NeuroMod v144's
-  parameter count, is not a verifiable specification, and stays off.
+  measurements.** They may appear in text and as labels, for example on a
+  timeline ("2001", "stage 014", "NeuroMod v144"). They don't appear as
+  headline figures or tiles.
+- **Counts that describe the record,** such as pages, records, links, Bricks or
+  hours of a run, are numbers under the rule and stay off the site by default.
+- **Numbers inside an app** are part of the app, not claims about the project:
+  for example, a tempo shown by the Open Jam prototype, or the data a page shows
+  a visitor about themselves.
 - **"Heavily tested"** means at least what [the evidence
-  standard](../standards/evidence.md) asks of a measured result, plus an
-  independent review ([P4](../protocols/P4-review.md)) of the wording the site
-  will use.
-- **Scope.** The rule names the site. Announcements, once the outreach hold
-  lifts, are expected to follow it too. That is for the founder to confirm
-  then.
+  standard](../standards/evidence.md) asks of a measured result, including
+  rules 6 (predict first, test once) and 8 (reproduce from a clean copy). It
+  also needs an independent review ([P4](../protocols/P4-review.md)) of the
+  wording the site will use.
+- **Verified so far:** NeuroMod v144's parameter count, 414,720,579, was verified
+  from the published weights on 2026-12-21
+  ([NeuroMod #51](https://github.com/jasonelias144-svg/NeuroMod/pull/51)). It is
+  the sum of three separately stored parts. Whether and how the site states it
+  follows items 3 to 5.
+- **Scope.** The rule names the site. Other public pages the project already
+  has, such as the Open Jam prototype and the founder's GitHub profile, and any
+  announcements once the outreach hold lifts, are expected to follow it. That
+  is for the founder to confirm.
 
-## Alternatives considered
+## Options considered
 
-- **Numbers with evidence labels** (the site's first rule, "every project
+- **Numbers with evidence labels,** the site's first rule ("every project
   figure … carries its status"). Replaced: a label beside a figure on a
   homepage still reads as a claim of progress.
 - **No numbers at all, ever.** Not chosen: the founder allows internal
@@ -82,12 +114,17 @@ correct:
 
 ## Consequences
 
-- Open-Project-Site's rules (its `AGENTS.md`) follow this decision. The next
-  homepage version drops the figures in the midpoint study's tiles and cards.
-- The chief of staff, who builds the site, and every collaborator who
-  proposes site content, work to it.
-- The evidence standard is unchanged. It still governs every number in the
-  repositories and reports.
+- Open-Project-Site's rules (its `AGENTS.md`) follow this decision
+  ([Open-Project-Site #2](https://github.com/jasonelias144-svg/Open-Project-Site/pull/2)).
+  The next homepage version drops the figures in the midpoint study's tiles and
+  cards.
+- The chief of staff, who builds the site, and every collaborator who proposes
+  site content, work to it.
+- The evidence standard gains one pointer to this decision. It still governs
+  every number in the project files and reports, and every number the site
+  posts.
+- A correction to any reading above needs a new record that supersedes this
+  one, because accepted records aren't edited.
 
 ## Dissent
 
