@@ -33,8 +33,10 @@
 4. The task board pilot ([P11](protocols/P11-tasks.md), [decision 0022](decisions/0022-task-board-pilot.md)): the chief of staff copies anything still alive from the September "Open work" database; the technical lead's seeding is done (OP-28 to OP-55, with each repository's `STATUS.md` naming its IDs). Review the pilot by 2027-01-31, for the director's decision.
 5. Cooperative language ([decision 0024](decisions/0024-cooperative-language-stated-once.md)):
    sweep the project's own writing in every public repository, the most
-   visible first, each through a reviewed pull request; then add a check that
-   flags contest words in new writing, with the technical terms allowed.
+   visible first, each through a reviewed pull request; add one sentence and
+   a link to the policy in Open-Inquiry's README ("How the method fits
+   together"); then add a check that flags contest words in new writing, with
+   the technical terms allowed.
 
 ## Open questions
 

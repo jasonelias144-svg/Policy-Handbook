@@ -8,9 +8,9 @@
 ## Context
 
 While deciding which numbers may appear on the public site
-([decision 0023](0023-numbers-on-the-public-site.md)), the founder said the
-project's purpose is "to demonstrate a different way of doing things, one
-based on collaboration and cooperation as the fundamental principles of
+([decision 0023](0023-numbers-on-the-public-site.md)), the founder said his
+goal is "to demonstrate a different way of doing things, one based on
+collaboration and cooperation as the fundamental principles of
 organization". In the same message, on 2026-12-21, he went on:
 
 > Sooner should actively remove all language from our project records that
@@ -22,12 +22,16 @@ organization". In the same message, on 2026-12-21, he went on:
 > careful to consider these things and look over all language of the project
 > that is public.
 
-The technical lead counted the competitive and adversarial words in the 15
-public repositories. Most of them are technical terms with another meaning
-(a musical beat, a note's attack, an attacker in a security threat model) or
-sit in verbatim records and preserved original releases. The lead proposed
-keeping those records word for word, sweeping the project's own writing, and
-adding a check. The founder replied:
+The technical lead counted the competitive and adversarial words in 15 of
+the project's public repositories. Most of them are technical terms with
+another meaning (a musical beat, a note's attack, an attacker in a security
+threat model) or sit in verbatim records and preserved original releases. The
+lead proposed four steps: record the principle in the writing standard; sweep
+the project's own writing, repository by repository; add a check for new
+writing; and leave verbatim records and preserved originals word for word,
+with a short reader's note where a public edition is published. The lead
+asked: "Should verbatim records and preserved original releases stay word for
+word, with a reader's note added?" The founder replied:
 
 > Sounds good. But we don't have to keep reminding that we are not competing,
 > only comparing. We can state it once in the methodology and then follow it
@@ -40,12 +44,11 @@ adding a check. The founder replied:
 
 ## Decision
 
-1. **Public language is cooperative.** Language in the project's public
-   writing that could be interpreted as adversarial is removed, whatever was
-   intended by it.
+1. **Language that could be interpreted as adversarial is removed** from the
+   project's public language, even if never intended as such.
 2. **The policy is stated once, and followed.** It is stated in the policy
-   documents and the methodology. Other documents follow it in their words
-   and actions, without disclaimers explaining what we are not doing.
+   documents and the methodology. We follow it with our words and actions,
+   without disclaimers explaining what we are not doing.
 3. **We hold ourselves most strictly to the standards we claim**, because
    they are what others will hold us to.
 
@@ -55,35 +58,50 @@ These readings are the technical lead's, put to the founder as an open
 question in [STATUS.md](../STATUS.md#open-questions). He may correct any of
 them, through a new record that supersedes this one.
 
-- **Where it is stated:** in the [writing standard](../standards/writing.md#cooperative-language)
-  for the project's writing, and in [decision 0023](0023-numbers-on-the-public-site.md)
-  for numbers on the site. Open Inquiry's method page links to them. Nothing
-  else restates it.
-- **What changes:** the project's own writing: READMEs, status notes,
-  documentation, pages, pull requests, commit messages and code comments.
-  Contest framing (beating, winning, rivals, defeating, dominating, arenas,
-  battles, pitting one thing against another) becomes a plain description of
-  what was done and found.
+- **"Records" and "Sounds good":** his first message says to remove such
+  language from "our project records". His reply, "Sounds good", answered
+  the lead's plan, which keeps verbatim records and preserved originals word
+  for word; its "But" then dropped the reader's notes. So this decision reads
+  "records" as the project's own writing.
+- **Where it is stated:** for the project's writing, in the [writing
+  standard](../standards/writing.md#cooperative-language); for numbers on the
+  site, in [decision 0023](0023-numbers-on-the-public-site.md); and in the
+  methodology, by one sentence and a link in Open Inquiry's README, to be
+  added in the sweep (STATUS, Next item 5). Nothing else restates it.
+- **What changes:** the project's own writing from now on, and its current
+  READMEs, status notes, documentation, pages and our own code comments.
+  Contest framing (beating, leading, winning, rivals, defeating, dominating,
+  arenas, battles, pitting one thing against another) becomes a plain
+  description of what was done and found.
 - **What stays:**
   - **Words that are the precise technical term** and mean something else:
     a musical beat or a note's attack, an attacker or attack in a security
     threat model, and similar. Where a reader could misread one, the
     document says what it means, once, in plain words.
-  - **Verbatim records, quotations and collaborators' preserved originals**
-    stay as written, as the writing standard already asks. The policy
-    documents say so once; individual records carry no notes.
+  - **Verbatim records, quotations and collaborators' preserved originals,
+    including their code,** stay as written, as the writing standard already
+    asks. The policy documents say so once; individual records carry no
+    notes.
+  - **Accepted decision records, past commits and past pull requests** stay
+    as they are, since none of them is edited after the fact.
+  - **Proper names,** such as the name of a competition or a dataset.
   - **Competitions the project took part in** are described as taking part,
-    with their published results stated plainly.
-- **Accountability:** a check flags contest words in new writing, with the
-  technical terms allowed. The monthly lessons fold-in
-  ([P10](../protocols/P10-lessons.md)) reviews how the standard is being
-  followed, and any slip is recorded as a lesson.
+    with their published results stated plainly in the project files. On the
+    public site, [decision 0023](0023-numbers-on-the-public-site.md) decides
+    which numbers, if any, appear.
+- **No disclaimers about this policy** means no notes explaining what we are
+  not doing. It doesn't remove provenance, credit or the labels that say an
+  AI wrote something, which other rules require.
+- **Accountability:** a check will flag contest words in new writing, with
+  the technical terms allowed (STATUS, Next item 5). The monthly lessons
+  fold-in ([P10](../protocols/P10-lessons.md)) reviews how the standard is
+  being followed, and any slip is recorded as a lesson.
 
 ## Options considered
 
-- **A note on every document or record** saying the project compares and
-  doesn't compete. Not chosen: the founder asked for the policy to be stated
-  once and followed.
+- **A short reader's note on each public edition of a record,** the lead's
+  first proposal. Not chosen: the founder asked for the policy to be stated
+  once and followed, without disclaimers everywhere.
 - **Editing verbatim records to remove adversarial words.** Not chosen: the
   records' value is that they are exactly what was said, and editing them
   would break their checks.
@@ -92,7 +110,8 @@ them, through a new record that supersedes this one.
 
 - The project's own writing in every public repository is swept, the most
   visible first, each repository through a reviewed pull request.
-- New writing is held to it from now on, by the check and by review.
+- New writing is held to it from now on, by review, and by the check once it
+  exists.
 - A correction to any reading above needs a new record that supersedes this
   one, because accepted records aren't edited.
 
