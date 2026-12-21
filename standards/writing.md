@@ -18,8 +18,7 @@ memory. Write for them.
 
 The project is organized on collaboration and cooperation
 ([decision 0024](../decisions/0024-cooperative-language-stated-once.md)). Our
-own writing follows from that, and this is where it is stated for that
-writing:
+own writing follows from that. This section states the policy for it:
 - **Say what was done and found.** State a comparison as a comparison: the
   results side by side, and the difference between them. Not as one thing
   beating, leading, winning over or defeating another.

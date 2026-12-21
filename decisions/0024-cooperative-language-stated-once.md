@@ -81,7 +81,7 @@ them, through a new record that supersedes this one.
   - **Verbatim records, quotations and collaborators' preserved originals,
     including their code,** stay as written, as the writing standard already
     asks. The policy documents say so once; individual records carry no
-    notes.
+    notes about this policy.
   - **Accepted decision records, past commits and past pull requests** stay
     as they are, since none of them is edited after the fact.
   - **Proper names,** such as the name of a competition or a dataset.
@@ -99,8 +99,8 @@ them, through a new record that supersedes this one.
 
 ## Options considered
 
-- **A short reader's note on each public edition of a record,** the lead's
-  first proposal. Not chosen: the founder asked for the policy to be stated
+- **A short reader's note on each public edition of a verbatim record or
+  preserved original,** part of the lead's proposal. Not chosen: the founder asked for the policy to be stated
   once and followed, without disclaimers everywhere.
 - **Editing verbatim records to remove adversarial words.** Not chosen: the
   records' value is that they are exactly what was said, and editing them
