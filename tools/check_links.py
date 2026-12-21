@@ -54,8 +54,15 @@ def has_anchor(target, anchor, anchors):
     return anchor in anchors.get(target, set())
 
 
+def markdown_files():
+    """Every Markdown file under the current folder, except installed packages."""
+    found = glob.glob("**/*.md", recursive=True) + glob.glob(".github/**/*.md", recursive=True)
+    # node_modules holds other people's packages (a repository's test tools), not our documentation.
+    return sorted({f for f in found if "node_modules" not in f.split(os.sep)})
+
+
 def main():
-    files = sorted(set(glob.glob("**/*.md", recursive=True) + glob.glob(".github/**/*.md", recursive=True)))
+    files = markdown_files()
     anchors = {os.path.normpath(f): destinations(text(f)) for f in files}
     problems = []
     for f in files:

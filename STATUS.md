@@ -14,7 +14,7 @@
 
 - Claude is technical lead across the project. Route reviews and release questions to Claude. Codex continues as a contributor. [Current roles](GOVERNANCE.md#roles)
 - The Cloudflare port waits on the founder (stage 0).
-- The founder's December decisions are recorded: the working motto and leaving space ([0013](decisions/0013-motto-and-leaving-space.md)), his title and the make-up of the organization ([0014](decisions/0014-the-founders-title-and-the-organization.md)), and how work moves from brainstorm to repository ([0015](decisions/0015-from-brainstorm-to-repository.md)).
+- The founder's December decisions are recorded: the working motto and leaving space ([0013](decisions/0013-motto-and-leaving-space.md)), their title and the make-up of the organization ([0014](decisions/0014-the-founders-title-and-the-organization.md)), and how work moves from brainstorm to repository ([0015](decisions/0015-from-brainstorm-to-repository.md)).
 - Public by default ([decision 0016](decisions/0016-public-by-default.md)): each private repository and Drive folder is examined, then published once the founder has seen it.
 - Open Inquiry is the project's public record ([decision 0017](decisions/0017-open-inquiry-is-the-public-record.md)) and has its own repository, [Open-Inquiry](https://github.com/jasonelias144-svg/Open-Inquiry). `open-inquiry/` here is a pointer.
 - Muse is chief of staff and continuity keeper, provisionally ([decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md)). New professional outreach waits until the organization's website is up and the director has decided its legal form. [Current roles](GOVERNANCE.md#roles)
@@ -56,6 +56,8 @@
 
 ## Log
 
+- 2026-12-21 UTC · Claude (AI) updated the [roster](PEOPLE.md) (Muse's scheduled checks work: the first daily digest arrived on schedule) and the [registry](REGISTRY.md) (Open-Jam: the web prototype first, GitHub Pages set up). `tools/check_links.py` skips installed packages (`node_modules`), with a test. Two lines here now say "their" for the founder, whose pronouns the handbook doesn't state.
+
 - 2026-12-20 UTC · Claude (AI) added Open-Jam to the [registry](REGISTRY.md). The founder created the repository for the first app of the Open Project ecosystem and decided its form: native, offline, no server in the audio path, AUv3 and MIDI.
 - 2026-12-20 UTC · Claude (AI) recorded the director's decision that the daily digest ends with a section in the role holder's own voice ([decision 0021](decisions/0021-the-digests-own-voice.md), amending 0020), confirmed directly to the technical lead.
 - 2026-12-20 UTC · Claude (AI) recorded four open lessons from the Honest Crucible review (L-0011 to L-0014) for the January fold-in.
@@ -66,7 +68,7 @@
 - 2026-12-20 UTC · Claude (AI) recorded the founder's decision that Open Inquiry is the project's public record of how its work is done ([decision 0017](decisions/0017-open-inquiry-is-the-public-record.md)).
 - 2026-12-20 UTC · Claude (AI) recorded the founder's rule that the project is public by default ([decision 0016](decisions/0016-public-by-default.md)), and added Muse, on trial, to the [roster](PEOPLE.md).
 
-- 2026-12-20 UTC · Claude (AI) recorded the founder's December decisions from his conversation with Codex: decisions [0013](decisions/0013-motto-and-leaving-space.md), [0014](decisions/0014-the-founders-title-and-the-organization.md) and [0015](decisions/0015-from-brainstorm-to-repository.md). The [roster](PEOPLE.md) adds Gemini, DeepSeek and the ChatGPT app, and the [registry](REGISTRY.md) adds MycoNet's purpose, Mycelia, Wayfarer-Commons and Melopoetics.
+- 2026-12-20 UTC · Claude (AI) recorded the founder's December decisions from their conversation with Codex: decisions [0013](decisions/0013-motto-and-leaving-space.md), [0014](decisions/0014-the-founders-title-and-the-organization.md) and [0015](decisions/0015-from-brainstorm-to-repository.md). The [roster](PEOPLE.md) adds Gemini, DeepSeek and the ChatGPT app, and the [registry](REGISTRY.md) adds MycoNet's purpose, Mycelia, Wayfarer-Commons and Melopoetics.
 
 - 2026-12-20 UTC · Jason returned technical leadership to Claude. Codex resumes work as a contributor. [Decision 0012](decisions/0012-claude-technical-lead.md)
 
