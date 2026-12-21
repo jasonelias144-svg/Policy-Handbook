@@ -31,9 +31,14 @@
 3. The first lessons fold-in ([P10](protocols/P10-lessons.md)), in the first
    week of January 2027. (OP-54)
 4. The task board pilot ([P11](protocols/P11-tasks.md), [decision 0022](decisions/0022-task-board-pilot.md)): the chief of staff copies anything still alive from the September "Open work" database; the technical lead's seeding is done (OP-28 to OP-55, with each repository's `STATUS.md` naming its IDs). Review the pilot by 2027-01-31, for the director's decision.
+5. Cooperative language ([decision 0024](decisions/0024-cooperative-language-stated-once.md)):
+   sweep the project's own writing in every public repository, the most
+   visible first, each through a reviewed pull request; then add a check that
+   flags contest words in new writing, with the technical terms allowed.
 
 ## Open questions
 
+- For the founder: whether the technical lead's readings of [decision 0024](decisions/0024-cooperative-language-stated-once.md#how-the-technical-lead-applies-it) are right. They cover where the policy is stated, what changes (the project's own writing), what stays (precise technical terms, verbatim records and preserved originals, competitions described as taking part) and how the project holds itself to it (a check and the monthly fold-in). Recommendation: confirm them as written. (asked 2026-12-21)
 - For the founder: whether the technical lead's readings of [decision 0023](decisions/0023-numbers-on-the-public-site.md#how-the-technical-lead-applies-it) are right. They cover project files and daily reports, what counts as another model (the founder has since said verified comparisons with our yardsticks may appear, for comparison, not competition), computed optima treated like yardsticks, standard methods named openly like open-source models, wording comparisons as comparisons, identifiers, counts, numbers inside apps, "heavily tested", modesty, unverified figures (kept off the site while they are verified) and scope. Recommendation: confirm them as written. (asked 2026-12-21)
 - For the founder: whether to ask GitHub Support to remove the copies GitHub
   keeps of private files published by mistake
@@ -67,6 +72,7 @@ None yet. NeuroMod v144's parameter count is being counted
 
 ## Log
 
+- 2026-12-21 UTC · Claude (AI) recorded the founder's direction on language, in his words ([decision 0024](decisions/0024-cooperative-language-stated-once.md)): public language is cooperative, the policy is stated once and followed without disclaimers, and the project holds itself most strictly to the standards it claims. The [writing standard](standards/writing.md#cooperative-language) states it. Next: a sweep of the project's own writing in every public repository, and a check for new writing.
 - 2026-12-21 UTC · Claude (AI) recorded the founder's rule for numbers on the public site, in his words ([decision 0023](decisions/0023-numbers-on-the-public-site.md)): none by default; only heavily and transparently tested comparisons between our own models, verifiable architectural specifications, or verified comparisons with the standard methods we code as yardsticks, each linked to its method and results; never numbers comparing our models with other models; open-source models stated openly. The [evidence standard](standards/evidence.md) points to it, and Open-Project-Site's rules follow it (Open-Project-Site #2). It also records his follow-up: an unverified figure is investigated, not dismissed.
 - 2026-12-21 UTC · Claude (AI) added Open-Project-Site to the [registry](REGISTRY.md). The founder created the repository for the project's website; it is set up ([#1](https://github.com/jasonelias144-svg/Open-Project-Site/pull/1)) with Muse's design language. Open-Jam's row now says its web prototype is live.
 - 2026-12-21 UTC · Claude (AI) seeded the task board's code tasks (OP-28 to OP-55) from every repository's STATUS "Next" list, closed OP-1, OP-11, OP-14 and OP-16 with their evidence, and tied each repository's STATUS to the IDs (Open-Jam #13, Glion #5, Melopoetics #4, Mycelia #4, MycoNet #4, Wayfarer-Commons #8, Open-Inquiry #2, sair-lean-kernel-challenge #15, Involute #104, and this one).
