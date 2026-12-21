@@ -13,7 +13,7 @@ cards: Bricks laid, a model's version and parameter count, the length of a run,
 page and record counts. Its claims pass found several overstated. The same day,
 Glion's Honest Crucible v4
 ([Glion #7](https://github.com/jasonelias144-svg/Glion/pull/7)) needed five
-independent reviews before its small figures were worded honestly. On
+independent reviews before its small figures were worded as the evidence supports. On
 2026-12-21 the founder set the rule, in his words:
 
 > As a rule, we should not report numbers in the site, but save those for the
@@ -33,8 +33,8 @@ independent reviews before its small figures were worded honestly. On
 > post numbers. We do not want to mislead that we think we are further along
 > than we are.
 
-Asked how this applies to a large figure nobody had verified (NeuroMod v144's
-parameter count), he added:
+When the technical lead said that NeuroMod v144's parameter count stays off
+the site because no one had verified it, he replied:
 
 > We should be able to verify the number. The code is all in existence. If the
 > number can be verified, let's verify. If verified it is significant, it
@@ -44,27 +44,29 @@ parameter count), he added:
 > off because they are large or haven't been verified. Those are the numbers we
 > should investigate.
 
+Two of the count's three parts had in fact already been counted from the
+published weights, on 2026-12-09, in NeuroMod's
+`study/judan-commons/full-parent-parity.json`. The total had not.
+
 ## Decision
 
 1. **The public site posts no numbers by default.** It describes what the
-   project is doing objectively, in words. Numbers belong in the project files
-   (the repositories and the project Drive) and the daily digest, beside their
-   methods.
+   project is doing objectively, in words. Numbers are saved for the project
+   files and the daily reports.
 2. **Any number the site does post is treated as a scientific claim.**
 3. **Only the most modest results, and only two kinds of number:**
-   - **comparisons between our own models**, such as one MycoNet variant
-     against another;
+   - **comparisons between our own models**;
    - **architectural specifications with verifiable numbers of parameters.**
 
    Each must be heavily and transparently tested. Its testing method and
    results are public and linked, so a reader can find both from the number.
 4. **No numbers comparing our models with other models.** We are not competing.
-5. **Never suggest that we are further along than we are.** Where a result can
-   be stated more or less strongly, the site states it less strongly, as the
-   project's reviews found it.
-6. **An unverified figure is investigated, not set aside.** Where the code and
-   data exist, the figure is verified, and a significant one is examined
-   critically. Until it is verified, it stays off the site.
+5. **Never suggest that we are further along than we are.** Be modest about
+   all results.
+6. **An unverified figure is investigated, not dismissed.** If a number can be
+   verified, it is verified. A verified result that is significant is taken
+   seriously and investigated critically. No number is assumed to be off
+   because it is large or hasn't been verified.
 
 ## How the technical lead applies it
 
@@ -72,10 +74,13 @@ These readings are the technical lead's, not the founder's. They are put to
 him as an open question in [STATUS.md](../STATUS.md#open-questions), and he
 may correct any of them.
 
+- **Project files and daily reports** are the repositories, the project Drive
+  and the daily digest. A number kept there sits beside its method.
 - **"Other models"** includes rival baselines inside our own benchmarks, other
   people's models and work, and competition scores and leaderboards. So Glion's
-  "MycoNet leads the best rival" stays off the site. "Within MycoNet,
-  conductance adds most" could appear once heavily tested.
+  "MycoNet leads PerChannel-EMA+Bias" stays off the site. Our own models are
+  compared with each other, for example one MycoNet variant against another:
+  "Within MycoNet, conductance adds most" could appear once heavily tested.
 - **Trivial baselines and computed optima are part of the method,** not other
   models. Examples are a constant policy, or Glion's percentage of the exact
   Bayes ceiling. They belong on the method page a number links to, not on the
@@ -91,14 +96,19 @@ may correct any of them.
   a visitor about themselves.
 - **"Heavily tested"** means at least what [the evidence
   standard](../standards/evidence.md) asks of a measured result, including
-  rules 6 (predict first, test once) and 8 (reproduce from a clean copy). It
-  also needs an independent review ([P4](../protocols/P4-review.md)) of the
-  wording the site will use.
-- **Verified so far:** NeuroMod v144's parameter count, 414,720,579, was verified
-  from the published weights on 2026-12-21
-  ([NeuroMod #51](https://github.com/jasonelias144-svg/NeuroMod/pull/51)). It is
-  the sum of three separately stored parts. Whether and how the site states it
-  follows items 3 to 5.
+  rule 8 (reproduce from a clean copy) and, for a comparison, rule 6 (predict
+  first, test once). It also needs an independent review
+  ([P4](../protocols/P4-review.md)) of the wording the site will use.
+- **Modest:** where a result can be stated more or less strongly, the site
+  states it less strongly, as the project's reviews found it.
+- **An unverified figure stays off the site** until it is verified and tested
+  as item 3 asks. Item 6 asks for the verification; it does not put the figure
+  on the site.
+- **Being verified:** NeuroMod v144's reported parameter count (414,720,579,
+  from Gemini's manifest) is being counted from the published weights, as
+  item 6 asks ([NeuroMod #51](https://github.com/jasonelias144-svg/NeuroMod/pull/51)).
+  Figures verified under this decision are listed in
+  [STATUS.md](../STATUS.md), which can be kept up to date.
 - **Scope.** The rule names the site. Other public pages the project already
   has, such as the Open Jam prototype and the founder's GitHub profile, and any
   announcements once the outreach hold lifts, are expected to follow it. That
@@ -116,7 +126,7 @@ may correct any of them.
 
 - Open-Project-Site's rules (its `AGENTS.md`) follow this decision
   ([Open-Project-Site #2](https://github.com/jasonelias144-svg/Open-Project-Site/pull/2)).
-  The next homepage version drops the figures in the midpoint study's tiles and
+  The midpoint study comes onto the site without the figures in its tiles and
   cards.
 - The chief of staff, who builds the site, and every collaborator who proposes
   site content, work to it.
