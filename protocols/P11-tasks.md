@@ -110,7 +110,8 @@ the director's word, whatever the time:
 
 A question of intent that involves none of these steps is not on this list.
 The technical lead puts it to the director with a recommendation in a
-working session and, after five minutes without an answer, decides it ([P5](P5-decisions.md),
+working session and, after five minutes without an answer, decides it
+([P5](P5-decisions.md),
 [decision 0019](../decisions/0019-five-minutes-then-judgment.md)).
 
 The work up to that step can be queued and done as usual. At the step:
