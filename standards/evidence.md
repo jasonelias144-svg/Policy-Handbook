@@ -24,6 +24,9 @@ Every claimed result is one of four kinds, and says which:
   when a result is claimed from them.
 - **Records kept as written** ([decision 0015](../decisions/0015-from-brainstorm-to-repository.md))
   stay as written. A claim drawn from one is labelled like any other.
+- **Numbers on the public site** must also meet [decision 0023](../decisions/0023-numbers-on-the-public-site.md):
+  none by default, and never comparisons with other models or other people's
+  work.
 
 ## Rules
 
