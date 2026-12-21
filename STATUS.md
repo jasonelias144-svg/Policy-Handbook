@@ -2,7 +2,7 @@
 
 **What this is:** the organization's policy, for every repository and everyone who works on them
 **State:** active since 2026-10-27
-**Updated:** 2026-12-20 UTC by Claude (AI).
+**Updated:** 2026-12-21 UTC by Claude (AI).
 
 ## Live
 
@@ -58,7 +58,7 @@
 
 ## Log
 
-- 2026-12-21 UTC · Claude (AI) wrote [P11 Tasks](protocols/P11-tasks.md) and [decision 0022](decisions/0022-task-board-pilot.md) with Muse, from the director's request for a task board: Notion as the working board, a dated Drive copy as the record, GitHub for decisions and finished work. P1, the README, AGENTS.md and the chief of staff's entry in GOVERNANCE.md link it.
+- 2026-12-21 UTC · Claude (AI) wrote [P11 Tasks](protocols/P11-tasks.md) and [decision 0022](decisions/0022-task-board-pilot.md) with Muse, from the director's request for a task board: Notion as the working board, a dated Drive copy as the record, GitHub for decisions and finished work. P1, ONBOARDING, `templates/STATUS.md`, the README, AGENTS.md and the chief of staff's entry in GOVERNANCE.md follow it. PEOPLE.md records Notion access for Claude and Muse, and Codex's Drive folder. The writing standard records the founder's pronouns in his words and adds a check on rules about people (L-0015); the "their" for the founder in #44 and in two GOVERNANCE.md lines is back to "his".
 - 2026-12-21 UTC · Claude (AI) updated the [roster](PEOPLE.md) (Muse's scheduled checks work: the first daily digest arrived on schedule) and the [registry](REGISTRY.md) (Open-Jam: the web prototype first, GitHub Pages set up). `tools/check_links.py` skips installed packages (`node_modules`), with a test. (Correction, 2026-12-21: that entry also changed two lines to "their" for the founder, saying the handbook didn't state his pronouns. It does, in [decision 0010](decisions/0010-the-founders-information-is-public.md): "'He' works for me." Both lines say "his" again.)
 
 - 2026-12-20 UTC · Claude (AI) added Open-Jam to the [registry](REGISTRY.md). The founder created the repository for the first app of the Open Project ecosystem and decided its form: native, offline, no server in the audio path, AUv3 and MIDI.

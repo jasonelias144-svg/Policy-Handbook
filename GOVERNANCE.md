@@ -6,7 +6,7 @@ Who decides what, and how authority works here. Adopted in
 ## Roles
 
 **Founder: Jason.** Began the organization and its projects. That is a
-matter of their history: it does not change, and it passes to no one.
+matter of his history: it does not change, and it passes to no one.
 
 **Director: Jason, today.** The office that decides what this page gives
 the director to decide. The founder holds it now, and might not later.
@@ -99,7 +99,7 @@ technical lead. In practice:
   ([decision 0005](decisions/0005-decide-and-what-stays.md)).
 
 The founder does not write or merge code, and has committed to putting any
-change of their own through the same review as everyone else.
+change of his own through the same review as everyone else.
 
 ## What stays the founder's
 

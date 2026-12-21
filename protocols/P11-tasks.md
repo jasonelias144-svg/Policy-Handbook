@@ -89,7 +89,7 @@ board.
   - In progress: the chief of staff asks its claimant, and returns it to the
     pool if the claim has lapsed.
   - In review: the chief of staff asks the reviewer ([P4](P4-review.md)).
-  - Waiting for the director: it goes into the digest's questions for them.
+  - Waiting for the director: the digest lists it as waiting for them.
   - A task Queued for 7 days is looked at again when the queues are
     restocked.
 
@@ -102,15 +102,16 @@ the director's word, whatever the time:
   deleting data that can't be recovered, decisions about people, and accounts
   and keys;
 - outreach, speaking for the director, signing them up for anything, and
-  cancelling anything of theirs
+  deleting or cancelling anything of theirs
   ([decision 0020](../decisions/0020-chief-of-staff-and-continuity-keeper.md),
   [decision 0021](../decisions/0021-the-digests-own-voice.md));
 - acts that are the founder's own ([P5](P5-decisions.md)), and outward acts
   that can't be undone.
 
-An intent question with a recommendation is not on this list. It follows
-[P5](P5-decisions.md) and decision 0019: after five minutes without an
-answer, the technical lead decides it.
+A question of intent that involves none of these steps is not on this list.
+The technical lead puts it to the director with a recommendation and, after
+five minutes without an answer, decides it ([P5](P5-decisions.md),
+[decision 0019](../decisions/0019-five-minutes-then-judgment.md)).
 
 The work up to that step can be queued and done as usual. At the step:
 - **Wait:** the task is Blocked, waiting for the director.
@@ -129,7 +130,7 @@ The work up to that step can be queued and done as usual. At the step:
 ## Who reaches what
 
 [PEOPLE.md](../PEOPLE.md) records who can reach Notion and the Drive. Today
-only Claude and Muse can reach Notion. The director expected that only Gemini
+besides the founder, only Claude and Muse can reach Notion. The director expected that only Gemini
 would lack a connector; PEOPLE.md is updated as each connection is made.
 
 - **With the Drive but not Notion** (today Gemini and Codex): your board is
@@ -138,7 +139,8 @@ would lack a connector; PEOPLE.md is updated as each connection is made.
   Notion and sets Made by to the note's author.
 - **With neither** (today DeepSeek and ChatGPT): your tasks reach you in the
   files the director carries, and your results and claims come back the same
-  way. The Doorbell is rung for you by whoever receives them.
+  way. Whoever receives them, the technical lead or the chief of staff,
+  copies the change into Notion and rings the Doorbell for you.
 
 ## The Drive mirror
 
