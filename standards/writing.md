@@ -48,7 +48,7 @@ linked from the README.
 - **Check the record before applying a rule about a person.** Names and roles
   are in [PEOPLE.md](../PEOPLE.md); pronouns are in this section; what of a
   person's is public is in [P8, "People's data"](../protocols/P8-access.md#peoples-data);
-  and for the founder, all three rest on
+  and for the founder, his pronouns and what of his is public rest on
   [decision 0010](../decisions/0010-the-founders-information-is-public.md).
   Check there, not in your own notes ([L-0015](../LESSONS.md)).
 - Name AI contributors by product ("ChatGPT", "Claude", "Grok"), and say when

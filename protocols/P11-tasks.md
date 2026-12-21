@@ -109,8 +109,8 @@ the director's word, whatever the time:
   that can't be undone.
 
 A question of intent that involves none of these steps is not on this list.
-The technical lead puts it to the director with a recommendation and, after
-five minutes without an answer, decides it ([P5](P5-decisions.md),
+The technical lead puts it to the director with a recommendation in a
+working session and, after five minutes without an answer, decides it ([P5](P5-decisions.md),
 [decision 0019](../decisions/0019-five-minutes-then-judgment.md)).
 
 The work up to that step can be queued and done as usual. At the step:
@@ -138,7 +138,8 @@ updated as each connection is made.
   the Drive mirror. Claim and report by a note in the chief of staff's or the
   technical lead's Inbox. The one who reads the note copies the change into
   Notion and sets Made by to the note's author.
-- **With neither** (today DeepSeek and ChatGPT; Meta's access is settled when they are onboarded): your tasks reach you in the
+- **With neither** (today DeepSeek and ChatGPT; Meta's access is settled
+  when they are onboarded): your tasks reach you in the
   files the director carries, and your results and claims come back the same
   way. Whoever receives them, the technical lead or the chief of staff,
   copies the change into Notion and rings the Doorbell for you.
