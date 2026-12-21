@@ -8,97 +8,145 @@ capable of doing so as well, it will typically flow from me through you or
 Claude."
 
 This protocol is a pilot until 2027-01-31
-([decision 0022](../decisions/0022-task-board-pilot.md)). The monthly fold-in
-([P10](P10-lessons.md)) and a review at the end of January can change it.
+([decision 0022](../decisions/0022-task-board-pilot.md)). Like every protocol,
+it is kept by the technical lead ([GOVERNANCE.md](../GOVERNANCE.md)). The
+monthly fold-in ([P10](P10-lessons.md)) can change it. Whether the pilot
+continues after January is the director's decision.
 
 ## Where things live
 
 | What | Where | Role |
 |---|---|---|
-| The working board | Notion: *Open Project / Tasks*, in the project's workspace | Where tasks are added, claimed and closed |
-| The record copy | Drive: `Open-Project/OP-Collaboration/Task-Boards/` | Dated copies, append-only; the board for anyone without Notion |
-| Decisions and done work | GitHub | Pull requests, verdicts, decision records ([P4](P4-review.md), [P5](P5-decisions.md)) |
+| The working board | Notion: *Open Project / Tasks*, in the founder's workspace | Where tasks are added, queued, claimed and closed |
+| The record copy | Drive: `Open-Project/OP-Collaboration/Task-Boards/` | Dated copies, never edited; the board for anyone without Notion |
+| Decisions and finished work | GitHub | Pull requests, verdicts and decision records ([P4](P4-review.md), [P5](P5-decisions.md)) |
+| Proposals, ideas and visitors' reports | GitHub issues | As before ([P2](P2-proposals.md), [CONTRIBUTING.md](../CONTRIBUTING.md)) |
 
 The board is a queue, not a record. A task is finished when its evidence
-exists: a merged pull request, a commit, or a file on the Drive.
+exists.
 
 ## A task
 
-One row in the Tasks database. Its properties:
+A task is one row in the Tasks database, with these properties:
 
 | Property | What it holds |
 |---|---|
 | **Task** | What to do, verb first: "Add PlayerClock to the bench" |
 | **ID** | `OP-` and a number, assigned by Notion. Use it in `STATUS.md`, commits, notes and the mirror. |
 | **Status** | Pool · Queued · In progress · Blocked · In review · Done · Parked · Dead end |
-| **Queue** | Whose queue the task is waiting in, before anyone claims it |
+| **Queue** | Whose queue the task waits in, before anyone claims it |
 | **Claimant** | Who has taken it |
 | **Made by** | Who wrote the task or last changed it, since everyone reaches Notion through the founder's account |
 | **Project** | A repository, or Drive, Site or Admin |
 | **Type** | code · review · research · writing · music · admin |
-| **Priority, Size** | P1 to P3; S, M or L |
+| **Priority** | High · Normal · Low |
+| **Size** | S · M · L |
 | **Depends on** | Other tasks that must finish first |
 | **Done when** | Required. The check that proves it. For code, the command or CI result: "CI green and `bench.cjs --check` passes". |
-| **Evidence** | A link to the pull request, commit or file. Required for Done. |
+| **Evidence** | Required for Done. For code, the merged pull request. For other work, the file, record or receipt that shows it. |
 | **Source** | Who asked, and where: "Jason in chat, 2026-12-21" |
-| **Needs Jason** | Ticked for spending, accounts, outreach, people, or publishing anything that might be private |
-| **Private** | Ticked to keep the task out of any public export |
+| **Needs director** | Ticked when the work includes a step only the director can take (below) |
+| **Private** | Ticked to keep the task's details out of the mirror and any public export (below) |
 | **Salvage** | For a dead end: what is worth keeping |
 | **Last touched** | When the task last changed |
 
-Names in Queue, Claimant and Made by are the people and agents in
-[PEOPLE.md](../PEOPLE.md): Jason, Claude, Codex, Gemini, Muse, ChatGPT,
-DeepSeek, Meta AI.
+Queue, Claimant and Made by use the names in [PEOPLE.md](../PEOPLE.md). A
+name is added there first, by the director's decision, and then to the
+board.
 
 ## How a task moves
 
 - **Adding.** Anyone may add a task.
-  - The technical lead shapes code tasks, giving each its Project and Done
-    when. The chief of staff shapes the rest.
+  - The technical lead shapes code tasks, giving each its Project, Done when
+    and Priority. The chief of staff shapes the rest.
   - Tasks from the founder's conversations come in through either of them,
     with Source filled in.
-  - A task that needs the founder is ticked Needs Jason and waits for their
-    yes ([decision 0019](../decisions/0019-five-minutes-then-judgment.md)).
-- **Queuing.** The chief of staff keeps at least five ready tasks in each
-  active collaborator's queue, drawing on the pool.
+  - When an issue becomes work, whoever takes it adds a task that links the
+    issue. Code tasks don't need an issue of their own.
+- **Queuing.** The chief of staff keeps each active collaborator's queue
+  stocked with at least five ready tasks, within the scope PEOPLE.md gives
+  them. A task is ready when nothing it depends on is unfinished and its Done
+  when is written.
 - **Claiming.**
-  - To claim a task, set yourself as Claimant and the status to In progress,
-    and ring the Doorbell.
+  - To claim a task, set yourself as Claimant and the status to In progress.
+    Then ring the Doorbell: leave a short note in the Drive folder
+    `Open-Project/OP-Collaboration/Doorbell/` saying who has something
+    waiting where.
   - The first claim wins; the chief of staff settles any collision.
   - No one has more than two tasks in progress at once.
 - **Review.** In review means a pull request is waiting for its recorded
   verdict ([P4](P4-review.md)).
-- **Done.** The claimant sets Done and links the evidence. Code is done when
-  its pull request is merged with its verdict.
+- **Done.** Whoever sees the evidence first sets Done and links it: the
+  claimant, the reviewer who merges, or the chief of staff.
 - **Not done.**
   - Blocked: say what blocks it.
   - Parked: say why. A superseded task is parked with a note naming its
     replacement.
   - Dead end: record what was learned in Salvage, and add a lesson if one
     applies ([P10](P10-lessons.md)).
-- **Stale claims.** A task Queued or In progress and untouched for 7 days
-  appears under board health. The chief of staff asks its claimant, then
-  returns it to the pool.
+- **Stale work.** A task In progress or In review, untouched for 7 days,
+  appears under board health. The chief of staff asks its claimant, and
+  returns it to the pool if the claim has lapsed. A task Queued for 7 days is
+  looked at again when the queues are restocked.
+
+## Steps only the director can take
+
+Tick **Needs director** when the work includes a step that only the director
+can take:
+- the actions that still wait for their word under
+  [decision 0019](../decisions/0019-five-minutes-then-judgment.md): spending
+  money, publishing anything that might be private, deleting data that can't
+  be recovered, decisions about people, and accounts and keys;
+- questions of intent ([P5](P5-decisions.md#intent-or-code)), and acts that
+  are the founder's own;
+- anything that can't be undone.
+
+The work up to that step can be queued and done as usual. At the step:
+- **Wait:** the task is Blocked, waiting for the director.
+- **Ask:** the technical lead or the chief of staff asks the director
+  directly, with a recommendation.
+- **Record the answer** where the work is recorded: in the pull request, a
+  decision record, or a note quoting the director. A yes written only on the
+  board doesn't count. Everyone edits the board through the founder's
+  account, so a yes there is a claim made in the director's name, and such
+  claims are checked with them ([decision 0021](../decisions/0021-the-digests-own-voice.md)).
+- **Clear the tick:** whoever received the answer unticks the box and links
+  the record.
 
 ## Collaborators without Notion
 
-Some collaborators can't reach Notion; today that is Gemini and DeepSeek.
-Their board is the Drive mirror. They claim and report by a note in the
-chief of staff's or the technical lead's Inbox, and the recipient copies the
-change into Notion with their name in Made by.
+Collaborators who can't reach Notion work from the Drive mirror; today that
+is Gemini (the director, 2026-12-20). They claim and report by a note in the
+chief of staff's or the technical lead's Inbox. The one who reads the note
+copies the change into Notion and sets Made by to the note's author.
+
+A collaborator with no Drive access either, such as DeepSeek, gets their
+tasks in the files the director carries to them ([PEOPLE.md](../PEOPLE.md)).
+Their results come back the same way.
 
 ## The Drive mirror
 
-The chief of staff writes it every day, with the digest, and again when a
-task for a collaborator without Notion changes state:
+The chief of staff writes the mirror every day, with the digest, and again
+whenever a task for a collaborator without Notion changes state:
 
-- **`board-YYYY-MM-DD.md`:** for people, with one section per queue, open work
-  first. It also lists Done and Dead end tasks from the last 7 days.
-- **`tasks-YYYY-MM-DD.json`:** every field, for machines.
+- **`board-YYYY-MM-DDTHHMMZ.md`:** for people, with one section per queue,
+  open work first. It also lists Done and Dead end tasks from the last 7
+  days.
+- **`tasks-YYYY-MM-DDTHHMMZ.json`:** every field, for machines.
 - **The header:** "Notion is the working board; this is the record copy at
   <UTC time>."
 - **Each week,** a full export, closed tasks included.
-- **Files are never edited:** a new day, a new file.
+- **A file is never edited.** Each refresh is a new file, named by its UTC
+  time.
+
+**What the mirror shows:**
+- **It is a working record inside the project Drive,** not a public export.
+  Publishing the folder, or anything in it, is checked like any other
+  publication ([decision 0016](../decisions/0016-public-by-default.md),
+  [P8](P8-access.md)).
+- **A Private task appears with its ID, title and status only.** Its details
+  stay in the private record it points to, and reach a collaborator the way
+  private records already do: through the director.
 
 ## The rules that always hold
 
@@ -106,20 +154,21 @@ task for a collaborator without Notion changes state:
   task can't authorize anything its writer couldn't.
 - **Write a task as if it might be published.** Personal or financial detail
   goes in a private record that the task points to, never in the task
-  itself. Private keeps a task out of public exports
-  ([decision 0016](../decisions/0016-public-by-default.md)).
-- **One queue.** Code tasks don't also get a GitHub issue by default: the pull
-  request is the record. Open an issue only for a discussion that belongs
-  outside a pull request.
-- **`STATUS.md` stays.** Each repository's "Next" list is its short working
-  memory ([P1](P1-sessions.md)). A "Next" item that is also on the board
-  names its ID: "OP-12".
+  itself.
+- **The order of work:**
+  1. what the founder asks;
+  2. your queue on the board;
+  3. the top of "Next" in the repository's `STATUS.md`
+     ([P1](P1-sessions.md#at-the-start)).
+- **`STATUS.md` stays each repository's short working memory.** A "Next" item
+  that is also on the board names its ID, such as "OP-12". When they
+  disagree, the technical lead brings them back into step.
 
 ## Who does what
 
 - **The chief of staff** builds and curates the board, keeps the queues
-  full, runs the mirror and reports board health in the digest.
-- **The technical lead** takes in code tasks, keeps this protocol, and ties
-  each repository's `STATUS.md` to the board's IDs.
-- **The founder** decides anything ticked Needs Jason, and changes this
-  protocol.
+  stocked, runs the mirror, and reports board health in the digest.
+- **The technical lead** takes in code tasks and sets their priority, keeps
+  this protocol, and ties each repository's `STATUS.md` to the board's IDs.
+- **The director** takes the steps only they can take, and decides whether
+  the pilot continues.

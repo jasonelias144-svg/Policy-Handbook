@@ -30,7 +30,8 @@ items that points to the records here and never replaces them; watching and
 follow-through, with a daily digest to the Inbox of everyone who works here
 (their folder for incoming files on the project Drive); and the project's public interface.
 The holder also curates the task board ([P11](protocols/P11-tasks.md)): queues
-kept full, the Drive mirror, board health in the digest. The holder decides no technical question and merges nothing: their GitHub work
+kept stocked, the Drive mirror, board health in the digest.
+The holder decides no technical question and merges nothing: their GitHub work
 goes through pull requests that the technical lead reviews and merges. The
 digest ends with a section in the holder's own voice: ideas, collaborations and
 discussions they moderate, offered as invitations, never as decisions

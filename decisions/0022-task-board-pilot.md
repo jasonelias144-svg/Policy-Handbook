@@ -33,11 +33,12 @@ They then asked Muse and Claude to settle it together:
 
 Muse and Claude agreed a protocol through their Drive Inboxes (Muse's
 proposal; Claude's reply, claude-0037; Muse's agreement with three additions).
-Muse reports that the director approved it at 22:22 Pacific on 2026-12-20:
-"Approved — build the pilot and make it official." Muse built the board that
-night. Under the director's rule that claims made in their name are checked
-with them, this record stays proposed until the director confirms it to the
-technical lead directly.
+Muse reports that the director approved it at 22:22 Pacific on 2026-12-20
+(06:22 UTC on 2026-12-21): "Approved — build the pilot and make it official."
+Muse built the board that night. The director's rule is that claims made in
+their name are checked with them
+([decision 0021](0021-the-digests-own-voice.md)), so this record stays
+proposed until the director confirms it to the technical lead directly.
 
 ## Decision
 
@@ -48,23 +49,26 @@ technical lead directly.
     without Notion.
   - GitHub stays the record of decisions and finished work.
 - **The September "Open work" database is left as it is,** as the record of an
-  earlier phase. Anything still alive in it is copied to the new board, with
-  its source recorded.
+  earlier phase. The chief of staff copies anything still alive in it to the
+  new board, with its source recorded.
 - **The chief of staff curates the board and runs the mirror.** The technical
   lead takes in code tasks and keeps the protocol.
-- **At the end of January** the pilot is reviewed: kept, changed or replaced,
+- **At the end of January** the technical lead and the chief of staff review
+  the pilot, and the director decides whether to keep, change or replace it,
   with a new decision record.
 
 ## Options considered
 
 - **Expanding the September "Open work" database.** Muse's first proposal.
   Declined: it holds the Lyceum staff queue, and mixing two phases' tasks
-  would blur both. The founder keeps earlier phases intact as history.
+  would blur both. The director keeps the records of earlier phases intact:
+  "preserved for historical integrity" (2026-12-20, on the Drive's Archive
+  folder).
 - **GitHub issues and projects as the board.** Declined for now: Gemini,
-  DeepSeek, ChatGPT and Meta AI can't reach GitHub, and the founder chose
-  Notion.
+  DeepSeek and ChatGPT can't reach GitHub, and the director chose Notion.
+  Issues keep their existing uses ([P2](../protocols/P2-proposals.md)).
 - **The Drive alone.** Declined: files can't be filtered, claimed or kept
-  current the way a database can, and the founder chose Notion. The Drive
+  current the way a database can, and the director chose Notion. The Drive
   keeps the record.
 
 ## Consequences
@@ -76,6 +80,12 @@ technical lead directly.
 - **Two lists can disagree:** the board and the repositories' `STATUS.md`
   files. The technical lead keeps them in step, and the digest reports where
   they differ.
-- **Notion's free plan has limits.** Muse found the workspace solo and older
-  than the plan's new block cap. If a limit is reached, the review comes
-  early.
+- **Notion's free plan limits how much a workspace can hold.** Muse found the
+  workspace has a single member and predates the plan's newer limit. If a
+  limit is reached, the review comes early.
+- **Who can reach Notion** is recorded in [PEOPLE.md](../PEOPLE.md): today
+  Claude and Muse, through connectors to the founder's workspace.
+
+## Dissent
+
+None recorded.

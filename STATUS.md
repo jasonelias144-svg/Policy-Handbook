@@ -29,6 +29,7 @@
    founder says whether the agents that built them will continue.
 3. The first lessons fold-in ([P10](protocols/P10-lessons.md)), in the first
    week of January 2027.
+4. The task board pilot ([P11](protocols/P11-tasks.md), [decision 0022](decisions/0022-task-board-pilot.md)): the chief of staff copies anything still alive from the September "Open work" database; the technical lead seeds the code tasks and ties each repository's `STATUS.md` to the board's IDs. Review the pilot by 2027-01-31, for the director's decision.
 
 ## Open questions
 
