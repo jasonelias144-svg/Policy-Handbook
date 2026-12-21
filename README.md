@@ -67,6 +67,7 @@ The details are in [GOVERNANCE.md](GOVERNANCE.md).
 | P8 | [Access](protocols/P8-access.md) | Accounts, keys, secrets or identity are involved |
 | P9 | [Repositories](protocols/P9-repositories.md) | A repository is created, set up, renamed, made public or retired |
 | P10 | [Lessons](protocols/P10-lessons.md) | You learn something that should change how we work |
+| P11 | [Tasks](protocols/P11-tasks.md) | You add, claim or finish a task on the board |
 
 Standards for the work itself: [code](standards/code.md),
 [evidence](standards/evidence.md), [writing](standards/writing.md), and
@@ -97,7 +98,7 @@ ONBOARDING.md        joining, returning and leaving
 PEOPLE.md            who works here, in what role, with what access
 REGISTRY.md          every repository: purpose, state, links
 open-inquiry/        a pointer: Open Inquiry has its own repository (decision 0017)
-protocols/           P1-P10: how work is done
+protocols/           P1-P11: how work is done
 standards/           code, evidence, writing, archiving and the round-table method
 LESSONS.md           what the work has taught us, and the rule each lesson became
 templates/           STATUS.md, AGENTS.md, CLAUDE.md, decision and incident
