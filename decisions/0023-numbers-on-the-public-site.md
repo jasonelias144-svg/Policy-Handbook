@@ -13,7 +13,8 @@ cards: Bricks laid, a model's version and parameter count, the length of a run,
 page and record counts. Its claims pass found several overstated. The same day,
 Glion's Honest Crucible v4
 ([Glion #7](https://github.com/jasonelias144-svg/Glion/pull/7)) needed five
-independent reviews before its small figures were worded as the evidence supports. On
+independent reviews before its small figures were worded as the evidence
+supports. On
 2026-12-21 the founder set the rule, in his words:
 
 > As a rule, we should not report numbers in the site, but save those for the
@@ -48,15 +49,27 @@ Two of the count's three parts had in fact already been counted from the
 published weights, on 2026-12-09, in NeuroMod's
 `study/judan-commons/full-parent-parity.json`. The total had not.
 
+Asked whether the site can show numbers comparing our models with the
+standard methods we code into our own benchmarks as yardsticks, he replied:
+
+> Sure. We can show the numbers that have been verified for comparison, not
+> competition. We are not trying to beat anyone. In fact, my goal is to
+> demonstrate a different way of doing things, one based on collaboration and
+> cooperation as the fundamental principles of organization, and not
+> competition based, division-oriented principles that have dominated for
+> long enough. That is the philosophy.
+
 ## Decision
 
 1. **The public site posts no numbers by default.** It describes what the
    project is doing objectively, in words. Numbers are saved for the project
    files and the daily reports.
 2. **Any number the site does post is treated as a scientific claim.**
-3. **Only the most modest results, and only two kinds of number:**
+3. **Only the most modest results, and only these kinds of number:**
    - **comparisons between our own models**;
-   - **architectural specifications with verifiable numbers of parameters.**
+   - **architectural specifications with verifiable numbers of parameters;**
+   - **verified comparisons with the standard methods we code as yardsticks,**
+     shown for comparison, not competition. We are not trying to beat anyone.
 
    Each must be heavily and transparently tested. Its testing method and
    results are public and linked, so a reader can find both from the number.
@@ -76,15 +89,20 @@ may correct any of them.
 
 - **Project files and daily reports** are the repositories, the project Drive
   and the daily digest. A number kept there sits beside its method.
-- **"Other models"** includes rival baselines inside our own benchmarks, other
-  people's models and work, and competition scores and leaderboards. So Glion's
-  "MycoNet leads PerChannel-EMA+Bias" stays off the site. Our own models are
-  compared with each other, for example one MycoNet variant against another:
-  "Within MycoNet, conductance adds most" could appear once heavily tested.
-- **Trivial baselines and computed optima are part of the method,** not other
-  models. Examples are a constant policy, or Glion's percentage of the exact
-  Bayes ceiling. They belong on the method page a number links to, not on the
-  site itself.
+- **"Other models"** means other people's models and work, and competition
+  scores and leaderboards. The standard methods we code into our own
+  benchmarks as yardsticks, such as a per-channel moving average or a
+  constant policy, and computed optima such as Glion's exact Bayes ceiling,
+  are part of our method, not other models: item 3 allows verified
+  comparisons with them. Our own models are compared with each other, for
+  example one MycoNet variant against another: "Within MycoNet, conductance
+  adds most" could appear once heavily tested. Any open-source model or
+  standard method the project uses is named openly.
+- **Comparison, not competition, in the wording:** results appear side by
+  side, as differences, never as one method beating, leading or winning over
+  another. Glion's "MycoNet leads PerChannel-EMA+Bias" would appear, once
+  heavily tested, as the two scores side by side and the difference between
+  them, with what that difference does and doesn't show.
 - **Dates, stage numbers and version names are identifiers, not
   measurements.** They may appear in text and as labels, for example on a
   timeline ("2001", "stage 014", "NeuroMod v144"). They don't appear as
@@ -100,7 +118,8 @@ may correct any of them.
   first, test once). It also needs an independent review
   ([P4](../protocols/P4-review.md)) of the wording the site will use.
 - **Modest:** where a result can be stated more or less strongly, the site
-  states it less strongly, as the project's reviews found it.
+  uses the weaker statement, and never states more than the project's reviews
+  found.
 - **An unverified figure stays off the site** until it is verified and tested
   as item 3 asks. Item 6 asks for the verification; it does not put the figure
   on the site.

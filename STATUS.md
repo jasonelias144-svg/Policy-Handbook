@@ -34,7 +34,7 @@
 
 ## Open questions
 
-- For the founder: whether the technical lead's readings of [decision 0023](decisions/0023-numbers-on-the-public-site.md#how-the-technical-lead-applies-it) are right. They cover what counts as another model, identifiers, counts, numbers inside apps, "heavily tested", modesty, unverified figures and scope. Recommendation: confirm them as written. (asked 2026-12-21)
+- For the founder: whether the technical lead's readings of [decision 0023](decisions/0023-numbers-on-the-public-site.md#how-the-technical-lead-applies-it) are right. They cover project files and daily reports, what counts as another model (the founder has since said verified comparisons with our yardsticks may appear, for comparison, not competition), wording comparisons as comparisons, identifiers, counts, numbers inside apps, "heavily tested", modesty, unverified figures (kept off the site while they are verified) and scope. Recommendation: confirm them as written. (asked 2026-12-21)
 - For the founder: whether to ask GitHub Support to remove the copies GitHub
   keeps of private files published by mistake
   ([incident 2026-12-20](incidents/2026-12-20-private-files-published.md)).
@@ -50,6 +50,8 @@
 - For the founder, when the time comes: the organization's legal form (a nonprofit is intended), and whether to write a declaration of purpose first, as Codex suggested ([decision 0014](decisions/0014-the-founders-title-and-the-organization.md)).
 
 ## Figures verified under decision 0023
+
+A figure listed here has been verified. It goes on the site only after item 3's testing and a P4 review of its wording.
 
 None yet. NeuroMod v144's parameter count is being counted
 ([NeuroMod #51](https://github.com/jasonelias144-svg/NeuroMod/pull/51)).
