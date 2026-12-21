@@ -14,8 +14,7 @@ page and record counts. Its claims pass found several overstated. The same day,
 Glion's Honest Crucible v4
 ([Glion #7](https://github.com/jasonelias144-svg/Glion/pull/7)) needed five
 independent reviews before its small figures were worded as the evidence
-supports. On
-2026-12-21 the founder set the rule, in his words:
+supports. On 2026-12-21 the founder set the rule, in his words:
 
 > As a rule, we should not report numbers in the site, but save those for the
 > project files and the daily reports. But any number we post will be treated
@@ -49,13 +48,14 @@ Two of the count's three parts had in fact already been counted from the
 published weights, on 2026-12-09, in NeuroMod's
 `study/judan-commons/full-parent-parity.json`. The total had not.
 
-The technical lead explained that Glion's benchmark also runs a few simple,
+When the technical lead asked whether the methods our benchmarks run beside
+MycoNet count as "other models", the founder said: "If we are using open
+source models they should be stated openly." He asked what was meant. The
+technical lead explained that Glion's benchmark also runs a few simple,
 standard methods, coded by us as yardsticks (for example a running average
 kept for each input), so that MycoNet's score has something to be measured
-against. In the same exchange the founder said: "If we are using open source
-models they should be stated openly." Asked by the lead whether the site can
-show numbers comparing our models with the standard methods we code as
-yardsticks, he replied:
+against. Asked by the lead whether the site can show numbers comparing our
+models with the standard methods we code as yardsticks, he replied:
 
 > Sure. We can show the numbers that have been verified for comparison, not
 > competition. We are not trying to beat anyone. In fact, my goal is to
@@ -71,15 +71,15 @@ yardsticks, he replied:
    files and the daily reports.
 2. **Any number the site does post is treated as a scientific claim.**
 3. **Only the most modest results, and only these kinds of number:**
-   - **comparisons between our own models**;
+   - **comparisons between our own models;**
    - **architectural specifications with verifiable numbers of parameters;**
    - **verified comparisons with the standard methods we code as yardsticks,**
      shown for comparison, not competition. We are not trying to beat anyone.
 
-   Open-source models we use are stated openly.
-
    Each must be heavily and transparently tested. Its testing method and
    results are public and linked, so a reader can find both from the number.
+
+   Open-source models we use are stated openly.
 4. **No numbers comparing our models with other models.** We are not competing.
 5. **Never suggest that we are further along than we are.** Be modest about
    all results.
@@ -102,8 +102,8 @@ may correct any of them.
   constant policy, are part of our method, not other models: item 3 allows
   verified comparisons with them. Our own models are compared with each
   other, for example one MycoNet variant with another: "Within MycoNet,
-  conductance adds most" could appear once heavily tested. Item 3's
-  openness covers the standard methods we use as well as open-source models.
+  conductance adds most" could appear once heavily tested. Standard methods
+  we use are named openly too, as item 3 asks of open-source models.
 - **Computed optima,** such as Glion's exact Bayes ceiling, are treated like
   yardsticks: a verified comparison with one may appear. This extends the
   founder's answer, which was about yardsticks, and is the technical lead's
