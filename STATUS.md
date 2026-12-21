@@ -33,10 +33,9 @@
 4. The task board pilot ([P11](protocols/P11-tasks.md), [decision 0022](decisions/0022-task-board-pilot.md)): the chief of staff copies anything still alive from the September "Open work" database; the technical lead's seeding is done (OP-28 to OP-55, with each repository's `STATUS.md` naming its IDs). Review the pilot by 2027-01-31, for the director's decision.
 5. Cooperative language ([decision 0024](decisions/0024-cooperative-language-stated-once.md)):
    sweep the project's own writing in every public repository, the most
-   visible first, each through a reviewed pull request; add one sentence and
-   a link to the policy in Open-Inquiry's README ("How the method fits
-   together"); then add a check that flags contest words in new writing, with
-   the technical terms allowed.
+   visible first, each through a reviewed pull request; then add a check that
+   flags contest words in new writing, with the technical terms allowed. The
+   sentence and link in Open-Inquiry's README are in (Open-Inquiry #7).
 
 ## Open questions
 
@@ -60,8 +59,13 @@
 
 A figure listed here has been verified. It goes on the site only after item 3's testing and a P4 review of its wording.
 
-None yet. NeuroMod v144's parameter count is being counted
-([NeuroMod #51](https://github.com/jasonelias144-svg/NeuroMod/pull/51)).
+- **NeuroMod v144: 414,720,579 parameters**, counted from the published
+  weights: a 171,803,124-parameter mixture-of-experts transformer, a
+  242,349,952-parameter coder and 567,503 parameters of adapters. An
+  architectural specification under item 3. Every check was broken on
+  purpose, and five independent reviews (P4) checked it
+  ([NeuroMod #51](https://github.com/jasonelias144-svg/NeuroMod/pull/51)).
+  Its wording on the site, if used, still needs its own review.
 
 ## Noticed
 
@@ -74,6 +78,7 @@ None yet. NeuroMod v144's parameter count is being counted
 
 ## Log
 
+- 2026-12-21 UTC · Claude (AI) listed NeuroMod v144's verified parameter count, 414,720,579, under decision 0023 (NeuroMod #51), and marked Open Inquiry's sentence on cooperative language done (Open-Inquiry #7).
 - 2026-12-21 UTC · Claude (AI) recorded the founder's direction on language, in his words ([decision 0024](decisions/0024-cooperative-language-stated-once.md)): language that could be interpreted as adversarial is removed from the project's public language, the policy is stated once and followed without disclaimers, and the project holds itself most strictly to the standards it claims. The [writing standard](standards/writing.md#cooperative-language) states it. Next: a sweep of the project's own writing in every public repository, and a check for new writing.
 - 2026-12-21 UTC · Claude (AI) recorded the founder's rule for numbers on the public site, in his words ([decision 0023](decisions/0023-numbers-on-the-public-site.md)): none by default; only heavily and transparently tested comparisons between our own models, verifiable architectural specifications, or verified comparisons with the standard methods we code as yardsticks, each linked to its method and results; never numbers comparing our models with other models; open-source models stated openly. The [evidence standard](standards/evidence.md) points to it, and Open-Project-Site's rules follow it (Open-Project-Site #2). It also records his follow-up: an unverified figure is investigated, not dismissed.
 - 2026-12-21 UTC · Claude (AI) added Open-Project-Site to the [registry](REGISTRY.md). The founder created the repository for the project's website; it is set up ([#1](https://github.com/jasonelias144-svg/Open-Project-Site/pull/1)) with Muse's design language. Open-Jam's row now says its web prototype is live.
