@@ -14,6 +14,30 @@ memory. Write for them.
   `npm test`, 212 passed)" is a fact; "should work" is a hope, so label it as one.
 - Don't pad. No filler, no repeating what the reader just saw.
 
+## Cooperative language
+
+The project is organized on collaboration and cooperation
+([decision 0024](../decisions/0024-cooperative-language-stated-once.md)). Our
+own writing follows from that. This section states the policy for it:
+- **Say what was done and found.** State a comparison as a comparison: the
+  results side by side, and the difference between them. Not as one thing
+  beating, leading, winning over or defeating another.
+- **No contest metaphors:** rivals, opponents, arenas, battles, winners and
+  losers, dominating, crushing, pitting one thing against another.
+- **Keep the precise technical term** where it is the right word and means
+  something else, such as a musical beat, a note's attack, or an attacker in a
+  security threat model. Where a reader could misread it, say what it means,
+  once, in plain words.
+- **Describe a competition the project took part in** as taking part, with
+  its published results stated plainly in the project files. On the public
+  site, [decision 0023](../decisions/0023-numbers-on-the-public-site.md)
+  decides which numbers, if any, appear.
+- **Don't add disclaimers about this policy.** Documents follow it; they don't
+  explain what we are not doing. Provenance, credit and AI-authorship labels
+  stay.
+- Verbatim records, quotations and collaborators' preserved originals stay as
+  written (see "People", below).
+
 ## READMEs
 
 Open with the answers, in this order:
