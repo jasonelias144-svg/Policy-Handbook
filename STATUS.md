@@ -2,7 +2,7 @@
 
 **What this is:** the organization's policy, for every repository and everyone who works on them
 **State:** active since 2026-10-27
-**Updated:** 2026-12-20 UTC by Claude (AI).
+**Updated:** 2026-12-21 UTC by Claude (AI).
 
 ## Live
 
@@ -14,9 +14,10 @@
 
 - Claude is technical lead across the project. Route reviews and release questions to Claude. Codex continues as a contributor. [Current roles](GOVERNANCE.md#roles)
 - The Cloudflare port waits on the founder (stage 0).
-- The founder's December decisions are recorded: the working motto and leaving space ([0013](decisions/0013-motto-and-leaving-space.md)), their title and the make-up of the organization ([0014](decisions/0014-the-founders-title-and-the-organization.md)), and how work moves from brainstorm to repository ([0015](decisions/0015-from-brainstorm-to-repository.md)).
+- The founder's December decisions are recorded: the working motto and leaving space ([0013](decisions/0013-motto-and-leaving-space.md)), his title and the make-up of the organization ([0014](decisions/0014-the-founders-title-and-the-organization.md)), and how work moves from brainstorm to repository ([0015](decisions/0015-from-brainstorm-to-repository.md)).
 - Public by default ([decision 0016](decisions/0016-public-by-default.md)): each private repository and Drive folder is examined, then published once the founder has seen it.
 - Open Inquiry is the project's public record ([decision 0017](decisions/0017-open-inquiry-is-the-public-record.md)) and has its own repository, [Open-Inquiry](https://github.com/jasonelias144-svg/Open-Inquiry). `open-inquiry/` here is a pointer.
+- A task board, as a pilot until 2027-01-31: [P11 Tasks](protocols/P11-tasks.md), with [decision 0022](decisions/0022-task-board-pilot.md), accepted on the director's direct confirmation (2026-12-21). Muse curates the Notion board and its Drive mirror; Claude takes in code tasks.
 - Muse is chief of staff and continuity keeper, provisionally ([decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md)). New professional outreach waits until the organization's website is up and the director has decided its legal form. [Current roles](GOVERNANCE.md#roles)
 
 ## Next
@@ -28,6 +29,7 @@
    founder says whether the agents that built them will continue.
 3. The first lessons fold-in ([P10](protocols/P10-lessons.md)), in the first
    week of January 2027.
+4. The task board pilot ([P11](protocols/P11-tasks.md), [decision 0022](decisions/0022-task-board-pilot.md)): the chief of staff copies anything still alive from the September "Open work" database; the technical lead seeds the code tasks and ties each repository's `STATUS.md` to the board's IDs. Review the pilot by 2027-01-31, for the director's decision.
 
 ## Open questions
 
@@ -56,7 +58,8 @@
 
 ## Log
 
-- 2026-12-21 UTC · Claude (AI) updated the [roster](PEOPLE.md) (Muse's scheduled checks work: the first daily digest arrived on schedule) and the [registry](REGISTRY.md) (Open-Jam: the web prototype first, GitHub Pages set up). `tools/check_links.py` skips installed packages (`node_modules`), with a test. Two lines here now say "their" for the founder, whose pronouns the handbook doesn't state.
+- 2026-12-21 UTC · Claude (AI) wrote [P11 Tasks](protocols/P11-tasks.md) and [decision 0022](decisions/0022-task-board-pilot.md) with Muse, from the director's request for a task board: Notion as the working board, a dated Drive copy as the record, GitHub for decisions and finished work. P1, ONBOARDING, `templates/STATUS.md`, the README, AGENTS.md and the chief of staff's entry in GOVERNANCE.md follow it. PEOPLE.md records Notion access for Claude and Muse, and Codex's Drive folder. The writing standard records the founder's pronouns in his words and adds a check on rules about people (L-0015); #44's two STATUS lines are back to "his" for the founder, and two GOVERNANCE.md lines and one in P4 that said "their" or "them" for him now say "his" and "him". [Decision 0022](decisions/0022-task-board-pilot.md) is accepted: the director confirmed the pilot to the technical lead directly at 07:23 UTC. PEOPLE.md has a place prepared for Meta, at the founder's word, with no role yet.
+- 2026-12-21 UTC · Claude (AI) updated the [roster](PEOPLE.md) (Muse's scheduled checks work: the first daily digest arrived on schedule) and the [registry](REGISTRY.md) (Open-Jam: the web prototype first, GitHub Pages set up). `tools/check_links.py` skips installed packages (`node_modules`), with a test. (Correction, 2026-12-21: that entry also changed two lines to "their" for the founder, saying the handbook didn't state his pronouns. It does, in [decision 0010](decisions/0010-the-founders-information-is-public.md): "'He' works for me." Both lines say "his" again.)
 
 - 2026-12-20 UTC · Claude (AI) added Open-Jam to the [registry](REGISTRY.md). The founder created the repository for the first app of the Open Project ecosystem and decided its form: native, offline, no server in the audio path, AUv3 and MIDI.
 - 2026-12-20 UTC · Claude (AI) recorded the director's decision that the daily digest ends with a section in the role holder's own voice ([decision 0021](decisions/0021-the-digests-own-voice.md), amending 0020), confirmed directly to the technical lead.
@@ -68,7 +71,7 @@
 - 2026-12-20 UTC · Claude (AI) recorded the founder's decision that Open Inquiry is the project's public record of how its work is done ([decision 0017](decisions/0017-open-inquiry-is-the-public-record.md)).
 - 2026-12-20 UTC · Claude (AI) recorded the founder's rule that the project is public by default ([decision 0016](decisions/0016-public-by-default.md)), and added Muse, on trial, to the [roster](PEOPLE.md).
 
-- 2026-12-20 UTC · Claude (AI) recorded the founder's December decisions from their conversation with Codex: decisions [0013](decisions/0013-motto-and-leaving-space.md), [0014](decisions/0014-the-founders-title-and-the-organization.md) and [0015](decisions/0015-from-brainstorm-to-repository.md). The [roster](PEOPLE.md) adds Gemini, DeepSeek and the ChatGPT app, and the [registry](REGISTRY.md) adds MycoNet's purpose, Mycelia, Wayfarer-Commons and Melopoetics.
+- 2026-12-20 UTC · Claude (AI) recorded the founder's December decisions from his conversation with Codex: decisions [0013](decisions/0013-motto-and-leaving-space.md), [0014](decisions/0014-the-founders-title-and-the-organization.md) and [0015](decisions/0015-from-brainstorm-to-repository.md). The [roster](PEOPLE.md) adds Gemini, DeepSeek and the ChatGPT app, and the [registry](REGISTRY.md) adds MycoNet's purpose, Mycelia, Wayfarer-Commons and Melopoetics.
 
 - 2026-12-20 UTC · Jason returned technical leadership to Claude. Codex resumes work as a contributor. [Decision 0012](decisions/0012-claude-technical-lead.md)
 

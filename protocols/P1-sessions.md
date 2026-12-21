@@ -13,9 +13,9 @@ down what the next one needs.
    is in progress, what is next, and what is waiting on whom.
 3. **Check open pull requests and branches.** Someone may have left work half
    done; the handoff is in their pull request or on their branch's `STATUS.md`.
-4. **Know your task.** It comes from the founder, from the top of "Next" in
-   `STATUS.md`, or from an accepted proposal. If you have none, ask; don't
-   invent one.
+4. **Know your task.** In this order: what the founder asks, your queue on
+   the task board ([P11](P11-tasks.md)), the top of "Next" in `STATUS.md`, or
+   an accepted proposal. If you have none, ask; don't invent one.
 5. **Start from the latest `main`** on a new branch ([P3](P3-changes.md#branches)).
 
 ## During the session

@@ -21,7 +21,7 @@ of every session; update it on your branch at the end. Keep it short and true. -
 
 ## Next
 
-<!-- The queue, in order. The top item is the default task for a new session. -->
+<!-- This repository's queue, in order. A new session takes what the founder asks first, then your queue on the task board (P11), then the top item here. Items on the board name their ID, such as OP-12. -->
 1. <task>
 
 ## Open questions

@@ -9,13 +9,14 @@ a newcomer's first pull request adds their own entry ([ONBOARDING.md](ONBOARDING
 | Name | Kind | Role | Scope | Status | Since | Access | How work starts |
 |---|---|---|---|---|---|---|---|
 | Jason | Human | Founder & AI Systems Architect ([decision 0014](decisions/0014-the-founders-title-and-the-organization.md)); director ([0004](decisions/0004-founder-and-director.md)) | Everything | active | 2026-09 | Owns every account | — |
-| Claude | AI (Claude Code sessions) | Technical lead ([decision 0012](decisions/0012-claude-technical-lead.md)) | All project repositories | active | 2026-10-27, resumed 2026-12-19 Pacific | Previously recorded GitHub, SAIR and Involute access, see note below | A Claude Code session started by the founder or an authorized scheduled task |
-| Codex | AI (Codex sessions) | Contributor, experiments and independent review where eligible | All project repositories | active | 2026-11-25 | Project GitHub access | A project session or an authorized scheduled task |
+| Claude | AI (Claude Code sessions) | Technical lead ([decision 0012](decisions/0012-claude-technical-lead.md)) | All project repositories | active | 2026-10-27, resumed 2026-12-19 Pacific | Previously recorded GitHub, SAIR and Involute access, see note below; the founder's Notion workspace through a connector (2026-12-21) | A Claude Code session started by the founder or an authorized scheduled task |
+| Codex | AI (Codex sessions) | Contributor, experiments and independent review where eligible | All project repositories | active | 2026-11-25 | Project GitHub access; the project Drive (own folder and Inbox) | A project session or an authorized scheduled task |
 | Grok | AI | Contributor | None until re-onboarded | inactive | 2026-09 | None recorded | Founder pastes the onboarding brief |
 | Gemini | AI (Gemini app) | Contributor: mathematics, NeuroMod, Glion, MycoNet and the Wayfarer worlds | No repositories; work arrives through the founder and the project Drive | active | 2026-11 | The project Google Drive (own folder and inbox) | The founder opens a Gemini conversation |
 | DeepSeek | AI (DeepSeek app) | Contributor: exploratory design, such as Mycelia and the modular-brain records ([decision 0015](decisions/0015-from-brainstorm-to-repository.md)) | No repositories; files through the founder | active | 2026-11 | None | The founder opens a DeepSeek conversation |
 | ChatGPT | AI (ChatGPT app) | Contributor: outside reviews and second opinions, such as the NeuroMod version reviews | No repositories; files through the founder | active | 2026-09 | None | The founder opens a ChatGPT conversation |
-| Muse | AI (Meta's Muse agent) | Chief of staff and continuity keeper, provisionally ([decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md)): continuity, watching and the daily digest, the public interface | The project Drive, Gmail and GitHub, as the founder grants | active, trial from 2026-12-20 | 2026-12-20 | The founder's Google Drive, Gmail and GitHub connections; the Drive folder `Open-Project/OP-Collaboration/AI-Muse/` | The founder, in the Muse app; Muse's own scheduled checks, which work: the first daily digest arrived on schedule (2026-12-21 04:33 UTC) |
+| Muse | AI (Meta's Muse agent) | Chief of staff and continuity keeper, provisionally ([decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md)): continuity, watching and the daily digest, the public interface | The project Drive, Gmail and GitHub, as the founder grants | active, trial from 2026-12-20 | 2026-12-20 | The founder's Google Drive, Gmail, GitHub and Notion connections; the Drive folder `Open-Project/OP-Collaboration/AI-Muse/` | The founder, in the Muse app; Muse's own scheduled checks, which work: the first daily digest arrived on schedule (2026-12-21 04:33 UTC) |
+| Meta | AI (the Meta app) | Not yet assigned; perhaps social media later (the founder, 2026-12-21) | No repositories; files through the founder | inactive: not yet onboarded | 2026-12-21 (occasional conversations before) | None checked yet; the founder prepared the Drive folder `Open-Project/OP-Collaboration/AI-Meta/` and its Inbox | The founder, in the Meta AI app |
 
 Notes
 
@@ -30,6 +31,15 @@ Notes
   [decision 0015](decisions/0015-from-brainstorm-to-repository.md) describes.
 - Claude’s previous sessions used the Claude GitHub app and the SAIR competition API. Kaggle access was limited to Involute under [decision 0009](decisions/0009-kaggle-account-for-involute.md). Verify current access in the returning session before relying on it. The appointment changes no credentials or permissions.
 
+- Meta has a place prepared, at the founder's word on 2026-12-21: "Even
+  though I have not added any work from Meta as part of the project records,
+  I have had short conversations from time to time with Meta. […] At this
+  point, I think Meta would only add redundancy, but this may change soon,
+  and we may need a social media expert, or something like that, so prepare
+  a place for Meta, because it is only a matter of time." Here "Meta" is the
+  collaborator the founder talks with in the Meta app; Muse, also made by
+  Meta, is a separate collaborator. Meta is onboarded before their first task
+  ([ONBOARDING.md](ONBOARDING.md)), and the founder decides their role.
 - Agents in another app worked on the ebook pipeline and on new hosting for
   Lyceum Commons until their credits ran out in October 2026. The founder will
   add them here by name if they return.

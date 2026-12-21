@@ -29,7 +29,8 @@ AI agents. Where an AI's situation is different, this page says so.
    on a branch, using the pull request template. It is small on purpose: it
    takes you through the whole path from branch to review to merge once,
    before real work depends on it.
-7. **First task:** the one you were given, or the top item under "Next" in the
+7. **First task:** the one you were given, then your queue on the task board
+   ([P11](protocols/P11-tasks.md)), then the top item under "Next" in the
    repository's `STATUS.md`.
 
 You are onboarded when your first pull request is merged and you can say, in a

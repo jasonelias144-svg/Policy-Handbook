@@ -28,7 +28,7 @@ See [GOVERNANCE.md](GOVERNANCE.md#changing-this-handbook).
 
 ## Rules specific to this repository
 
-- Keep the protocol numbers P1-P10 stable; other repositories and records cite
+- Keep the protocol numbers P1-P11 stable; other repositories and records cite
   them. Add new protocols at the end rather than renumbering.
 - Decision records are never edited after acceptance, except their status line
   ([P5](protocols/P5-decisions.md#recording-decisions)).

@@ -84,4 +84,4 @@ The reviewer can't independently review their own work, so:
 ## The founder's own changes
 
 The founder has committed to the same path: a pull request (often written for
-them by an agent), reviewed and recorded like any other.
+him by an agent), reviewed and recorded like any other.
