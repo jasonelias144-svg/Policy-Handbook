@@ -53,7 +53,7 @@
 - For the founder: the organization's name. "Open Project" is the working
   name, taken from the name on recent commits (asked 2026-10-27).
 - For the founder: should Grok or the agents from the other app return? If so, when and with what scope?
-- For the founder, when the time comes: the organization's legal form (a nonprofit is intended), and whether to write a declaration of purpose first, as Codex suggested ([decision 0014](decisions/0014-the-founders-title-and-the-organization.md)).
+- For the founder, when the time comes: the organization's legal form, and whether to write a declaration of purpose first, as Codex suggested ([decision 0014](decisions/0014-the-founders-title-and-the-organization.md)). Decision 0014 records that a nonprofit is intended. In his conversation with Muse (record `014-08-00-MUSE-Open-Project`), the founder is reconsidering: "file as a LLC, but function as a non-profit", with no board, and surplus given onward to others' work: "What is given is given." He asked that it wait: "Let's not write it in stone, but definitely set it aside, as I'll need to polish these types of comments later." Nothing changes until his final text.
 
 ## Figures verified under decision 0023
 
@@ -78,6 +78,8 @@ A figure listed here has been verified. It goes on the site only after item 3's 
 
 ## Log
 
+- 2026-12-22 UTC · Claude (AI): the open question on the legal form now notes the
+  founder's LLC idea, in his words, set aside until his final text.
 - 2026-12-22 UTC · Claude (AI) added Living-Society to the [registry](REGISTRY.md). The founder created the repository for Gemini's Living Society layer, which is taking its own shape; it is set up ([#1](https://github.com/jasonelias144-svg/Living-Society/pull/1)), with its Drive folder `GH-Living-Society/`.
 - 2026-12-21 UTC · Claude (AI) listed NeuroMod v144's verified parameter count, 414,720,579, under decision 0023 (NeuroMod #51), and marked Open Inquiry's sentence on cooperative language done (Open-Inquiry #7).
 - 2026-12-21 UTC · Claude (AI) recorded the founder's direction on language, in his words ([decision 0024](decisions/0024-cooperative-language-stated-once.md)): language that could be interpreted as adversarial is removed from the project's public language, the policy is stated once and followed without disclaimers, and the project holds itself most strictly to the standards it claims. The [writing standard](standards/writing.md#cooperative-language) states it. Next: a sweep of the project's own writing in every public repository, and a check for new writing.
