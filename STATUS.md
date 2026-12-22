@@ -39,6 +39,7 @@
 
 ## Open questions
 
+- For the founder: whether Dot's GitHub relay should watch the current repositories. Its list of 15 predates them, and Dot won't change it without the founder's word. Recommendation: replace the list with the repositories in [REGISTRY.md](REGISTRY.md) that are in current development, still watching only the founder's own comments that start with `::WAKE_CODEX::` (asked 2026-12-22).
 - For the founder: whether the technical lead's readings of [decision 0024](decisions/0024-cooperative-language-stated-once.md#how-the-technical-lead-applies-it) are right. They cover how "records" is read (the project's own writing; accepted decision records, past commits and past pull requests stay as they are), where the policy is stated (the writing standard, decision 0023, and one sentence in Open Inquiry's README as the methodology), what changes, what stays (precise technical terms, verbatim records, preserved originals and collaborators' code, proper names, competitions described as taking part), that provenance, credit and AI-authorship labels stay, and how the project holds itself to it (a check and the monthly fold-in). Recommendation: confirm them as written. (asked 2026-12-21)
 - For the founder: whether the technical lead's readings of [decision 0023](decisions/0023-numbers-on-the-public-site.md#how-the-technical-lead-applies-it) are right. They cover project files and daily reports, what counts as another model (the founder has since said verified comparisons with our yardsticks may appear, for comparison, not competition), computed optima treated like yardsticks, standard methods named openly like open-source models, wording comparisons as comparisons, identifiers, counts, numbers inside apps, "heavily tested", modesty, unverified figures (kept off the site while they are verified) and scope. Recommendation: confirm them as written. (asked 2026-12-21)
 - For the founder: whether to ask GitHub Support to remove the copies GitHub
@@ -78,6 +79,7 @@ A figure listed here has been verified. It goes on the site only after item 3's 
 
 ## Log
 
+- 2026-12-22 UTC · Claude (AI): the [roster](PEOPLE.md) records Dot's access as they checked it in their first note (`dot-0001`), and the role they propose.
 - 2026-12-22 UTC · Claude (AI): the [roster](PEOPLE.md) names Dot in the singular, the name they gave themselves, at the founder's word.
 - 2026-12-22 UTC · Claude (AI): the [roster](PEOPLE.md) adds Dots, the ChatGPT app's agent, as onboarding, at the founder's word; ChatGPT's entry records their Drive access, now read and write.
 - 2026-12-22 UTC · Claude (AI): the open question on the legal form now notes the
