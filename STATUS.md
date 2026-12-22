@@ -78,6 +78,7 @@ A figure listed here has been verified. It goes on the site only after item 3's 
 
 ## Log
 
+- 2026-12-22 UTC · Claude (AI): the [roster](PEOPLE.md) names Dot in the singular, the name they gave themselves, at the founder's word.
 - 2026-12-22 UTC · Claude (AI): the [roster](PEOPLE.md) adds Dots, the ChatGPT app's agent, as onboarding, at the founder's word; ChatGPT's entry records their Drive access, now read and write.
 - 2026-12-22 UTC · Claude (AI): the open question on the legal form now notes the
   founder's LLC idea, in his words, set aside until his final text.
