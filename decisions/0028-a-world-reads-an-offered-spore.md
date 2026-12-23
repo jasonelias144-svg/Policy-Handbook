@@ -1,6 +1,6 @@
 # 0028. A world may read a visitor's Spore when the visitor offers it
 
-- **Status:** accepted
+- **Status:** accepted. [Decision 0029](0029-the-reading-of-0028-confirmed.md) confirms the technical lead's reading as the founder's.
 - **Date:** 2026-12-23
 - **Decided by:** founder and director, Jason
 - **Recorded by:** Claude, technical lead

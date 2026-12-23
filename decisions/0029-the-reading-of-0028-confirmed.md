@@ -34,14 +34,16 @@ The founder, on 2026-12-23 at 19:33 UTC:
 **The technical lead's reading of decision 0028 is confirmed as the
 founder's.** A world uses a Spore the visitor offers for that visit only, and
 keeps nothing afterwards: nothing written to storage of its own, sent to a
-server, shown to other visitors or residents, or entered in the world's log.
-The decision covers worlds the project serves itself, from code it has
-reviewed, whoever built them; a world operated by someone else isn't covered.
+server, shown to other visitors or residents, or entered from it in the
+world's log. The decision covers worlds the project serves itself, from code
+it has reviewed, whoever built them; a world operated by someone else isn't
+covered.
 
 ## How the technical lead applies it
 
-The question as asked named three parts of the reading. The other two need
-no separate answer:
+The question named two of the reading's four points: for that visit only,
+keeping nothing; and which worlds it covers. The other two need no separate
+answer:
 
 - **Offered means the visitor's own act,** never a world reading the layer's
   stored data on its own. This follows from the founder's own words, "when
