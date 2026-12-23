@@ -7,11 +7,11 @@
 
 ## Context
 
-Judan is the network grown from NeuroMod v144: its design frozen, then grown
-in six learning rounds. The technical lead and Codex each checked those rounds
-from the published weights
-([NeuroMod #52](https://github.com/jasonelias144-svg/NeuroMod/pull/52), and
-Codex's review of the generators inside them). On 2026-12-23 the founder proposed a test of a new kind:
+Judan is NeuroMod v144, frozen and then grown in six learning rounds. The
+technical lead rebuilt and counted those rounds from the published weights
+([NeuroMod #52](https://github.com/jasonelias144-svg/NeuroMod/pull/52)), and
+Codex reviewed the code inside them. On 2026-12-23 the founder proposed a
+test of a new kind:
 
 > Very good. Keep in mind, if all works as it should, in theory, you could use
 > the model socket to plug-in and operate Judan in avatar mode. You could then
@@ -47,8 +47,9 @@ test plan, reviewed before any code. The founder replied:
 ## Decision
 
 1. **Testing whether what Judan learns in avatar mode persists once Judan
-   returns to model or operator mode is the project's first official
-   scientific experiment,** treated as such from the start.
+   returns to model or operator mode, so that Judan performs better on some
+   task than before, is the project's first official scientific
+   experiment,** treated as such from the start.
 2. **It is held to the same standards as scientific research institutes and
    universities.**
 3. **Anything we seek to demonstrate scientifically is first submitted to a
@@ -69,20 +70,20 @@ them, through a new record that supersedes this one.
   what "the same standards as research institutes" means here, step by step,
   on top of the [evidence standard](../standards/evidence.md). It applies to
   this study and to any later study meant for publication.
-- **"Everyone":** every collaborator receives the frozen study plan, and later
-  the result, with one task: find a way it could be false. Their findings and
-  the answers to them are kept with the study. Most of these reviewers are AI
-  collaborators, and the avatar's operator is Claude, so this round is not
-  independent peer review: at least one reviewer of the plan is a model other
-  than the operator, and the paper says who reviewed. Review by people outside
-  the project waits on the outreach hold.
+- **"Everyone":** every collaborator receives the draft plan before it is
+  frozen, and later the result, with one task: find a way it could be false.
+  Their findings and the answers to them are kept with the study. Most of
+  these reviewers are AI collaborators, and the avatar's operator is Claude,
+  so this review is not independent peer review. At least one reviewer of the
+  plan is a model other than the operator, and the paper says who reviewed.
+  Review by people outside the project waits on the outreach hold.
 - **Where the study lives:** in NeuroMod, under `study/avatar-learning/`,
   with a short note on the method in Open Inquiry. Codex co-drafts the plan
   (Drive note claude-0093), and the technical lead builds the harness.
 - **Authorship:** the major machine learning venues and journals don't accept
-  an AI system as an author; a human author answers for everything in the paper. Who is
-  author of record, and how the collaborators' work is credited, is the
-  founder's decision, asked in STATUS. It isn't needed until the writing
+  an AI system as an author; a human author answers for everything in the
+  paper. Who is author of record, and how the collaborators' work is
+  credited, is the founder's decision, asked in STATUS. It isn't needed until the writing
   starts.
 
 ## Options considered
@@ -96,8 +97,9 @@ them, through a new record that supersedes this one.
 
 ## Consequences
 
-- No run counts toward the result until the plan is frozen, by commit and
-  date, after review. Before that, only pilot runs that check the pipeline.
+- No run counts toward the result until the plan is frozen, after review, by
+  its commit SHA and date with the plan file's SHA-256. Before that, only
+  pilot runs that check the pipeline.
 - A result that shows no effect is reported and, where it adds to what is
   known, submitted like any other.
 - Later studies follow the same standard.

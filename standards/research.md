@@ -26,14 +26,16 @@ result.
    - the rule for excluding a run, and when the runs stop.
 
    Any other analysis is labelled exploratory.
-5. **Freeze the plan.** The plan is reviewed, then frozen by its commit SHA
+5. **Invite everyone to break the plan.** Every collaborator receives the
+   draft with one task: find how it could produce a false result. Findings
+   and answers are kept with the study, and the plan is changed before it is
+   frozen.
+6. **Freeze the plan.** The plan is reviewed, then frozen by its commit SHA
    and date, with the plan file's SHA-256, before any run that counts. A
    timestamp from outside the project, such as a public registration, makes
-   the freeze checkable by others. A later change is an amendment, dated
-   and with its reason, and the frozen version stays readable.
-6. **Invite everyone to break the plan.** Every collaborator receives it with
-   one task: find how it could produce a false result. Findings and answers
-   are kept with the study.
+   the freeze checkable by others; registering publicly needs an account and
+   is the founder's decision. A later change is an amendment, dated and with
+   its reason, and the frozen version stays readable.
 
 ## While it runs
 
@@ -49,7 +51,7 @@ result.
 
 10. **Report every run,** a result showing no effect included, against the
     frozen plan.
-11. **Invite everyone to break the result,** as in step 6, before anything is
+11. **Invite everyone to break the result,** as in step 5, before anything is
     submitted. A positive or surprising result gets the hardest reading.
 12. **Write the limitations:** what the study doesn't show, and where it could
     still be wrong.
@@ -58,10 +60,12 @@ result.
     included. It goes under the project's licence where it is ours to
     licence; third-party parts keep their own licences, named. Data and logs
     are checked for secrets and people's data before release
-    ([P8](../protocols/P8-access.md)). What can't be released is described,
-    with the reason, and what is made public is the founder's decision.
+    ([P8](../protocols/P8-access.md#peoples-data)). What can't be released
+    is described, with the reason, and what is made public is the founder's
+    decision.
 14. **Follow the venue's rules,** including its rules on authorship, on
-    disclosing AI use, and on funding and competing-interest statements. The
-    people and agents who built and run the system under test say so. Every
+    disclosing AI use, and on funding statements and declarations of
+    interest. The people and agents who built and run the system under test
+    say so. Every
     contribution is described accurately.
 15. **Then the next cycle:** new seeds, new tasks, a sharper question.
