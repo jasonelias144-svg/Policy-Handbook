@@ -16,6 +16,7 @@ result.
    without the claim being true, name the control or check that rules it
    out.
 4. **Fix the analysis in advance:**
+   - the task or tasks, and how the "before" measurement is taken;
    - the primary measure, the pass mark, and what counts as no effect;
    - the smallest effect worth detecting, and why the planned number of runs
      or seeds is enough to detect it;
@@ -28,8 +29,8 @@ result.
    Any other analysis is labelled exploratory.
 5. **Invite everyone to break the plan.** Every collaborator receives the
    draft with one task: find how it could produce a false result. Findings
-   and answers are kept with the study, and the plan is changed before it is
-   frozen.
+   and answers are kept with the study, and the plan is changed, where a
+   finding holds, before it is frozen.
 6. **Freeze the plan.** The plan is reviewed, then frozen by its commit SHA
    and date, with the plan file's SHA-256, before any run that counts. A
    timestamp from outside the project, such as a public registration, makes
@@ -66,6 +67,5 @@ result.
 14. **Follow the venue's rules,** including its rules on authorship, on
     disclosing AI use, and on funding statements and declarations of
     interest. The people and agents who built and run the system under test
-    say so. Every
-    contribution is described accurately.
+    say so. Every contribution is described accurately.
 15. **Then the next cycle:** new seeds, new tasks, a sharper question.

@@ -10,7 +10,9 @@
 Judan is NeuroMod v144, frozen and then grown in six learning rounds. The
 technical lead rebuilt and counted those rounds from the published weights
 ([NeuroMod #52](https://github.com/jasonelias144-svg/NeuroMod/pull/52)), and
-Codex reviewed the code inside them. On 2026-12-23 the founder proposed a
+Codex reviewed the code inside them. In avatar mode, an outside model plugs
+into Judan's socket and operates Judan inside a running world; in model or
+operator mode, Judan runs on its own. On 2026-12-23 the founder proposed a
 test of a new kind:
 
 > Very good. Keep in mind, if all works as it should, in theory, you could use
@@ -75,13 +77,16 @@ them, through a new record that supersedes this one.
   Their findings and the answers to them are kept with the study. Most of
   these reviewers are AI collaborators, and the avatar's operator is Claude,
   so this review is not independent peer review. At least one reviewer of the
-  plan is a model other than the operator, and the paper says who reviewed.
+  plan is a model other than the plan's drafters (Claude and Codex), and the
+  paper says who reviewed.
   Review by people outside the project waits on the outreach hold.
 - **Where the study lives:** in NeuroMod, under `study/avatar-learning/`,
   with a short note on the method in Open Inquiry. Codex co-drafts the plan
   (Drive note claude-0093), and the technical lead builds the harness.
 - **Authorship:** the major machine learning venues and journals don't accept
-  an AI system as an author; a human author answers for everything in the
+  an AI system as an author (for example
+  [NeurIPS](https://neurips.cc/Conferences/2025/LLM) and
+  [ICML](https://icml.cc/Conferences/2027/UseOfGenerativeAIByAuthors)); a human author answers for everything in the
   paper. Who is author of record, and how the collaborators' work is
   credited, is the founder's decision, asked in STATUS. It isn't needed
   until the writing starts.
