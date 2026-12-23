@@ -58,8 +58,11 @@ result.
     still be wrong.
 13. **Release what reproduces it:** the code, the weights, the data, the
     seeds, the environment, and the compute used, pilot and failed runs
-    included. It goes under the project's licence where it is ours to
-    licence; third-party parts keep their own licences, named. Data and logs
+    included. The environment includes the apparatus: each collaborator and
+    app used, with the model or version and the dates used where the app
+    shows them, what each could reach, and its limits
+    ([decision 0026](../decisions/0026-the-founder-as-human-author-of-record.md)).
+    It goes under the project's licence where it is ours to licence; third-party parts keep their own licences, named. Data and logs
     are checked for secrets and people's data before release
     ([P8](../protocols/P8-access.md#peoples-data)). What can't be released
     is described, with the reason, and what is made public is the founder's

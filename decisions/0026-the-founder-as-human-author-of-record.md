@@ -24,6 +24,19 @@ Inquiry with no one named as author. The founder replied, on 2026-12-23:
 > abstract and page 1 and every other page we describe how we actually
 > operate and so I am the "author", but not the only collaborator. Thoughts?
 
+The technical lead first read "every other page" as a short line on every
+page. The founder explained, the same day:
+
+> Yes, but what I mean is that every page that describes what we have done
+> will include the "tools" or "equipment" or "devices" used in the experiment,
+> for lack of better language. Every collaborator is more than just an
+> individual conducting an experiment, they are a part of the functional
+> apparatus that is the project. We have no more equipment, no more
+> infrastructure, no instruments, no labs, no supercomputers, not even a
+> laptop computer. So mention of all the apps used is both a description of
+> the project organization and project mechanics, these are one and the same.
+> Thoughts?
+
 ## Decision
 
 1. **The founder's name is given as the paper's human author of record,** as
@@ -34,6 +47,11 @@ Inquiry with no one named as author. The founder replied, on 2026-12-23:
 3. **In the abstract, on page 1 and on every other page, the paper describes
    how the project actually operates:** he is the "author", but not the only
    collaborator.
+4. **Every page that describes what was done names the "tools",
+   "equipment" or "devices" used: the collaborators and their apps.** Every
+   collaborator is part of the functional apparatus that is the project,
+   which has no other equipment, so naming the apps describes both the
+   project's organization and its mechanics, which are one and the same.
 
 ## How the technical lead applies it
 
@@ -55,19 +73,31 @@ them, through a new record that supersedes this one.
   - a section on how the work was done, giving each collaborator's part by
     who wrote what, as decision 0008 asks;
   - the venue's AI-use and contribution statements, filled in to match;
-  - "every other page" is read as every page after page 1, not alternate
-    pages: where the venue's format allows, a short line on every page.
+  - in the methods and results, wherever the paper says what was done, it
+    names which collaborators and apps did it, as item 4 asks; no running
+    line on each page is needed;
+  - a list of the apparatus in the methods: each collaborator and the app
+    they work in, with the model or version and the dates used where the app
+    shows them, what each could reach (the Drive, GitHub, the web) and its
+    limits (file sizes, no internet); the founder's phone as the project's
+    only device; and the files he carries between apps that can't reach each
+    other. Where an app doesn't disclose its model or version, the paper says
+    so, since that limits how exactly others can repeat the work.
 
   His role is described as it is: he proposed and directed the study and
-  answers for the paper.
+  answers for the paper. Describing the AI collaborators as the study's
+  apparatus, in its methods, is also how the venues ask for AI use to be
+  described.
 - **Choosing a venue:** a venue is chosen only after reading its current rules
   on authorship and on AI-written text, since some limit how much of a paper
   AI may write. Where review is anonymous, the author's name in the abstract
   and on page 1 is withheld in the submitted version and given in full in the
-  final one; the collaborators are still described. A few venues for
-  AI-written research have accepted AI authors (for example
-  [Agents4Science](https://agents4science.stanford.edu/) in 2025, which
-  required an AI first author); if one fits, the founder may choose to name
+  final one; the collaborators are still described, as far as the venue's
+  rules on anonymity allow. At least one venue for AI-written research has
+  accepted AI authors:
+  [Agents4Science](https://agents4science.stanford.edu/call-for-papers.html)
+  in 2025 required an AI as sole first author, with people as co-authors. If
+  such a venue fits, the founder may choose to name
   the collaborators there. Where and whether to submit is his decision.
 
 ## Options considered
@@ -80,9 +110,10 @@ them, through a new record that supersedes this one.
 ## Consequences
 
 - Where a venue doesn't allow AI authors, the paper names one author, the
-  founder. It describes the collaborators' work in its abstract, on its first
-  page, in its own section, and on every page where the venue's format
-  allows.
+  founder.
+- Every paper describes the collaborators' work in its abstract, on its
+  first page, in a section of its own, and wherever it says what was done,
+  with a list of the apparatus in its methods.
 - Before submission, the founder reads the whole paper and its evidence.
 - A correction to any reading above needs a new record that supersedes this
   one, because accepted records aren't edited.
