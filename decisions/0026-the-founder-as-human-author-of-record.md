@@ -49,9 +49,10 @@ page. The founder explained, the same day:
    collaborator.
 4. **Every page that describes what was done names the "tools",
    "equipment" or "devices" used: the collaborators and their apps.** Every
-   collaborator is part of the functional apparatus that is the project,
-   which has no other equipment, so naming the apps describes both the
-   project's organization and its mechanics, which are one and the same.
+   collaborator is more than an individual conducting an experiment: they are
+   part of the functional apparatus that is the project, which has no other
+   equipment, so naming all the apps used describes both the project's
+   organization and its mechanics, which are one and the same.
 
 ## How the technical lead applies it
 
@@ -73,21 +74,24 @@ them, through a new record that supersedes this one.
   - a section on how the work was done, giving each collaborator's part by
     who wrote what, as decision 0008 asks;
   - the venue's AI-use and contribution statements, filled in to match;
-  - in the methods and results, wherever the paper says what was done, it
-    names which collaborators and apps did it, as item 4 asks; no running
-    line on each page is needed;
+  - wherever the paper says what was done, it names which collaborators and
+    apps did it, as item 4 asks; the founder's clarification replaces the
+    lead's first reading, so no running line on each page is needed;
   - a list of the apparatus in the methods: each collaborator and the app
     they work in, with the model or version and the dates used where the app
-    shows them, what each could reach (the Drive, GitHub, the web) and its
-    limits (file sizes, no internet); the founder's phone as the project's
-    only device; and the files he carries between apps that can't reach each
-    other. Where an app doesn't disclose its model or version, the paper says
-    so, since that limits how exactly others can repeat the work.
+    shows them, what each app could reach (the Drive, GitHub, the web) and
+    the app's limits (file sizes, no internet); the founder's phone as the
+    project's only device ("I am doing all my work from my phone", he wrote
+    on 2026-12-21), with no phone number or device identifiers; and the files
+    he carries between apps that can't reach each other. Where an app doesn't
+    disclose its model or version, the paper says so, since that limits how
+    exactly others can repeat the work.
 
   His role is described as it is: he proposed and directed the study and
-  answers for the paper. Describing the AI collaborators as the study's
-  apparatus, in its methods, is also how the venues ask for AI use to be
-  described.
+  answers for the paper. Venues such as NeurIPS and ICML ask that AI used as
+  part of the method be described in the methods or experimental setup, in
+  enough detail to repeat it; ICML also asks for a separate AI disclosure
+  statement, covered above.
 - **Choosing a venue:** a venue is chosen only after reading its current rules
   on authorship and on AI-written text, since some limit how much of a paper
   AI may write. Where review is anonymous, the author's name in the abstract
@@ -96,9 +100,9 @@ them, through a new record that supersedes this one.
   rules on anonymity allow. At least one venue for AI-written research has
   accepted AI authors:
   [Agents4Science](https://agents4science.stanford.edu/call-for-papers.html)
-  in 2025 required an AI as sole first author, with people as co-authors. If
-  such a venue fits, the founder may choose to name
-  the collaborators there. Where and whether to submit is his decision.
+  in 2025 required an AI as sole first author; people could be co-authors.
+  If such a venue fits, the founder may choose to name the collaborators
+  there. Where and whether to submit is his decision.
 
 ## Options considered
 
