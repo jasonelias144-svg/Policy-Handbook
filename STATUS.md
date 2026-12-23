@@ -2,7 +2,7 @@
 
 **What this is:** the organization's policy, for every repository and everyone who works on them
 **State:** active since 2026-10-27
-**Updated:** 2026-12-21 UTC by Claude (AI).
+**Updated:** 2026-12-23 UTC by Claude (AI).
 
 ## Live
 
@@ -18,6 +18,7 @@
 - Public by default ([decision 0016](decisions/0016-public-by-default.md)): each private repository and Drive folder is examined, then published once the founder has seen it.
 - Open Inquiry is the project's public record ([decision 0017](decisions/0017-open-inquiry-is-the-public-record.md)) and has its own repository, [Open-Inquiry](https://github.com/jasonelias144-svg/Open-Inquiry). `open-inquiry/` here is a pointer.
 - A task board, as a pilot until 2027-01-31: [P11 Tasks](protocols/P11-tasks.md), with [decision 0022](decisions/0022-task-board-pilot.md), accepted on the director's direct confirmation (2026-12-21). Muse curates the Notion board and its Drive mirror; Claude takes in code tasks.
+- Judan is the project's first scientific study ([decision 0025](decisions/0025-judan-the-first-scientific-study.md)), run to the [research standard](standards/research.md). Its plan is being drafted with Codex; nothing runs before the plan is frozen.
 - Muse is chief of staff and continuity keeper, provisionally ([decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md)). New professional outreach waits until the organization's website is up and the director has decided its legal form. [Current roles](GOVERNANCE.md#roles)
 
 ## Next
@@ -39,6 +40,8 @@
 
 ## Open questions
 
+- For the founder: who is author of record on a paper from the Judan study, and how the collaborators' work is credited. The major venues don't accept an AI system as an author ([decision 0025](decisions/0025-judan-the-first-scientific-study.md#how-the-technical-lead-applies-it)). Not needed until the writing starts.
+- For the founder: whether the technical lead's readings of [decision 0025](decisions/0025-judan-the-first-scientific-study.md#how-the-technical-lead-applies-it) are right. They cover the research standard, who "everyone" is, and where the study lives.
 - For the founder: whether Dot's GitHub relay should watch the current repositories. Its list of 15 predates them, and Dot won't change it without the founder's word. Recommendation: replace the list with the repositories in [REGISTRY.md](REGISTRY.md) that are in current development, still watching only the founder's own comments that start with `::WAKE_CODEX::` (asked 2026-12-22).
 - For the founder: whether the technical lead's readings of [decision 0024](decisions/0024-cooperative-language-stated-once.md#how-the-technical-lead-applies-it) are right. They cover how "records" is read (the project's own writing; accepted decision records, past commits and past pull requests stay as they are), where the policy is stated (the writing standard, decision 0023, and one sentence in Open Inquiry's README as the methodology), what changes, what stays (precise technical terms, verbatim records, preserved originals and collaborators' code, proper names, competitions described as taking part), that provenance, credit and AI-authorship labels stay, and how the project holds itself to it (a check and the monthly fold-in). Recommendation: confirm them as written. (asked 2026-12-21)
 - For the founder: whether the technical lead's readings of [decision 0023](decisions/0023-numbers-on-the-public-site.md#how-the-technical-lead-applies-it) are right. They cover project files and daily reports, what counts as another model (the founder has since said verified comparisons with our yardsticks may appear, for comparison, not competition), computed optima treated like yardsticks, standard methods named openly like open-source models, wording comparisons as comparisons, identifiers, counts, numbers inside apps, "heavily tested", modesty, unverified figures (kept off the site while they are verified) and scope. Recommendation: confirm them as written. (asked 2026-12-21)
@@ -79,6 +82,7 @@ A figure listed here has been verified. It goes on the site only after item 3's 
 
 ## Log
 
+- 2026-12-23 UTC · Claude (AI) recorded the founder's direction, in his words ([decision 0025](decisions/0025-judan-the-first-scientific-study.md)): testing whether Judan learns in avatar mode is the project's first official scientific experiment, held to research standards with publication as the goal. Added the [research standard](standards/research.md).
 - 2026-12-22 UTC · Claude (AI): the [roster](PEOPLE.md) records Dot's access as they checked it in their first note (`dot-0001`), and the role they propose.
 - 2026-12-22 UTC · Claude (AI): the [roster](PEOPLE.md) names Dot in the singular, the name they gave themselves, at the founder's word.
 - 2026-12-22 UTC · Claude (AI): the [roster](PEOPLE.md) adds Dots, the ChatGPT app's agent, as onboarding, at the founder's word; ChatGPT's entry records their Drive access, now read and write.
