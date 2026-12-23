@@ -70,7 +70,8 @@ The details are in [GOVERNANCE.md](GOVERNANCE.md).
 | P11 | [Tasks](protocols/P11-tasks.md) | You add, claim or finish a task on the board |
 
 Standards for the work itself: [code](standards/code.md),
-[evidence](standards/evidence.md), [writing](standards/writing.md), and
+[evidence](standards/evidence.md), [research](standards/research.md),
+[writing](standards/writing.md), and
 [archives and the catalogue](standards/archives.md). What the work has taught
 us, and the rule each lesson became, is in [LESSONS.md](LESSONS.md).
 
@@ -99,7 +100,7 @@ PEOPLE.md            who works here, in what role, with what access
 REGISTRY.md          every repository: purpose, state, links
 open-inquiry/        a pointer: Open Inquiry has its own repository (decision 0017)
 protocols/           P1-P11: how work is done
-standards/           code, evidence, writing, archiving and the round-table method
+standards/           code, evidence, research, writing, archiving and the round-table method
 LESSONS.md           what the work has taught us, and the rule each lesson became
 templates/           STATUS.md, AGENTS.md, CLAUDE.md, decision and incident
                      records, round-table worksheet
