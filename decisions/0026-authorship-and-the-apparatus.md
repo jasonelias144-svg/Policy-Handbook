@@ -1,4 +1,4 @@
-# 0026. The founder as the human author of record
+# 0026. Authorship and the apparatus
 
 - **Status:** accepted
 - **Date:** 2026-12-23
@@ -37,6 +37,22 @@ page. The founder explained, the same day:
 > the project organization and project mechanics, these are one and the same.
 > Thoughts?
 
+The technical lead noted that the apps change their models without notice,
+and some don't say which model they run. The founder replied, the same day:
+
+> Excellent point on the models. I have observed these changes over time and
+> can definitely distinguish between a number of versions or models for all
+> apps. Here is my thought: for the sake of any experiments, we meticulously
+> record all such details, including the iPhone version and iOS version and
+> the versions of each app, in addition to the model types. Yes, for the
+> experiments, we provide all information, even the specs on the model types
+> and whatever else is freely and publicly available. This is written now,
+> but may be read somewhere or at sometime where much of what is familiar
+> will not be familiar then. So we should provide as much information as
+> possible, with the mind towards future historians, which, is a way of
+> considering long term accountability which has shaped much of how I keep
+> and have always kept records for 25 years. Thoughts?
+
 ## Decision
 
 1. **The founder's name is given as the paper's human author of record,** as
@@ -53,6 +69,12 @@ page. The founder explained, the same day:
    part of the functional apparatus that is the project, which has no other
    equipment, so naming all the apps used describes both the project's
    organization and its mechanics, which are one and the same.
+5. **For any experiment, all such details are recorded meticulously,** and
+   all of it is provided: the iPhone version and iOS version, the version of
+   each app, the model types, and the specs of the model types and whatever
+   else is freely and publicly available. As much information as possible is
+   given, with future historians in mind, for whom much that is familiar now
+   will not be familiar: a way of considering long-term accountability.
 
 ## How the technical lead applies it
 
@@ -86,6 +108,24 @@ them, through a new record that supersedes this one.
     he carries between apps that can't reach each other. Where an app doesn't
     disclose its model or version, the paper says so, since that limits how
     exactly others can repeat the work.
+- **The apparatus record (item 5):**
+  - written at the time of each session, not reconstructed later: a dated
+    record of the phone's model and operating-system version, each app's
+    version, and the model each app shows, read from what the phone and the
+    apps display;
+  - what a model says about itself isn't taken as its identity, since a
+    model can be wrong about which model it is; only what the app or its
+    metadata shows counts, and anything else is labelled as unconfirmed;
+  - a change noticed during a study is recorded when it is noticed,
+    including the founder's own observations of a model changing, labelled
+    as his observations;
+  - each public specification is cited with the date it was read; a dated
+    copy and its SHA-256 are kept in the project's records, since pages
+    change and disappear, and the copy is published only where its licence
+    allows;
+  - the paper says in plain words what each app is and how it was used, for
+    a reader who knows none of today's products, with dates in UTC;
+  - no serial numbers, phone numbers, account IDs or other identifiers.
 
   His role is described as it is: he proposed and directed the study and
   answers for the paper. Venues such as NeurIPS and ICML ask that AI used as
@@ -119,6 +159,8 @@ them, through a new record that supersedes this one.
   first page, in a section of its own, and wherever it says what was done,
   with a list of the apparatus in its methods.
 - Before submission, the founder reads the whole paper and its evidence.
+- Every experiment keeps a dated apparatus record from its first session,
+  and the paper provides all of it.
 - A correction to any reading above needs a new record that supersedes this
   one, because accepted records aren't edited.
 

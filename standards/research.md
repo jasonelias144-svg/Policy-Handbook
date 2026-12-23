@@ -60,8 +60,12 @@ result.
     seeds, the environment, and the compute used, pilot and failed runs
     included. The environment includes the apparatus: each collaborator and
     app used, with the model or version and the dates used where the app
-    shows them, what each app could reach, and the app's limits
-    ([decision 0026](../decisions/0026-the-founder-as-human-author-of-record.md)).
+    shows them, what each app could reach, and the app's limits; the
+    device's model and operating-system version; and the public
+    specifications of each model, cited with the date read. It is recorded
+    at the time of each session and written for a reader who knows none of
+    today's products
+    ([decision 0026](../decisions/0026-authorship-and-the-apparatus.md)).
     The release goes under the project's licence where it is ours to licence;
     third-party parts keep their own licences, named. Data and logs are
     checked for secrets and people's data before release
