@@ -19,8 +19,8 @@ Conduct, and changes to governance, are the director's
 ([GOVERNANCE.md](../GOVERNANCE.md#decision-rights),
 [GOVERNANCE.md](../GOVERNANCE.md#changing-this-handbook)). While writing
 [NEEDS-DIRECTOR.md](../NEEDS-DIRECTOR.md), the technical lead found that the
-records can be read two ways on which of the two kinds they are. The lead put
-it to the founder on 2026-12-23: "the records don't say whether I may decide questions
+records don't settle which of the two kinds they are. The lead put it to the
+founder on 2026-12-23: "the records don't say whether I may decide questions
 about conduct, or changes to governance, when they go unanswered. My
 recommendation is that both always wait for you, since they're yours and never
 urgent. There's no hurry."
@@ -33,8 +33,8 @@ urgent. There's no hurry."
   to change this governance, including the delegation itself
   ([GOVERNANCE.md](../GOVERNANCE.md#what-the-director-keeps)), so under A the
   lead would decide the limits of their own authority. Neither is urgent.
-- **C. Governance always waits; conduct follows the rule for other questions
-  of intent.** The open question in STATUS recommended B at first. While
+- **C. Governance and expectations always wait; conduct follows the rule for
+  other questions of intent.** The open question in STATUS recommended B at first. While
   fixing the third independent review's findings, the lead changed that
   recommendation to C, reasoning that ending someone's participation "is a
   decision about people and always waits anyway". The founder answered the
@@ -55,12 +55,13 @@ unanswered, in a working session or outside one.
 
 ## How the technical lead applies it
 
-These readings are the technical lead's, put to the founder as an open
-question in [STATUS.md](../STATUS.md#open-questions). He may correct any of
-them, through a new record that supersedes this one.
+This reading is the technical lead's, put to the founder as an open question
+in [STATUS.md](../STATUS.md#open-questions). He may correct it, through a new
+record that supersedes this one.
 
-- **Expectations are included.** The question named governance, not
-  expectations. GOVERNANCE.md decides the two together ("Governance and
+- **Expectations are included.** The question the founder answered, in the
+  working session, named governance, not expectations; the open question in
+  STATUS named both. GOVERNANCE.md decides the two together ("Governance and
   expectations: the director decides"), so the lead reads a change to
   EXPECTATIONS.md as one that always waits too.
 
@@ -71,7 +72,8 @@ them, through a new record that supersedes this one.
 - Stopping harm still needs no wait: anyone may take the smallest step that
   stops it, such as removing harmful content, and report it afterwards
   ([P7](../protocols/P7-incidents.md)).
-- The open question in STATUS is closed.
+- The STATUS question on conduct and governance (asked 2026-12-23) is closed.
+  The reading above is asked there as a new question.
 
 ## Dissent
 
