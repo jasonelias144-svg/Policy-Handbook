@@ -83,8 +83,8 @@ them, through a new record that supersedes this one.
 - **Authorship:** the major machine learning venues and journals don't accept
   an AI system as an author; a human author answers for everything in the
   paper. Who is author of record, and how the collaborators' work is
-  credited, is the founder's decision, asked in STATUS. It isn't needed until the writing
-  starts.
+  credited, is the founder's decision, asked in STATUS. It isn't needed
+  until the writing starts.
 
 ## Options considered
 
