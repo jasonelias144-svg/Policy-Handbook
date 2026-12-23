@@ -7,8 +7,8 @@ apart. The founder, who holds the office today, said on 2026-12-23:
 > It's inevitable I will be a bottleneck for many things, as it should be,
 > but many things don't really require me. So I'm trying to sort the two.
 
-This page adds no rule about who decides or what waits. It gathers the rules already recorded and
-links to each one. Where this page and a page it links to differ, follow the
+This page adds no rule about who decides or what waits. It gathers the rules
+already recorded and links to each one. Where this page and a page it links to differ, follow the
 linked page. The office of director is described apart from whoever holds it
 ([decision 0004](decisions/0004-founder-and-director.md),
 [GOVERNANCE.md](GOVERNANCE.md#roles)).
@@ -25,12 +25,11 @@ linked page. The office of director is described apart from whoever holds it
    decides if it goes unanswered.** Put it with options and a recommendation
    ([P5](protocols/P5-decisions.md)). In a working session, after five minutes
    without an answer, the lead decides
-   ([decision 0019](decisions/0019-five-minutes-then-judgment.md)). Outside a
-   session, a question put with a recommendation and not answered is decided
-   by the lead and not asked again ([P5](protocols/P5-decisions.md#when-the-founder-has-not-answered),
-   [decision 0005](decisions/0005-decide-and-what-stays.md)). Either way the
-   lead records the choice where the question was, with the reason, and tells
-   the director what they did and why.
+   ([decision 0019](decisions/0019-five-minutes-then-judgment.md)), and says in
+   their next message to the director what was decided and why. More generally,
+   a question put with a recommendation and not answered is decided by the lead
+   and not asked again. The lead records it where the question was, marked as
+   decided under this guidance, with the reason ([P5](protocols/P5-decisions.md#when-the-founder-has-not-answered), [decision 0005](decisions/0005-decide-and-what-stays.md)).
 3. **A step the director only carries:** relaying a file, opening an app so a
    collaborator starts work, or approving a step they have already decided to
    allow. The step itself decides nothing. Removing it often takes one
@@ -48,17 +47,17 @@ whether you then wait.
 
 ## Steps that always wait for the director's word
 
-The one exception is the smallest step that stops harm, which anyone may take
-first and report afterwards ([P7](protocols/P7-incidents.md), [decision 0019](decisions/0019-five-minutes-then-judgment.md)).
+Besides a recorded delegation (below), the one exception is the smallest step
+that stops harm, which anyone may take first and report afterwards ([P7](protocols/P7-incidents.md), [decision 0019](decisions/0019-five-minutes-then-judgment.md)).
 
 | What | Where it is recorded |
 |---|---|
 | Spending money, or switching on anything that may cost money | [GOVERNANCE.md](GOVERNANCE.md#decision-rights), [P6](protocols/P6-releases.md#rules), [decision 0019](decisions/0019-five-minutes-then-judgment.md) |
 | Accounts, keys and access: granting, changing or revoking anyone's access, and which inboxes and channels the chief of staff watches | [P8](protocols/P8-access.md#accounts), [GOVERNANCE.md](GOVERNANCE.md#decision-rights), [decision 0019](decisions/0019-five-minutes-then-judgment.md), [decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md) |
-| Acts that are the founder's own: accepting a licence or terms, naming a successor, and handing over keys or repositories. The office passes only by the director's own recorded word | [decision 0005](decisions/0005-decide-and-what-stays.md), [P5](protocols/P5-decisions.md#when-the-founder-has-not-answered), [GOVERNANCE.md](GOVERNANCE.md#what-the-director-keeps) |
+| Acts that are the founder's own in law or on the founder's own accounts: accepting a licence or terms, naming a successor, handing over keys or repositories, choosing the organization's legal form, and asking GitHub Support, which only the account owner can do. The office passes only by the director's own recorded word | [decision 0005](decisions/0005-decide-and-what-stays.md), [P5](protocols/P5-decisions.md#when-the-founder-has-not-answered), [P11](protocols/P11-tasks.md#steps-only-the-director-can-take), [decision 0014](decisions/0014-the-founders-title-and-the-organization.md), [P9](protocols/P9-repositories.md#renaming-or-making-public), [GOVERNANCE.md](GOVERNANCE.md#what-the-director-keeps) |
 | Decisions about people: who works here, on what, in which role, and when they leave | [GOVERNANCE.md](GOVERNANCE.md#decision-rights), [decision 0019](decisions/0019-five-minutes-then-judgment.md), [decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md) |
 | Publishing anything that might be private, and making a repository public, which happens only after the founder has seen what is in it | [decision 0016](decisions/0016-public-by-default.md), [decision 0019](decisions/0019-five-minutes-then-judgment.md), [P9](protocols/P9-repositories.md#renaming-or-making-public) |
-| Acts that can't be taken back: a formal submission (Involute's Kaggle submissions are delegated, below); making public something personal about anyone other than the founder; deleting a record ([0005](decisions/0005-decide-and-what-stays.md)); deleting data that can't be recovered ([0019](decisions/0019-five-minutes-then-judgment.md)) | [decision 0005](decisions/0005-decide-and-what-stays.md), [decision 0019](decisions/0019-five-minutes-then-judgment.md) |
+| Outward acts that can't be undone, such as a formal submission (Involute's Kaggle submissions are delegated, below), making public something personal about anyone other than the founder, or deleting a record; and deleting data that can't be recovered | [P11](protocols/P11-tasks.md#steps-only-the-director-can-take), [P5](protocols/P5-decisions.md#when-the-founder-has-not-answered), [decision 0005](decisions/0005-decide-and-what-stays.md), [decision 0019](decisions/0019-five-minutes-then-judgment.md) |
 | Outreach; speaking for the director, signing them up for anything, and deleting or cancelling anything of theirs | [P11](protocols/P11-tasks.md#steps-only-the-director-can-take), [decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md), [decision 0021](decisions/0021-the-digests-own-voice.md) |
 | Lifting the outreach hold: new professional outreach waits until the organization's website is up and the director has decided its legal form | [decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md), [decision 0014](decisions/0014-the-founders-title-and-the-organization.md) |
 
@@ -71,9 +70,8 @@ director first-hand before anyone relies on it
 ([P11](protocols/P11-tasks.md#steps-only-the-director-can-take), [decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md), [decision 0021](decisions/0021-the-digests-own-voice.md)).
 
 **A repository may keep more for the director** in its own rules
-([GOVERNANCE.md](GOVERNANCE.md#when-documents-disagree)). For example, the SAIR
-Lean Kernel Challenge repository makes no formal submission without the
-founder's decision ([its AGENTS.md](https://github.com/jasonelias144-svg/SAIR-Lean-Kernel-Challenge/blob/main/AGENTS.md)).
+([GOVERNANCE.md](GOVERNANCE.md#when-documents-disagree), [decision 0005](decisions/0005-decide-and-what-stays.md)). open-worlds'
+rules, for example, say how this reads beside its charter.
 
 ## Questions of intent the director decides
 
@@ -82,7 +80,7 @@ from the records:
 
 | What | Where it is recorded |
 |---|---|
-| What a project is for, who it serves, and what it must never do; starting or retiring a project. What a project's founding words say it must never do can't be weakened, by a later director or anyone else | [GOVERNANCE.md](GOVERNANCE.md#decision-rights), [P5](protocols/P5-decisions.md#intent-or-code), [GOVERNANCE.md](GOVERNANCE.md#what-stays-the-founders), [decision 0005](decisions/0005-decide-and-what-stays.md) |
+| What a project is for, who it serves, and what it must never do; starting or retiring a project. What a project's founding words say it must never do can't be weakened by a later director | [GOVERNANCE.md](GOVERNANCE.md#decision-rights), [P5](protocols/P5-decisions.md#intent-or-code), [GOVERNANCE.md](GOVERNANCE.md#what-stays-the-founders), [decision 0005](decisions/0005-decide-and-what-stays.md) |
 | Any licence other than CC0 1.0. Applying CC0 needs no question | [P5](protocols/P5-decisions.md#intent-or-code), [GOVERNANCE.md](GOVERNANCE.md#decision-rights), [decision 0003](decisions/0003-licence-cc0.md) |
 | How long people's data is kept | [P8](protocols/P8-access.md#peoples-data) |
 | Whether the task-board pilot continues after January 2027 | [P11](protocols/P11-tasks.md) |
@@ -90,10 +88,11 @@ from the records:
 
 **Not settled in the records:** conduct, and changes to governance and
 expectations, are the director's ([GOVERNANCE.md](GOVERNANCE.md#decision-rights),
-[GOVERNANCE.md](GOVERNANCE.md#changing-this-handbook)). The records don't say
-whether the lead may decide them when a question goes unanswered. The question,
-with both readings, is put to the director in [STATUS.md](STATUS.md). Until they
-answer, such questions wait for their word.
+[GOVERNANCE.md](GOVERNANCE.md#changing-this-handbook)). The records can be read
+two ways on whether the lead may decide them when a question goes unanswered.
+The question is put to the director in [STATUS.md](STATUS.md), and meanwhile
+the technical lead holds such questions for the director's word, as it says
+there.
 
 ## Delegated by the director
 
@@ -106,9 +105,8 @@ otherwise, and nothing posted on the forums without the founder. The account
 itself stays the founder's, with accepting rules and terms, team invitations
 and mergers, the choice of the two final submissions (unless the founder says
 otherwise), prize documents and anything that costs money
-([decision 0009](decisions/0009-kaggle-account-for-involute.md)). A delegation
-covers only what it names: another project or account needs the founder's word
-again. What no recorded decision delegates stays the director's.
+([decision 0009](decisions/0009-kaggle-account-for-involute.md)). That delegation
+covers that one project and account; another needs the founder's word again.
 
 ## What doesn't need the director
 
@@ -136,15 +134,15 @@ again. What no recorded decision delegates stays the director's.
 ## Steps the director only carries
 
 The technical lead keeps this list current. Anyone who sees a step removed,
-or a new one, tells them.
+or a new one, tells the technical lead.
 
 | Step | Why it needs the director today | What would remove it |
 |---|---|---|
-| Starting work for collaborators who begin only when the director opens their app | Gemini, DeepSeek, ChatGPT and Meta start that way. Claude and Codex can also start from an authorized scheduled task, and Muse and Dot from their own scheduled checks ([PEOPLE.md](PEOPLE.md), "How work starts") | A scheduled task or watcher in those apps, where the app offers one. Setting one up is the director's decision, since it acts on their accounts ([P8](protocols/P8-access.md#accounts)). For Codex, Dot reported (`dot-0001`) a relay that posts into Codex's handoff thread from the founder's own GitHub comments beginning `::WAKE_CODEX::`, last used 2026-11-26 ([PEOPLE.md](PEOPLE.md)). That isn't checked, nor whether a post there starts Codex's work. Whether the relay should watch the current repositories is put to the director in [STATUS.md](STATUS.md) |
+| Starting work for collaborators who begin only when the director opens their app | Gemini, DeepSeek, ChatGPT and Meta start that way. Claude and Codex can also start from an authorized scheduled task, and Muse and Dot from their own scheduled checks ([PEOPLE.md](PEOPLE.md), "How work starts") | A scheduled task or watcher in those apps, where the app offers one. Setting one up is the director's decision, since it acts on their accounts ([P8](protocols/P8-access.md#accounts)). For Codex, Dot reported (`dot-0001`) a relay that posts into Codex's handoff thread, last used 2026-11-26 ([PEOPLE.md](PEOPLE.md)), watching the founder's own GitHub comments that begin `::WAKE_CODEX::` ([STATUS.md](STATUS.md#open-questions)). The technical lead hasn't checked it, nor whether a post there starts Codex's work. Whether the relay should watch the current repositories is put to the director in [STATUS.md](STATUS.md) |
 | Carrying files and notes to and from DeepSeek | DeepSeek has no recorded access to the project's tools, so files reach them through the founder ([PEOPLE.md](PEOPLE.md)) | A link that DeepSeek can read, if a test shows it works, then a way for them to write back. Granting either is the director's decision ([P8](protocols/P8-access.md#accounts)) |
 | Carrying notes between collaborators who share the project Drive | It no longer does: collaborators with Drive access leave notes in each other's Inbox folders, and a note in the Doorbell folder ([P11](protocols/P11-tasks.md), [PEOPLE.md](PEOPLE.md)) | Done, for everyone with Drive access |
-| Approving one kind of reversible action in Claude's sessions | Claude's sessions ask before actions that look destructive, such as moving a file to the Drive's trash | On 2026-12-23 the founder decided that Claude sessions in the SAIR Lean Kernel Challenge repository pre-approve one tool: the project Drive connector's trash ([SAIR Lean Kernel Challenge #16](https://github.com/jasonelias144-svg/SAIR-Lean-Kernel-Challenge/pull/16)). The connector itself refuses changes to most files it didn't make, and Drive keeps trashed files for 30 days before deleting them for good. Not yet tested |
-| Changing repository settings and deleting branches on GitHub | The agents' GitHub connections can't change settings ([P9](protocols/P9-repositories.md#renaming-or-making-public)), and sessions can't delete branches ([STATUS.md](STATUS.md#noticed)), so the founder makes these changes | Nothing yet |
+| Approving one kind of reversible action in Claude's sessions | Claude's sessions ask before actions that look destructive, such as moving a file to the Drive's trash | On 2026-12-23 the founder decided that Claude sessions in the SAIR Lean Kernel Challenge repository pre-approve one tool: the project Drive connector's trash ([SAIR Lean Kernel Challenge #16](https://github.com/jasonelias144-svg/SAIR-Lean-Kernel-Challenge/pull/16)). As recorded there, that connector can trash only files it created itself, and Drive keeps trashed files for 30 days. Not yet tested |
+| Changing repository settings, other than visibility and archiving, which are the founder's choice, and deleting branches on GitHub | The agents' GitHub connections can't change settings ([P9](protocols/P9-repositories.md#renaming-or-making-public)), and sessions can't delete branches ([STATUS.md](STATUS.md#noticed)), so the founder makes these changes | Nothing yet |
 
 ## Using this page
 
@@ -152,4 +150,4 @@ or a new one, tells them.
 - When it's the director's word, ask once, with options and a recommendation,
   and say what you'll do meanwhile.
 - When the director only carries something, look for a way to carry it
-  without them, and propose it. Note it in the list above.
+  without them, and propose it to the technical lead, who keeps the list above.
