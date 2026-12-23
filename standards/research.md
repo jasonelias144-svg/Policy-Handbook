@@ -56,22 +56,20 @@ result.
     submitted. A positive or surprising result gets the hardest reading.
 12. **Write the limitations:** what the study doesn't show, and where it could
     still be wrong.
-13. **Release what reproduces it:** the code, the weights, the data, the
-    seeds, the environment, and the compute used, pilot and failed runs
-    included. The environment includes the apparatus: each collaborator and
-    app used, with the model or version and the dates used where the app
-    shows them, what each app could reach, and the app's limits; the
-    device's model and operating-system version; and the public
-    specifications of each model, cited with the date read. It is recorded
-    at the time of each session and written for a reader who knows none of
-    today's products
-    ([decision 0026](../decisions/0026-authorship-and-the-apparatus.md)).
-    The release goes under the project's licence where it is ours to licence;
-    third-party parts keep their own licences, named. Data and logs are
-    checked for secrets and people's data before release
-    ([P8](../protocols/P8-access.md#peoples-data)). What can't be released
-    is described, with the reason, and what is made public is the founder's
-    decision.
+13. **Release what reproduces it:** the code, the weights, the data, the seeds,
+    the environment, and the compute used, pilot and failed runs included. The
+    environment includes the apparatus: each collaborator and app used, with the
+    app's version, the model it runs and the dates used where the app shows
+    them, what each app could reach, and the app's limits; the device's model
+    and operating-system version; and the public specifications of each model,
+    cited with the date read. It is recorded at the time of each session and
+    written for a reader who knows none of today's products ([decision
+    0026](../decisions/0026-authorship-and-the-apparatus.md)). The release goes
+    under the project's licence where it is ours to licence; third-party parts
+    keep their own licences, named. Data and logs are checked for secrets and
+    people's data before release ([P8](../protocols/P8-access.md#peoples-data)).
+    What can't be released is described, with the reason, and what is made
+    public is the founder's decision.
 14. **Follow the venue's rules,** including its rules on authorship, on
     disclosing AI use, and on funding statements and declarations of
     interest. The people and agents who built and run the system under test

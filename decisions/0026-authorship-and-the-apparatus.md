@@ -73,8 +73,9 @@ and some don't say which model they run. The founder replied, the same day:
    all of it is provided: the iPhone version and iOS version, the version of
    each app, the model types, and the specs of the model types and whatever
    else is freely and publicly available. As much information as possible is
-   given, with future historians in mind, for whom much that is familiar now
-   will not be familiar: a way of considering long-term accountability.
+   given, with future historians in mind, since what is written now may be
+   read somewhere or at some time where much that is familiar now will not
+   be: a way of considering long-term accountability.
 
 ## How the technical lead applies it
 
@@ -99,23 +100,32 @@ them, through a new record that supersedes this one.
   - wherever the paper says what was done, it names which collaborators and
     apps did it, as item 4 asks; the founder's clarification replaces the
     lead's first reading, so no running line on each page is needed;
-  - a list of the apparatus in the methods: each collaborator and the app
-    they work in, with the model or version and the dates used where the app
-    shows them, what each app could reach (the Drive, GitHub, the web) and
-    the app's limits (file sizes, no internet); the founder's phone as the
-    project's only device ("I am doing all my work from my phone", he wrote
-    on 2026-12-21), with no phone number or device identifiers; and the files
-    he carries between apps that can't reach each other. Where an app doesn't
-    disclose its model or version, the paper says so, since that limits how
-    exactly others can repeat the work.
+  - a list of the apparatus in the methods: each collaborator and the app they
+    work in, with the app's version, the model it runs and the dates used where
+    the app shows them, what each app could reach (the Drive, GitHub, the web)
+    and the app's limits (file sizes, no internet); the founder's phone as the
+    project's only device ("I am doing all my work from my phone", he wrote on
+    2026-12-21), with no phone number or device identifiers; the providers'
+    servers and the cloud machines where the models and code actually run,
+    recorded as the compute; and the files he carries between apps that can't
+    reach each other. Where an app doesn't disclose its model or version, the
+    paper says so, since that limits how exactly others can repeat the work.
+
+  His role is described as it is: he proposed and directed the study and
+  answers for the paper. Venues such as NeurIPS and ICML ask that AI used as
+  part of the method be described in the methods or experimental setup, in
+  enough detail to repeat it; ICML also asks for a separate AI disclosure
+  statement, covered above.
 - **The apparatus record (item 5):**
   - written at the time of each session, not reconstructed later: a dated
     record of the phone's model and operating-system version, each app's
     version, and the model each app shows, read from what the phone and the
-    apps display;
-  - what a model says about itself isn't taken as its identity, since a
-    model can be wrong about which model it is; only what the app or its
-    metadata shows counts, and anything else is labelled as unconfirmed;
+    apps display; the founder supplies what only his phone shows, and each
+    collaborator records their own sessions;
+  - what a collaborator says about which model they are isn't taken as the
+    model's identity, since a collaborator can be mistaken about it; only
+    what the app or its metadata shows counts as the identity, and anything
+    else is recorded with its source;
   - a change noticed during a study is recorded when it is noticed,
     including the founder's own observations of a model changing, labelled
     as his observations;
@@ -125,13 +135,9 @@ them, through a new record that supersedes this one.
     allows;
   - the paper says in plain words what each app is and how it was used, for
     a reader who knows none of today's products, with dates in UTC;
-  - no serial numbers, phone numbers, account IDs or other identifiers.
-
-  His role is described as it is: he proposed and directed the study and
-  answers for the paper. Venues such as NeurIPS and ICML ask that AI used as
-  part of the method be described in the methods or experimental setup, in
-  enough detail to repeat it; ICML also asks for a separate AI disclosure
-  statement, covered above.
+  - no serial numbers, phone numbers, account IDs or other identifiers; the
+    phone's About screen shows them, so its details are transcribed, or a
+    screenshot is cropped.
 - **Choosing a venue:** a venue is chosen only after reading its current rules
   on authorship and on AI-written text, since some limit how much of a paper
   AI may write. Where review is anonymous, the author's name in the abstract
@@ -160,7 +166,7 @@ them, through a new record that supersedes this one.
   with a list of the apparatus in its methods.
 - Before submission, the founder reads the whole paper and its evidence.
 - Every experiment keeps a dated apparatus record from its first session,
-  and the paper provides all of it.
+  and the paper and its release provide all of it.
 - A correction to any reading above needs a new record that supersedes this
   one, because accepted records aren't edited.
 
