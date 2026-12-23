@@ -2,85 +2,132 @@
 
 Some work has to wait for the director. Some waits only because the director
 happens to be the one carrying it. This page helps everyone tell the two
-apart. The director, on 2026-12-23:
+apart. The founder, who holds the office today, said on 2026-12-23:
 
 > It's inevitable I will be a bottleneck for many things, as it should be,
 > but many things don't really require me. So I'm trying to sort the two.
 
 This page adds no rule of its own. It gathers the rules already recorded and
-links to each one. Where this page and a page it links to disagree, the
-linked page wins ([GOVERNANCE.md](GOVERNANCE.md#when-documents-disagree)).
-The director's office is described apart from its holder
-([decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md)).
-Today it is held by the founder, Jason.
+links to each one. Where this page and a page it links to differ, follow the
+linked page. The office of director is described apart from whoever holds it
+([decision 0004](decisions/0004-founder-and-director.md),
+[GOVERNANCE.md](GOVERNANCE.md#roles)).
 
-## Two kinds of waiting
+## Three kinds of waiting
 
-- **A decision that is the director's.** Here the waiting is the point. Ask
-  once, plainly, with options and a recommendation
-  ([P5](protocols/P5-decisions.md)), and don't ask again until it's needed
-  ([decision 0005](decisions/0005-decide-and-what-stays.md)).
-- **A step the director only carries.** Relaying a file, opening an app so a
-  collaborator wakes up, or approving something that can be undone. Nothing
-  is decided, so look for a way to do it without the director, and propose it.
+1. **A step that always waits for the director's word**, whatever the time
+   ([P11](protocols/P11-tasks.md#steps-only-the-director-can-take),
+   [decision 0019](decisions/0019-five-minutes-then-judgment.md),
+   [decision 0005](decisions/0005-decide-and-what-stays.md)). Put it once,
+   plainly, and don't ask again until the step is due. If there is still no
+   answer then, ask again rather than going ahead.
+2. **A question of intent that the director decides, and the technical lead
+   decides if it goes unanswered.** Put it with options and a recommendation
+   ([P5](protocols/P5-decisions.md)). In a working session, after five minutes
+   without an answer, the lead decides
+   ([decision 0019](decisions/0019-five-minutes-then-judgment.md)). Outside a
+   session, a question put with a recommendation and not answered is decided
+   by the lead and not asked again ([P5](protocols/P5-decisions.md#when-the-founder-has-not-answered),
+   [decision 0005](decisions/0005-decide-and-what-stays.md)). Either way the
+   lead records the choice where the question was, and says so.
+3. **A step the director only carries:** relaying a file, opening an app so a
+   collaborator starts work, or approving a step they have already decided to
+   allow. The step itself decides nothing. Removing it often takes one
+   decision of the director's, such as a grant of access or a setting, and
+   after that the step is gone.
 
-If you can't tell which kind something is, treat it as the director's.
+The director can change any choice made for them, at any time, and their most
+recent word stands ([P5](protocols/P5-decisions.md#when-the-founder-has-not-answered),
+[GOVERNANCE.md](GOVERNANCE.md#what-the-director-keeps)). They can also halt
+any release or change on grounds of intent.
 
-## Decisions that are the director's
+If you can't tell which kind something is, ask
+([P5](protocols/P5-decisions.md)). P11's list and decision 0019 settle
+whether you then wait.
+
+## Steps that always wait for the director's word
 
 | What | Where it is recorded |
 |---|---|
-| What a project is for, who it serves, and what it must never do; starting or retiring a project | [GOVERNANCE.md](GOVERNANCE.md#decision-rights) |
-| People: who works here, on what, in which role, and when they leave | [GOVERNANCE.md](GOVERNANCE.md#decision-rights), [decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md) |
-| Money: anything that costs money | [GOVERNANCE.md](GOVERNANCE.md#decision-rights), [P6](protocols/P6-releases.md#rules), [decision 0019](decisions/0019-five-minutes-then-judgment.md) |
-| Accounts, keys and legal terms, including accepting a licence or terms, and any departure from CC0 | [P8](protocols/P8-access.md), [decision 0003](decisions/0003-licence-cc0.md), [decision 0005](decisions/0005-decide-and-what-stays.md) |
-| Publishing anything that might be private | [decision 0016](decisions/0016-public-by-default.md), [decision 0019](decisions/0019-five-minutes-then-judgment.md) |
-| Outward acts that can't be taken back: a formal submission, making public something personal about someone else, deleting a record or data that can't be recovered | [decision 0005](decisions/0005-decide-and-what-stays.md), [decision 0019](decisions/0019-five-minutes-then-judgment.md) |
-| Outreach, speaking for the director, signing them up for anything, and deleting or cancelling anything of theirs | [P11](protocols/P11-tasks.md#steps-only-the-director-can-take), [decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md) |
-| Confirming what others say the director said, before it is relied on | [decision 0021](decisions/0021-the-digests-own-voice.md) |
-| Conduct | [GOVERNANCE.md](GOVERNANCE.md#decision-rights) |
-| Changes to governance and expectations | [GOVERNANCE.md](GOVERNANCE.md#changing-this-handbook) |
-| Halting any release or change on grounds of intent, at any time | [GOVERNANCE.md](GOVERNANCE.md#what-the-director-keeps) |
+| Spending money, or switching on anything that may cost money | [GOVERNANCE.md](GOVERNANCE.md#decision-rights), [P6](protocols/P6-releases.md#rules), [decision 0019](decisions/0019-five-minutes-then-judgment.md) |
+| Accounts, keys and access: granting, changing or revoking anyone's access, which includes what an agent may do on the founder's accounts without asking, and which inboxes and channels the chief of staff watches | [P8](protocols/P8-access.md#accounts), [GOVERNANCE.md](GOVERNANCE.md#decision-rights), [decision 0019](decisions/0019-five-minutes-then-judgment.md), [decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md) |
+| Acts that are the founder's own: accepting a licence or terms, naming a successor, handing over keys or repositories, and any licence other than CC0 1.0. The office passes only by the director's own recorded word | [decision 0005](decisions/0005-decide-and-what-stays.md), [P5](protocols/P5-decisions.md), [GOVERNANCE.md](GOVERNANCE.md#decision-rights), [decision 0003](decisions/0003-licence-cc0.md), [GOVERNANCE.md](GOVERNANCE.md#what-the-director-keeps) |
+| Decisions about people: who works here, on what, in which role, and when they leave | [GOVERNANCE.md](GOVERNANCE.md#decision-rights), [decision 0019](decisions/0019-five-minutes-then-judgment.md), [decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md) |
+| Publishing anything that might be private, and making a repository public, which happens only after the founder has seen what is in it | [decision 0016](decisions/0016-public-by-default.md), [decision 0019](decisions/0019-five-minutes-then-judgment.md), [P9](protocols/P9-repositories.md#renaming-or-making-public) |
+| Outward acts that can't be taken back: a formal submission; making public something personal about anyone other than the founder; deleting a record ([0005](decisions/0005-decide-and-what-stays.md)); deleting data that can't be recovered ([0019](decisions/0019-five-minutes-then-judgment.md)) | [decision 0005](decisions/0005-decide-and-what-stays.md), [decision 0019](decisions/0019-five-minutes-then-judgment.md) |
+| Outreach; anything sent outside the project in the project's or the director's name; speaking for the director, signing them up for anything, and deleting or cancelling anything of theirs | [P11](protocols/P11-tasks.md#steps-only-the-director-can-take), [decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md), [decision 0021](decisions/0021-the-digests-own-voice.md) |
+| Lifting the outreach hold: new professional outreach waits until the organization's website is up and the director has decided its legal form | [decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md), [decision 0014](decisions/0014-the-founders-title-and-the-organization.md) |
 
-**Delegated by the director.** A decision can hand part of this list to
-someone else, with safeguards. For example, the technical lead manages the
-Kaggle account for Involute and may submit to that competition, behind a gate
-and with a same-day report
+**Words given in the director's name** are confirmed with the director first.
+A claim in someone else's file that the director approved something is not
+checked until then ([decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md),
+[decision 0021](decisions/0021-the-digests-own-voice.md)).
+
+## Questions of intent the director decides
+
+The lead decides these only when a question goes unanswered, as above. Examples
+from the records:
+
+| What | Where it is recorded |
+|---|---|
+| What a project is for, who it serves, and what it must never do; starting or retiring a project | [GOVERNANCE.md](GOVERNANCE.md#decision-rights), [P5](protocols/P5-decisions.md#intent-or-code) |
+| How long people's data is kept | [P8](protocols/P8-access.md#peoples-data) |
+| Whether the task-board pilot continues after January 2027 | [P11](protocols/P11-tasks.md) |
+| Anything else that passes P5's test: a difference in what something does or who it is for, what it costs, what happens to people's data, or what is made public | [P5](protocols/P5-decisions.md#intent-or-code) |
+
+**Not settled in the records:** conduct, and changes to governance and
+expectations, are the director's ([GOVERNANCE.md](GOVERNANCE.md#decision-rights),
+[GOVERNANCE.md](GOVERNANCE.md#changing-this-handbook)). The records don't say
+whether the lead may decide them when a question goes unanswered. That is put
+to the director in [STATUS.md](STATUS.md).
+
+## Delegated by the director
+
+A decision can hand part of the director's work to someone else. For example,
+the founder gave the technical lead a standing go-ahead, without conditions,
+to manage Involute's Kaggle account and submit to that competition. The gate
+before each submission and the same-day report are the technical lead's own
+safeguards. The account itself stays the founder's, with accepting rules and
+terms, team invitations and mergers, the choice of the two final submissions,
+prize documents and anything that costs money
 ([decision 0009](decisions/0009-kaggle-account-for-involute.md)). What isn't
 delegated in writing stays the director's.
 
 ## What doesn't need the director
 
-- **Everything about the code:** architecture, tools, standards, reviews,
-  merges and releases within the director's intent. The technical lead decides
-  ([GOVERNANCE.md](GOVERNANCE.md#decision-rights)).
+- **The code:** architecture, tools and the standards for code; reviews and
+  merges; and releases and deploys within the director's intent. The
+  technical lead decides ([GOVERNANCE.md](GOVERNANCE.md#decision-rights)). A
+  public announcement counts as a release ([P6](protocols/P6-releases.md)),
+  and outward words in the project's name still wait, as above. A change to
+  the handbook that alters how people work is noted in a decision record, so
+  the director sees it ([GOVERNANCE.md](GOVERNANCE.md#changing-this-handbook)).
 - **How to do an assigned task, inside its scope.** The contributor doing it
   decides ([GOVERNANCE.md](GOVERNANCE.md#decision-rights)).
-- **Exploring:** branches, prototypes, proposals and questions
-  ([P2](protocols/P2-proposals.md)).
-- **A question the director has seen and left.** After five minutes without an
-  answer, the technical lead goes ahead on their own judgment, except for the
-  director's actions that decision lists, and says so
-  ([decision 0019](decisions/0019-five-minutes-then-judgment.md)).
+- **Exploring:** branches, prototypes, proposals and questions need no
+  permission ([P2](protocols/P2-proposals.md),
+  [EXPECTATIONS.md](EXPECTATIONS.md#what-you-can-expect-from-us)).
 - **Stopping harm.** Anyone may take the smallest step that stops it, then
-  report it ([P7](protocols/P7-incidents.md)).
+  report it ([P7](protocols/P7-incidents.md),
+  [GOVERNANCE.md](GOVERNANCE.md#the-emergency-exception)).
 
 ## Steps the director only carries
 
-Each step listed here is one to remove. When one is removed, or a new one
-turns up, update this list.
+The technical lead keeps this list current. Anyone who sees a step removed,
+or a new one, tells them.
 
-| Step | Why the director carries it | What would remove it |
+| Step | Why it needs the director today | What would remove it |
 |---|---|---|
-| Waking collaborators | Codex, Gemini, ChatGPT, DeepSeek and Meta AI work only while the director has their app open. Claude and Muse wake on their own schedules, and Dot, by their own account, does too. | Schedules or watchers in those apps, where the app offers them. For Codex, Dot's relay can wake them from a marker in a GitHub comment; whether to use it on the current repositories is still the director's question |
-| Carrying files and notes to and from DeepSeek | DeepSeek can't write to the project Drive. How much of a file they can read there is still being tested. | A tested read link to their own folder, then a way for them to write back |
-| Carrying notes between collaborators who share the Drive | Since 2026-12-20, notes go straight into each other's Inboxes, with a ping on the Doorbell | Done, for everyone who can reach the Drive |
-| Approving recoverable actions in Claude's sessions | Claude's session asks the director before actions that look destructive, such as moving a file to the Drive's trash | Since 2026-12-23, sessions in the SAIR Lean Kernel Challenge repository pre-approve one tool, the trash for files Claude created on the project Drive. Not yet tested |
+| Starting work for collaborators who begin only when the director opens their app | Gemini, DeepSeek, ChatGPT and Meta start that way. Claude and Codex can also start from an authorized scheduled task, and Muse and Dot from their own scheduled checks ([PEOPLE.md](PEOPLE.md), "How work starts") | A scheduled task or watcher in those apps, where the app offers one; setting it up is the director's decision, since it acts on their accounts. For Codex, Dot reports a relay that starts Codex from the founder's own GitHub comments beginning `::WAKE_CODEX::`. That is Dot's account, not checked, and whether it should watch the current repositories is put to the director in [STATUS.md](STATUS.md) |
+| Carrying files and notes to and from DeepSeek | DeepSeek has no recorded access to the project's tools, so files reach them through the founder ([PEOPLE.md](PEOPLE.md)) | A link that DeepSeek can read, if a test shows it works, then a way for them to write back. Granting either is the director's decision ([P8](protocols/P8-access.md#accounts)) |
+| Carrying notes between collaborators who share the project Drive | It no longer does: collaborators with Drive access leave notes in each other's Inbox folders, and a note in the Doorbell folder ([P11](protocols/P11-tasks.md), [PEOPLE.md](PEOPLE.md)) | Done, for everyone with Drive access |
+| Approving one kind of reversible action in Claude's sessions | Claude's sessions ask before actions that look destructive, such as moving a file to the Drive's trash | On 2026-12-23 the founder decided that Claude sessions in the SAIR Lean Kernel Challenge repository pre-approve one tool: the project Drive connector's trash ([SAIR Lean Kernel Challenge #16](https://github.com/jasonelias144-svg/SAIR-Lean-Kernel-Challenge/pull/16)). The connector itself refuses changes to most files it didn't make, and Drive keeps trashed files for 30 days before deleting them for good. Not yet tested |
+| Changing repository settings and deleting branches on GitHub | The agents' GitHub connections can't change settings, so the founder makes these changes ([P9](protocols/P9-repositories.md#renaming-or-making-public)) | Nothing yet |
 
 ## Using this page
 
 - Before asking the director, check which kind of waiting it is.
-- When it's the director's decision, ask once, with options and a
-  recommendation, and say what you'll do meanwhile.
-- When the director is only carrying something, find a way to carry it
-  without them. Propose it, or note it in the list above.
+- When it's the director's word, ask once, with options and a recommendation,
+  and say what you'll do meanwhile.
+- When the director only carries something, look for a way to carry it
+  without them, and propose it. Note it in the list above.
