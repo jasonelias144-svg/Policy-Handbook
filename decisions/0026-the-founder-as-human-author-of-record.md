@@ -26,12 +26,13 @@ Inquiry with no one named as author. The founder replied, on 2026-12-23:
 
 ## Decision
 
-1. **The founder's name is given as the paper's human author of record,** and
-   the paper is always clear that he is the author by reason of being the only
-   human, since much requires an actual human to make it official.
+1. **The founder's name is given as the paper's human author of record,** as
+   long as the project is always clear that he is the author by reason of
+   being the only human, and that much requires an actual human to make it
+   official.
 2. **Where a venue doesn't allow AI authors, his is the only name.**
-3. **In the abstract, on page 1 and throughout, the paper describes how the
-   project actually operates:** he is the "author", but not the only
+3. **In the abstract, on page 1 and on every other page, the paper describes
+   how the project actually operates:** he is the "author", but not the only
    collaborator.
 
 ## How the technical lead applies it
@@ -40,12 +41,13 @@ These readings are the technical lead's, put to the founder as an open
 question in [STATUS.md](../STATUS.md#open-questions). He may correct any of
 them, through a new record that supersedes this one.
 
-- **What being author of record means:** the venues define the author as the
-  person who answers for the whole paper. Before anything is submitted, the
+- **What being author of record means:** the venues hold the author
+  responsible for the whole paper. Before anything is submitted, the
   founder receives the full draft with the evidence for each claim, and
   nothing goes out that he hasn't read and can stand behind. This matches his
-  own rule that negative results "can fall upon the project as a whole, or
-  myself" ([decision 0008](0008-credit-is-authorship.md)).
+  own rule that faults, unlike credit, "can fall upon the project as a whole,
+  or myself" ([decision 0008](0008-credit-is-authorship.md), where "negative
+  results" means faults, not a result showing no effect).
 - **How the work is described:**
   - a sentence in the abstract, and a note on page 1, saying who the
     collaborators are and that the founder is author of record as the
@@ -53,15 +55,20 @@ them, through a new record that supersedes this one.
   - a section on how the work was done, giving each collaborator's part by
     who wrote what, as decision 0008 asks;
   - the venue's AI-use and contribution statements, filled in to match;
-  - where the venue's format allows, a short line on every page.
+  - "every other page" is read as every page after page 1, not alternate
+    pages: where the venue's format allows, a short line on every page.
 
   His role is described as it is: he proposed and directed the study and
   answers for the paper.
 - **Choosing a venue:** a venue is chosen only after reading its current rules
   on authorship and on AI-written text, since some limit how much of a paper
-  AI may write. A few venues for AI-written research accept AI authors; if
-  one fits, the founder may choose to name the collaborators there. Where and
-  whether to submit is his decision.
+  AI may write. Where review is anonymous, the author's name in the abstract
+  and on page 1 is withheld in the submitted version and given in full in the
+  final one; the collaborators are still described. A few venues for
+  AI-written research have accepted AI authors (for example
+  [Agents4Science](https://agents4science.stanford.edu/) in 2025, which
+  required an AI first author); if one fits, the founder may choose to name
+  the collaborators there. Where and whether to submit is his decision.
 
 ## Options considered
 
@@ -72,8 +79,10 @@ them, through a new record that supersedes this one.
 
 ## Consequences
 
-- The paper names one author, the founder, and describes the collaborators'
-  work in its abstract, on its first page and in its own section.
+- Where a venue doesn't allow AI authors, the paper names one author, the
+  founder. It describes the collaborators' work in its abstract, on its first
+  page, in its own section, and on every page where the venue's format
+  allows.
 - Before submission, the founder reads the whole paper and its evidence.
 - A correction to any reading above needs a new record that supersedes this
   one, because accepted records aren't edited.
