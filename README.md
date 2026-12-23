@@ -51,7 +51,8 @@ Every project, its state and its links are in
 No change lands on `main` in any repository without the technical lead's
 recorded approval. That includes the founder's own changes. In an emergency,
 anyone may stop harm first and get review afterwards ([P7](protocols/P7-incidents.md)).
-The details are in [GOVERNANCE.md](GOVERNANCE.md).
+The details are in [GOVERNANCE.md](GOVERNANCE.md). What needs the director,
+and what only waits for them to carry it, is in [NEEDS-DIRECTOR.md](NEEDS-DIRECTOR.md).
 
 ## The protocols
 
@@ -95,6 +96,7 @@ Follow [ONBOARDING.md](ONBOARDING.md). In short:
 README.md            this orientation
 GOVERNANCE.md        roles, decision rights, approval authority
 EXPECTATIONS.md      what we expect of everyone, and what you can expect
+NEEDS-DIRECTOR.md    what needs the director, and what doesn't
 ONBOARDING.md        joining, returning and leaving
 PEOPLE.md            who works here, in what role, with what access
 REGISTRY.md          every repository: purpose, state, links
