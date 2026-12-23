@@ -57,6 +57,8 @@ to keep asking and you could just decide, then decide."
   them: spending money; an act that is the founder's own in law or on the
   founder's own accounts; and an act towards the outside that can't be taken
   back. Put those once, plainly, and not again until they are needed.
+  Decisions 0019, 0020 and 0027 add to this list;
+  [P11](P11-tasks.md#steps-only-the-director-can-take) gives it in full.
 
 ## Recording decisions
 

@@ -19,11 +19,11 @@ Conduct, and changes to governance, are the director's
 ([GOVERNANCE.md](../GOVERNANCE.md#decision-rights),
 [GOVERNANCE.md](../GOVERNANCE.md#changing-this-handbook)). While writing
 [NEEDS-DIRECTOR.md](../NEEDS-DIRECTOR.md), the technical lead found that the
-records don't say which of the two kinds they are. The lead put it to the
-founder on 2026-12-23: "the records don't say whether I may decide questions
+records can be read two ways on which of the two kinds they are. The lead put
+it to the founder on 2026-12-23: "the records don't say whether I may decide questions
 about conduct, or changes to governance, when they go unanswered. My
 recommendation is that both always wait for you, since they're yours and never
-urgent."
+urgent. There's no hurry."
 
 ## Options considered
 
@@ -34,12 +34,13 @@ urgent."
   ([GOVERNANCE.md](../GOVERNANCE.md#what-the-director-keeps)), so under A the
   lead would decide the limits of their own authority. Neither is urgent.
 - **C. Governance always waits; conduct follows the rule for other questions
-  of intent.** The lead set this out in STATUS while an independent review of
-  NEEDS-DIRECTOR.md was running, on the reasoning that the weightiest conduct
-  response, ending someone's participation, is already a decision about people
-  for anyone who works here. It wasn't the recommendation the founder
-  answered, and a later review found that the reasoning doesn't cover
-  visitors, nor questions about the lead's own conduct.
+  of intent.** The open question in STATUS recommended B at first. While
+  fixing the third independent review's findings, the lead changed that
+  recommendation to C, reasoning that ending someone's participation "is a
+  decision about people and always waits anyway". The founder answered the
+  recommendation he had been given, B. The next review found that C's
+  reasoning doesn't cover visitors, nor questions about the lead's own
+  conduct.
 
 ## Decision
 
@@ -52,11 +53,16 @@ The founder, on 2026-12-23, answering the recommendation quoted above:
 director's word.** The technical lead doesn't decide it when it goes
 unanswered, in a working session or outside one.
 
-**The technical lead's reading:** the question named governance, not
-expectations. GOVERNANCE.md decides the two together ("Governance and
-expectations: the director decides"), so the lead reads a change to
-EXPECTATIONS.md as included. That reading is the lead's, and the founder can
-correct it.
+## How the technical lead applies it
+
+These readings are the technical lead's, put to the founder as an open
+question in [STATUS.md](../STATUS.md#open-questions). He may correct any of
+them, through a new record that supersedes this one.
+
+- **Expectations are included.** The question named governance, not
+  expectations. GOVERNANCE.md decides the two together ("Governance and
+  expectations: the director decides"), so the lead reads a change to
+  EXPECTATIONS.md as one that always waits too.
 
 ## Consequences
 
