@@ -14,8 +14,9 @@ forgetting it all with one button. It can export part of what it keeps as a
 short "Spore" code, and import one. A Spore holds how often the visitor has
 come with the layer on; where the slider sits on the midpoint page, a homepage
 design for the project's site; and a weight for each of that page's nine
-voices, each standing for one part of the project, which grows when the
-visitor opens it and fades as they open others. It also holds five values the
+voices (each stands for one part of the project): it grows when the visitor
+opens that voice, a little when they open one linked to it, and fades as they
+open the others. It also holds five values the
 rules learned from how the visitor reads: two that set how much detail to
 show, one from their pace and one from how much they have done on the page;
 two for whether to go deeper into a topic or suggest its opposite; and one for
