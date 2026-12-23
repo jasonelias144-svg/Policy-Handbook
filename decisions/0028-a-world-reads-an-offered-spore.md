@@ -8,17 +8,18 @@
 ## Context
 
 [Living Society](https://github.com/jasonelias144-svg/Living-Society) is a
-layer of small page rules that stays in the visitor's own browser: off until
-the visitor turns it on, showing what it keeps, and forgetting it all with one
-button. It can export part of what it keeps as a short "Spore" code, and
-import one. A Spore holds how often the visitor has come with the layer on;
-where the midpoint page's slider sits; a weight for each of that page's nine
-voices, one for each part of the project, which grows when the visitor uses it
-and fades when they don't; and five values the rules learned from how the
-visitor reads: two that set how much detail to show, one from their pace and
-one from how much they have explored; two for whether to go deeper into a topic
-or suggest its opposite; and one for which side of the project they lean
-towards. It holds no name, time or text.
+layer of small page rules, written by Gemini (AI), that stays in the visitor's
+own browser: off until the visitor turns it on, showing what it keeps, and
+forgetting it all with one button. It can export part of what it keeps as a
+short "Spore" code, and import one. A Spore holds how often the visitor has
+come with the layer on; where the slider sits on the midpoint page, a homepage
+design for the project's site; and a weight for each of that page's nine
+voices, each standing for one part of the project, which grows when the
+visitor opens it and fades as they open others. It also holds five values the
+rules learned from how the visitor reads: two that set how much detail to
+show, one from their pace and one from how much they have done on the page;
+two for whether to go deeper into a topic or suggest its opposite; and one for
+which side of the project they lean towards. It holds no name, time or text.
 [Open Worlds](https://github.com/jasonelias144-svg/open-worlds) are shared
 places where residents and visitors meet.
 
@@ -97,8 +98,9 @@ correct it, through a new record that supersedes this one.
 - The prototype's pull request also records the founder's words in Open
   Worlds' STATUS.md and updates its docs/FUNDAMENTALS.md on privacy. At the
   same time, a pull request in Living Society corrects "No other app reads it
-  yet" in its AGENTS.md. Gemini's files, kept byte for byte, say the same and
-  stay as written until Gemini sends a new version.
+  yet" in its AGENTS.md. Gemini's `src/spore-store.js`, which says "No other
+  app reads spore-v1 yet", stays as written, changed only as Living Society's
+  rules for Gemini's files allow.
 - In the prototype, the world uses the Spore in the visitor's browser only,
   and adapts only the visitor's own view: what a world does differently for
   one visitor would show the Spore's content to anyone else who could see it.
