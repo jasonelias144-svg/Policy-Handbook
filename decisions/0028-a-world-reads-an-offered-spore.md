@@ -10,7 +10,10 @@
 [Living Society](https://github.com/jasonelias144-svg/Living-Society) is a
 layer of small page rules that stays in the visitor's own browser: off until
 the visitor turns it on, showing what it keeps, and forgetting it all with one
-button. It can export what it keeps as a short "Spore" code, and import one.
+button. It can export part of what it keeps as a short "Spore" code, and
+import one: how often the visitor has come, the slider's position, the rules'
+pace settings and how much each of nine voices was used, with no name, time or
+text.
 [Open Worlds](https://github.com/jasonelias144-svg/open-worlds) are shared
 places where residents and visitors meet.
 
@@ -57,17 +60,19 @@ correct it, through a new record that supersedes this one.
   keeps storage by domain, so a world's page published there could reach the
   same browser storage
   ([Living-Society REVIEW-v2.1.md](https://github.com/jasonelias144-svg/Living-Society/blob/main/docs/REVIEW-v2.1.md),
-  note 5). Neither Open Worlds nor the site is published there yet.
+  note 5). Neither Open Worlds nor the project's site (Open-Project-Site) is
+  published there yet.
 - **For that visit only.** The world uses the Spore while the visitor is
   there, and keeps nothing afterwards: nothing written to storage of its own,
   nothing sent to a server, nothing shown to other visitors or residents, and
-  nothing from it entered in the world's event log.
-- **Worlds the project builds and reviews.** A world made by someone else
-  can't be checked to keep nothing, so this decision covers the project's own
-  worlds.
+  nothing from it entered in the world's log.
+- **Worlds the project serves.** The decision covers worlds the project serves
+  itself, from code it has reviewed, whoever built the world. A world operated
+  by someone else, such as a neighbor joined through Open Worlds' federation
+  protocol, can't be checked to keep nothing, so it isn't covered.
 - **Anything more is a new question for the founder.** Sharing a Spore with
   others in a world would make something personal public, which always waits
-  for him ([NEEDS-DIRECTOR.md](../NEEDS-DIRECTOR.md)). Keeping a Spore after
+  for the director's word ([NEEDS-DIRECTOR.md](../NEEDS-DIRECTOR.md)). Keeping a Spore after
   the visit, sending it to a server, or a world writing a Spore back to the
   visitor's layer are questions of intent under
   [P5](../protocols/P5-decisions.md) and
@@ -85,9 +90,13 @@ correct it, through a new record that supersedes this one.
   turns it on, and forgets everything with one button.
 - The prototype's pull request also records the founder's words in Open
   Worlds' STATUS.md, updates its docs/FUNDAMENTALS.md on privacy, and
-  corrects Living Society's "No other app reads it yet". It says whether a
-  world showing the visitor a new code, which the visitor imports themselves,
-  counts as writing back.
+  corrects "No other app reads it yet" in Living Society's AGENTS.md.
+- In the prototype, the world uses the Spore in the visitor's browser only,
+  and adapts only the visitor's own view: what a world does differently for
+  one visitor would show the Spore's content to anyone else who could see it.
+- A world showing the visitor a new code to import goes beyond reading, so the
+  prototype doesn't do it. If it is wanted, it is put to the founder with the
+  question of writing back.
 - The reading above is asked in STATUS.md as an open question.
 
 ## Dissent
