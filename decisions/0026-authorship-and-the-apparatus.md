@@ -101,8 +101,8 @@ them, through a new record that supersedes this one.
     apps did it, as item 4 asks; the founder's clarification replaces the
     lead's first reading, so no running line on each page is needed;
   - a list of the apparatus in the methods: each collaborator and the app they
-    work in, with the app's version, the model it runs and the dates used where
-    the app shows them, what each app could reach (the Drive, GitHub, the web)
+    work in, with the dates used, and the app's version and the model it runs
+    where the app shows them; what each app could reach (the Drive, GitHub, the web)
     and the app's limits (file sizes, no internet); the founder's phone as the
     project's only device ("I am doing all my work from my phone", he wrote on
     2026-12-21), with no phone number or device identifiers; the providers'
@@ -136,8 +136,8 @@ them, through a new record that supersedes this one.
   - the paper says in plain words what each app is and how it was used, for
     a reader who knows none of today's products, with dates in UTC;
   - no serial numbers, phone numbers, account IDs or other identifiers; the
-    phone's About screen shows them, so its details are transcribed, or a
-    screenshot is cropped.
+    phone's About screen shows them, so only the details needed are
+    transcribed from it, or a screenshot is cropped to them.
 - **Choosing a venue:** a venue is chosen only after reading its current rules
   on authorship and on AI-written text, since some limit how much of a paper
   AI may write. Where review is anonymous, the author's name in the abstract

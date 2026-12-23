@@ -59,8 +59,8 @@ result.
 13. **Release what reproduces it:** the code, the weights, the data, the seeds,
     the environment, and the compute used, pilot and failed runs included. The
     environment includes the apparatus: each collaborator and app used, with the
-    app's version, the model it runs and the dates used where the app shows
-    them, what each app could reach, and the app's limits; the device's model
+    dates used, and the app's version and the model it runs where the app shows
+    them; what each app could reach, and the app's limits; the device's model
     and operating-system version; and the public specifications of each model,
     cited with the date read. It is recorded at the time of each session and
     written for a reader who knows none of today's products ([decision
