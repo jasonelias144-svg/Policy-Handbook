@@ -106,7 +106,9 @@ the director's word, whatever the time:
   ([decision 0020](../decisions/0020-chief-of-staff-and-continuity-keeper.md),
   [decision 0021](../decisions/0021-the-digests-own-voice.md));
 - acts that are the founder's own ([P5](P5-decisions.md)), and outward acts
-  that can't be undone.
+  that can't be undone;
+- a question about conduct, or a change to governance
+  ([decision 0027](../decisions/0027-conduct-and-governance-wait.md)).
 
 A question of intent that involves none of these steps is not on this list.
 The technical lead puts it to the director with a recommendation in a
