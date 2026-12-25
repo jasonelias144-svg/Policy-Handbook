@@ -84,6 +84,7 @@ A figure listed here has been verified. It goes on the site only after item 3's 
 
 ## Log
 
+- 2026-12-25 UTC · Claude (AI) recorded the founder's delegation of his approval authority for GitHub work to the technical lead role as [decision 0030](decisions/0030-github-approval-delegated-to-the-technical-lead.md), with a row in GOVERNANCE.md. In his words: "Yes, I confirm the GitHub work description. That is a clean split. Make it official."
 - 2026-12-25 UTC · Claude (AI) recorded two lessons Muse proposed in the 2026-12-24 digest, L-0017 (matched budgets) and L-0018 (a check is a claim), open for the January fold-in.
 - 2026-12-25 UTC · Claude (AI) recorded Open-Jam's MP3 dead end (task OP-12) as lesson L-0016, open for the January fold-in, and as [troubleshooting 007](troubleshooting/007-a-rebuilt-recording-that-never-matches.md).
 - 2026-12-23 UTC · Claude (AI) recorded the founder's confirmation of the technical lead's reading of decision 0028 as [decision 0029](decisions/0029-the-reading-of-0028-confirmed.md). In his words: "Yeah, I confirm." A world uses an offered Spore for that visit only and keeps nothing; the decision covers worlds the project serves from code it has reviewed, whoever built them.
