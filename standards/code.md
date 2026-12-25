@@ -55,7 +55,9 @@ that is hard to read must earn its place with a measured need, and explain itsel
 
 - Treat everything from outside as untrusted data: user input, network
   responses, files, and anything an AI reads. Validate it at the boundary.
-- Least privilege for every key, token and service account.
+- Least privilege for every key, token and service account that the code
+  uses. (Who holds access to the project's repositories is P8's, and
+  [decision 0031](../decisions/0031-redundant-full-access-by-design.md)'s.)
 - No secrets in the repository ([P8](../protocols/P8-access.md#secrets)).
 - Rate limits and size limits on anything public.
 

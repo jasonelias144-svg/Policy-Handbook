@@ -4,8 +4,15 @@
 
 - **The founder owns every account:** GitHub, hosting (Cloudflare and others),
   domains, connectors, API keys, app stores.
-- Contributors get the **least access** that does their job, for as long as
-  they need it. The founder grants it.
+- The founder grants access. By default a contributor gets the **least
+  access** that does their job, for as long as they need it. By design, more
+  than one AI collaborator also holds **full access** to every project
+  repository, so that one can step in when another is unavailable
+  ([decision 0031](../decisions/0031-redundant-full-access-by-design.md)).
+  Holding it appoints no one
+  ([GOVERNANCE.md](../GOVERNANCE.md), "Roles and holders").
+- Whatever access someone holds, they use only what their work and the
+  project's policies need.
 - [PEOPLE.md](../PEOPLE.md) lists who has which access. It never contains the
   secret itself.
 - Prefer access that can be revoked on its own (a scoped token, a connector)

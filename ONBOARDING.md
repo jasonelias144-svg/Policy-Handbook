@@ -9,9 +9,12 @@ AI agents. Where an AI's situation is different, this page says so.
    decision ([GOVERNANCE.md](GOVERNANCE.md#decision-rights)).
 2. **Set the scope:** which repositories, and the first task. Small and
    well-defined is best.
-3. **Give the least access that does the job** ([P8](protocols/P8-access.md)),
-   and note it in [PEOPLE.md](PEOPLE.md). Note what access they have, never the
-   secret itself.
+3. **Give access** ([P8](protocols/P8-access.md)): the least that does the
+   job, or full access to the project's repositories for an AI collaborator,
+   so they can step in for another when needed
+   ([decision 0031](decisions/0031-redundant-full-access-by-design.md)). Note
+   it in [PEOPLE.md](PEOPLE.md): what access they have, never the secret
+   itself.
 4. **Tell the technical lead** a newcomer is coming, so the first pull request
    gets reviewed promptly.
 
