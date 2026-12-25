@@ -41,8 +41,8 @@
    [decision 0030](decisions/0030-github-approval-delegated-to-the-technical-lead.md)
    names, has no entry in [PEOPLE.md](PEOPLE.md) yet. They have one ready in a
    local commit. By their report the push was refused (HTTP 403), and pushes
-   stay blocked until the founder attaches the repository to their Antigravity
-   Project (not checked). Their proposed title, "Verification and Prototyping
+   stay blocked until the founder puts their conversation in an Antigravity
+   Project and attaches the repository (not checked). Their proposed title, "Verification and Prototyping
    Engineer", waits for the director's own word: Antigravity relayed his yes,
    and his first-hand confirmation is what's missing.
 

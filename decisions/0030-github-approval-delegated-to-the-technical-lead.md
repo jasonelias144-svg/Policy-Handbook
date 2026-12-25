@@ -15,7 +15,7 @@
 On 2026-12-25 the founder brought in Antigravity, Google's agent platform,
 with access to the project's GitHub repositories and Drive. (By Antigravity's
 own report the same day, they can read and clone the public repositories,
-but can't yet push to any.) He then told
+but can't yet push to any or open pull requests.) He then told
 Antigravity where their GitHub requests go, and told the technical lead, at
 14:16 UTC:
 
@@ -55,8 +55,8 @@ accounts, and anything decision 0027 keeps for the director stay his; a request 
 him, in the way [NEEDS-DIRECTOR.md](../NEEDS-DIRECTOR.md#three-kinds-of-waiting)
 sorts it: a step that always waits for him waits for his word, and a
 question of intent is put to him with a recommendation
-([P5](../protocols/P5-decisions.md)), and the technical lead decides it only
-if it goes unanswered, as decision 0019 describes.
+([P5](../protocols/P5-decisions.md)), which the technical lead decides only if
+it goes unanswered, as P5 and decision 0019 describe.
 
 ## How the technical lead applies it
 
