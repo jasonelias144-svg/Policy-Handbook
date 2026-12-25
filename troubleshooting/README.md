@@ -20,6 +20,7 @@ what worked and why? All is important to document."
 | [004](004-library-versions.md) | Code written without the real library fails with it | Solved |
 | [005](005-scoring-one-character-early.md) | An evaluation script scores the wrong position | Solved |
 | [006](006-results-change-with-thread-count.md) | Same code, same seed, different results | Managed |
+| [007](007-a-rebuilt-recording-that-never-matches.md) | A rebuilt recording never matches the committed one | Managed |
 
 To come: working within a long AI conversation's limits, and getting back
 to a working state in a new one. It will be written once the way we found
