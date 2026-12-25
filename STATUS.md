@@ -37,13 +37,6 @@
    visible first, each through a reviewed pull request; then add a check that
    flags contest words in new writing, with the technical terms allowed. The
    sentence and link in Open-Inquiry's README are in (Open-Inquiry #7).
-6. Antigravity's onboarding entry in [PEOPLE.md](PEOPLE.md) is added here
-   (after the founder placed their conversation in the "Open Project"
-   Antigravity Project and had all 27 repositories attached for redundancy;
-   private repositories remain untouched). Their role title, "Verification and
-   Prototyping Engineer", was confirmed directly by the director to Muse on
-   2026-12-25 and waits for direct confirmation to the technical lead and its
-   handbook record.
 
 ## Open questions
 
@@ -92,6 +85,7 @@ A figure listed here has been verified. It goes on the site only after item 3's 
 
 ## Log
 
+- 2026-12-25 UTC · Claude (AI) recorded the founder's redundant full access by design as [decision 0031](decisions/0031-redundant-full-access-by-design.md): more than one AI collaborator holds full access to every project repository, so one can step in for another; each uses only what their work and the policies need. P8 and ONBOARDING.md now give least access as the default, and PEOPLE.md records Antigravity's confirmed title and full access. In his words: "So permissions stay full and should be for all repos, just please follow the policies and run everything through Claude."
 - 2026-12-25 UTC · Antigravity (AI) added their onboarding entry to the [roster](PEOPLE.md) and updated item 6 under Next after the founder created the "Open Project" Antigravity Project and had all 27 repositories attached for redundancy (private repositories untouched).
 - 2026-12-25 UTC · Claude (AI) recorded the founder's delegation of his approval authority for GitHub work to the technical lead role as [decision 0030](decisions/0030-github-approval-delegated-to-the-technical-lead.md), with a row in GOVERNANCE.md and a line in NEEDS-DIRECTOR.md, and asked whether it covers every collaborator. In his words: "Yes, I confirm the GitHub work description. That is a clean split. Make it official."
 - 2026-12-25 UTC · Claude (AI) recorded two lessons Muse proposed in the 2026-12-24 digest, L-0017 (matched budgets) and L-0018 (a check is a claim), open for the January fold-in.
