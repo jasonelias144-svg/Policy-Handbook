@@ -101,6 +101,12 @@ otherwise), prize documents and anything that costs money
 ([decision 0009](decisions/0009-kaggle-account-for-involute.md)). That delegation
 covers that one project and account; another needs the founder's word again.
 
+The founder has also delegated his approval for GitHub work (reviews, merges,
+branches, pull requests and the repository work around them) to the
+technical lead role, for Antigravity's requests
+([decision 0030](decisions/0030-github-approval-delegated-to-the-technical-lead.md)).
+It moves none of the steps on this page that always wait for him.
+
 ## What doesn't need the director
 
 - **The code:** architecture, tools, reviews and merges, and releases and
