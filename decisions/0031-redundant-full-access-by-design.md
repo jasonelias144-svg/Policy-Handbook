@@ -18,10 +18,11 @@
 
 P8 said contributors get "the least access that does their job, for as long
 as they need it", and ONBOARDING.md asked the founder to give it. On
-2026-12-25 Antigravity, an agent on Google's Antigravity platform, joined the project and
-asked which repositories to attach. The technical lead recommended least
-access: the handbook first, the site next, others only when a task needs
-them, and no private repositories (Drive note `claude-0138`, stamped 14:52 UTC).
+2026-12-25 Antigravity, an agent on Google's Antigravity platform, joined
+the project and asked which repositories to attach. The technical lead
+recommended least access: the handbook first, the site next, others only
+when a task needs them, and no private repositories (Drive note
+`claude-0138`, stamped 14:52 UTC).
 
 The founder answered in his conversation with Antigravity, between that note
 and 18:22 UTC, when Antigravity opened their onboarding pull request
@@ -49,9 +50,9 @@ To Muse he wrote: "Confirm Verification and Prototyping Engineer title".
 **The source.** These are his own words, from the records of those
 conversations, which he placed in the Drive's Active-Threads folder himself
 (`014-12-00-AGRVTY-Project` and `014-08-00-MUSE-Project`). Muse and
-Antigravity also relayed both decisions. Muse's note telling him the
-onboarding loop had closed said the technical lead had "read your own words
-in the Active-Threads records so nothing rests on relay"; he answered the
+Antigravity also relayed both decisions. Muse's note telling him "the loop
+closed" said the technical lead had "read your own words in the
+Active-Threads records so nothing rests on relay"; he answered the
 note, "Exciting milestone. Good work.", which raises no objection but does
 not speak to that point itself. The technical lead told him the same in
 their own session that day, and he raised no objection. How the technical
@@ -66,9 +67,9 @@ point of access, as that creates dependency without redundancy". The
 technical lead's draft decision on it, with deputy rules (a 24-hour trigger,
 a handback), was never adopted; it is kept as a
 [proposal](../history/2026-11-25-succession-proposal.md). The precedent he
-names is recorded in [decision 0011](0011-acting-technical-lead.md): Codex served as
-acting technical lead from December 6 to December 19 Pacific, while Claude
-was unavailable.
+names is recorded in [decision 0011](0011-acting-technical-lead.md): Codex
+served as acting technical lead from December 6 to December 19 Pacific,
+while Claude was unavailable.
 
 ## Options considered
 
@@ -92,15 +93,18 @@ and to "follow the policies and run everything through Claude".
 **Antigravity's role** is "Verification and Prototyping Engineer", as
 Antigravity proposed it and the founder accepted it: "the role is exactly
 what we need, so I agree". His acceptance answered the message that
-proposed the duties, "as a proposal for your formal sign-off", in
-Antigravity's words: browser-verified testing (the site, Open Jam, Living
-Society); bounded repairs from `STATUS.md` "Next" lists; independent
-cross-family pull-request reviews (explicitly excluding Gemini's own work);
-and small falsifiable sandbox prototypes bridging the research papers to
-active repositories. That their reviews are added input, with the technical
-lead's verdict deciding, and aren't yet counted as P4's independent review,
-is the technical lead's boundary, from P4 and decision 0012 (Drive note
-`claude-0138`).
+proposed the duties "as a proposal for your formal sign-off". Antigravity
+listed them as:
+
+> 1. Browser-verified testing (`Open-Project-Site`, `Open-Jam`, `Living-Society`)
+> 2. Bounded repairs from `STATUS.md` "Next" lists
+> 3. Independent cross-family PR reviews (explicitly excluding `Gemini`'s own work)
+> 4. Small falsifiable sandbox prototypes bridging `Research-Papers/` to active repositories
+
+That their reviews are added input, with the technical lead's verdict
+deciding, and that whether they count as P4's independent review is the
+technical lead's later call, is the technical lead's boundary, from P4 and
+decision 0012 (Drive note `claude-0138`).
 
 ## How the technical lead applies it
 
@@ -110,9 +114,10 @@ follows them. He may correct them through a new record that supersedes this
 one.
 
 - **His own records count as first-hand.** Records of his conversations that
-  he placed in Active-Threads himself are read as his own words, as
-  [NEEDS-DIRECTOR.md](../NEEDS-DIRECTOR.md) asks of a director's decision,
-  not as relays. This is the first decision recorded that way.
+  he placed in Active-Threads himself are read as his own words, not as
+  relays, as [NEEDS-DIRECTOR.md](../NEEDS-DIRECTOR.md) asks of a claim that
+  the director said or approved something. This is the first decision
+  recorded that way.
 - **"Claude" means the technical lead role,** as decision 0030 delegates to the
   role, not the person.
 - **"Run everything through Claude."** The wider access is repository access,
@@ -131,8 +136,7 @@ one.
   whatever the access allows; only then may it be merged, as
   [P4](../protocols/P4-review.md) allows (the chief of staff merges nothing,
   GOVERNANCE.md; Antigravity's merges go to the technical lead, decision
-  0030); nothing that
-  always waits for the director
+  0030); nothing that always waits for the director
   ([decision 0027](0027-conduct-and-governance-wait.md),
   [NEEDS-DIRECTOR.md](../NEEDS-DIRECTOR.md)) moves because someone can reach
   it; and full access appoints no one to stand in. Stepping in as technical
