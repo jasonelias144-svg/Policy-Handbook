@@ -13,7 +13,9 @@
 ## Context
 
 On 2026-12-25 the founder brought in Antigravity, Google's agent platform,
-with access to the project's GitHub repositories and Drive. He then told
+with access to the project's GitHub repositories and Drive. (By Antigravity's
+own report the same day, they can read the repositories but not yet push to
+them.) He then told
 Antigravity where their GitHub requests go, and told the technical lead, at
 14:16 UTC:
 
@@ -44,12 +46,16 @@ The founder, on 2026-12-25 at 14:19 UTC:
 > official.
 
 **The director's approval authority for GitHub work is delegated to the
-technical lead role.** Antigravity's GitHub requests and activities (reviews,
-merges, branches, pull requests and the repository work around them) go to
-the technical lead, who approves or refuses them under the director's
-authority. Purpose, people, money, accounts, and anything decision 0027 keeps
-for the director stay his; a request that touches one of them is held for
-him.
+technical lead role, for Antigravity's GitHub requests** (whether it reaches
+every collaborator's is an open question, below). Antigravity's GitHub
+requests and activities (reviews, merges, branches, pull requests and the
+repository work around them) go to the technical lead, who approves or
+refuses them under the director's authority. Purpose, people, money,
+accounts, and anything decision 0027 keeps for the director stay his; a request that touches one of them is held for
+him, in the way [NEEDS-DIRECTOR.md](../NEEDS-DIRECTOR.md#three-kinds-of-waiting)
+sorts it: a step that always waits for him waits for his word, and a
+question of intent is put to him with a recommendation
+([P5](../protocols/P5-decisions.md)), as decision 0019 describes.
 
 ## How the technical lead applies it
 
@@ -59,13 +65,16 @@ him.
 - **Whether it covers every collaborator's GitHub requests** is the technical
   lead's reading, not yet the founder's: his words told Antigravity where to
   send theirs. It is put to him as an open question in
-  [STATUS.md](../STATUS.md#open-questions). Meanwhile, the delegation covers
+  [STATUS.md](../STATUS.md#open-questions), and it waits for his word
+  ([decision 0027](0027-conduct-and-governance-wait.md)): a yes would widen a
+  delegation of his authority and change GOVERNANCE.md's table of decision
+  rights, which is a change to governance. Meanwhile, the delegation covers
   Antigravity's requests. Every other collaborator's changes already go
   through the technical lead's review, approval and merge (GOVERNANCE.md).
-- **What stays with the director.** Nothing here moves anything GOVERNANCE.md,
-  [NEEDS-DIRECTOR.md](../NEEDS-DIRECTOR.md) or
+- **What stays with the director.** Nothing here moves anything GOVERNANCE.md or
   [P11](../protocols/P11-tasks.md#steps-only-the-director-can-take) keeps for
-  the director, even when it arrives as GitHub work. Among them:
+  the director, or anything [NEEDS-DIRECTOR.md](../NEEDS-DIRECTOR.md) lists as
+  waiting for him, even when it arrives as GitHub work. Among them:
   - starting or retiring a repository ([P9](../protocols/P9-repositories.md));
   - who has access to a repository ([P8](../protocols/P8-access.md));
   - making a private repository public, or the reverse
@@ -74,8 +83,11 @@ him.
     [decision 0009](0009-kaggle-account-for-involute.md) delegates
     ([decision 0005](0005-decide-and-what-stays.md), P11);
   - the steps decision 0019 and P11 list as always waiting for his word, such
-    as spending money, legal terms, publishing anything that might be
-    private, and deleting data that can't be recovered.
+    as spending money, publishing anything that might be private, and
+    deleting data that can't be recovered;
+  - accounts, money and legal terms, which GOVERNANCE.md's table of decision
+    rights gives the director, and accepting a licence or terms, which
+    decision 0005 keeps as his own act.
 - **Who made a change.** All agents push through the founder's GitHub
   account, so GitHub's author field can't tell who did the work
   ([P3](../protocols/P3-changes.md#saying-who-made-it)). It shows in each
