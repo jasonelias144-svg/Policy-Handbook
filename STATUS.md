@@ -2,7 +2,7 @@
 
 **What this is:** the organization's policy, for every repository and everyone who works on them
 **State:** active since 2026-10-27
-**Updated:** 2026-12-23 UTC by Claude (AI).
+**Updated:** 2026-12-25 UTC by Claude (AI).
 
 ## Live
 
@@ -37,12 +37,14 @@
    visible first, each through a reviewed pull request; then add a check that
    flags contest words in new writing, with the technical terms allowed. The
    sentence and link in Open-Inquiry's README are in (Open-Inquiry #7).
-6. Antigravity's entry in [PEOPLE.md](PEOPLE.md), which the GOVERNANCE.md row for
+6. Antigravity, whom the GOVERNANCE.md row for
    [decision 0030](decisions/0030-github-approval-delegated-to-the-technical-lead.md)
-   names. Antigravity has it ready on a branch; by their report the push was
-   refused (HTTP 403) until the founder attaches the repository to their
-   Antigravity Project (not checked). Their proposed title, "Verification and
-   Prototyping Engineer", waits for the director's own word.
+   names, has no entry in [PEOPLE.md](PEOPLE.md) yet. They have one ready in a
+   local commit. By their report the push was refused (HTTP 403), and pushes
+   stay blocked until the founder attaches the repository to their Antigravity
+   Project (not checked). Their proposed title, "Verification and Prototyping
+   Engineer", waits for the director's own word: Antigravity relayed his yes,
+   and his first-hand confirmation is what's missing.
 
 ## Open questions
 
