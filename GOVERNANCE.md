@@ -61,7 +61,7 @@ review as everyone else's.
 | Starting or retiring a project | Director | The technical lead sets it up or winds it down ([P9](protocols/P9-repositories.md)) |
 | Code: architecture, languages, libraries, structure, standards | Technical lead | Contributors propose and argue their case |
 | Review, approval and merging of every change to `main` | Technical lead | — |
-| Requests for GitHub work (reviews, merges, branches, pull requests and the repository work around them) | Technical lead, under the director's authority by delegation ([decision 0030](decisions/0030-github-approval-delegated-to-the-technical-lead.md)) | A request that touches purpose, people, money or accounts, or anything [decision 0027](decisions/0027-conduct-and-governance-wait.md) keeps for the director, is held for him |
+| Antigravity's requests for GitHub work: branches, pull requests and the repository work around them, besides the review and merging in the row above | Technical lead, under the director's authority by delegation ([decision 0030](decisions/0030-github-approval-delegated-to-the-technical-lead.md)) | A request that touches purpose, people, money, accounts or legal terms, or anything [decision 0027](decisions/0027-conduct-and-governance-wait.md) or [NEEDS-DIRECTOR.md](NEEDS-DIRECTOR.md) keeps for the director, is held for him |
 | Releases and deploys, within the director's intent | Technical lead | The director may halt any release |
 | How to carry out an assigned task, inside its scope | The contributor doing it | Subject to review |
 | Conduct | Director | Anyone may report |

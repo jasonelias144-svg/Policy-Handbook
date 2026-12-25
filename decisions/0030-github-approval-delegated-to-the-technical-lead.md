@@ -14,8 +14,8 @@
 
 On 2026-12-25 the founder brought in Antigravity, Google's agent platform,
 with access to the project's GitHub repositories and Drive. He then told
-Antigravity where GitHub requests go, and told the technical lead, at 14:16
-UTC:
+Antigravity where their GitHub requests go, and told the technical lead, at
+14:16 UTC:
 
 > I have informed Antigravity that I have delegated my approval authority to
 > the technical lead role, and with you in that role now, they should direct
@@ -32,10 +32,9 @@ The technical lead set out how the delegation would be read:
 
 ## Options considered
 
-- **A. Record the delegation as read,** so the split is written down and
-  applies to every collaborator who works on GitHub.
-- **B. Leave it in the conversation,** where a later session or a new
-  collaborator wouldn't find it.
+- **A. Record the delegation as confirmed,** so the split is written down
+  where a later session or a new collaborator will find it.
+- **B. Leave it in the conversation,** where they wouldn't.
 
 ## Decision
 
@@ -45,33 +44,63 @@ The founder, on 2026-12-25 at 14:19 UTC:
 > official.
 
 **The director's approval authority for GitHub work is delegated to the
-technical lead role.** Requests and activities on GitHub (reviews, merges,
-branches, pull requests and the repository work around them) go to the
-technical lead, who approves or refuses them under the director's authority.
-Purpose, people, money, accounts, and anything decision 0027 keeps for the
-director stay his; a request that touches one of them is held for him.
+technical lead role.** Antigravity's GitHub requests and activities (reviews,
+merges, branches, pull requests and the repository work around them) go to
+the technical lead, who approves or refuses them under the director's
+authority. Purpose, people, money, accounts, and anything decision 0027 keeps
+for the director stay his; a request that touches one of them is held for
+him.
 
 ## How the technical lead applies it
 
-- **To the role, not the person.** The delegation is to the technical lead
-  role, so it passes with the role, as decision 0020 describes roles. It
-  covers GitHub requests from any collaborator. Antigravity was the first to
-  be told.
-- **What it doesn't widen.** Every change still gets its recorded review
-  before it merges ([P4](../protocols/P4-review.md)), and nothing here lets
-  the technical lead decide what GOVERNANCE.md gives the director. These
-  belong to those areas, and stay with him:
-  - starting or retiring a repository (purpose);
-  - who has access to a repository (people and accounts);
-  - making a private repository public, or the reverse;
-  - any formal submission to a competition.
-- **Accountability.** Every push and pull request shows who made it. The
-  founder, on 2026-12-25: "An accident is understandable." Deliberately
-  bypassing the technical lead's review would mean GitHub access is withdrawn
-  at once.
+- **To the role, not the person.** The founder delegated "to the technical
+  lead role", so the delegation passes with the role, as decision 0020
+  describes roles.
+- **Whether it covers every collaborator's GitHub requests** is the technical
+  lead's reading, not yet the founder's: his words told Antigravity where to
+  send theirs. It is put to him as an open question in
+  [STATUS.md](../STATUS.md#open-questions). Meanwhile, the delegation covers
+  Antigravity's requests. Every other collaborator's changes already go
+  through the technical lead's review, approval and merge (GOVERNANCE.md).
+- **What stays with the director.** Nothing here moves anything GOVERNANCE.md,
+  [NEEDS-DIRECTOR.md](../NEEDS-DIRECTOR.md) or
+  [P11](../protocols/P11-tasks.md#steps-only-the-director-can-take) keeps for
+  the director, even when it arrives as GitHub work. Among them:
+  - starting or retiring a repository ([P9](../protocols/P9-repositories.md));
+  - who has access to a repository ([P8](../protocols/P8-access.md));
+  - making a private repository public, or the reverse
+    ([decision 0016](0016-public-by-default.md), P9);
+  - a formal submission, except Involute's Kaggle submissions, which
+    [decision 0009](0009-kaggle-account-for-involute.md) delegates
+    ([decision 0005](0005-decide-and-what-stays.md), P11);
+  - the steps decision 0019 and P11 list as always waiting for his word, such
+    as spending money, legal terms, publishing anything that might be
+    private, and deleting data that can't be recovered.
+- **Who made a change.** All agents push through the founder's GitHub
+  account, so GitHub's author field can't tell who did the work
+  ([P3](../protocols/P3-changes.md#saying-who-made-it)). It shows in each
+  commit's `Made-by` line and each pull request's "Made by" field, which
+  review checks. The founder, on 2026-12-25 at 13:28 UTC, about Antigravity:
+
+  > And if they do not follow the GitHub guidelines for the repo that you
+  > defined, they would just lose access with one button press from my side.
+  > Ant pushes would be marked by their source, and we would know where it
+  > came from. An accident is understandable. Deliberately disregarding your
+  > position at technical lead and trying to by pass would result in
+  > immediate redoing of permission for GitHub. Simple as that.
+
+  Withdrawing access is his own act (P8). Whether Antigravity's pushes carry
+  any mark of their source hasn't been checked yet.
 
 ## Consequences
 
-- GOVERNANCE.md's table of decision rights gains a row for GitHub requests.
-- Antigravity's orientation on the Drive already tells them to bring GitHub
-  work to the technical lead.
+- GOVERNANCE.md's table of decision rights gains a row for Antigravity's
+  GitHub requests, and NEEDS-DIRECTOR.md's "Delegated by the director" lists
+  this delegation.
+- STATUS.md has the open question on whether it covers every collaborator.
+- Antigravity's orientation on the Drive tells them to bring GitHub work to
+  the technical lead.
+
+## Dissent
+
+None recorded.
