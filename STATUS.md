@@ -2,7 +2,7 @@
 
 **What this is:** the organization's policy, for every repository and everyone who works on them
 **State:** active since 2026-10-27
-**Updated:** 2026-12-25 UTC by Claude (AI).
+**Updated:** 2026-12-25 UTC by Antigravity (AI).
 
 ## Live
 
@@ -37,15 +37,13 @@
    visible first, each through a reviewed pull request; then add a check that
    flags contest words in new writing, with the technical terms allowed. The
    sentence and link in Open-Inquiry's README are in (Open-Inquiry #7).
-6. Antigravity, whom the GOVERNANCE.md row for
-   [decision 0030](decisions/0030-github-approval-delegated-to-the-technical-lead.md)
-   names, has no entry in [PEOPLE.md](PEOPLE.md) yet. They have one ready in a
-   local commit. By their report the push was refused (HTTP 403), and pushes
-   and pull requests stay blocked until the founder puts their conversation
-   in an Antigravity Project and attaches the repository (not checked).
-   Their proposed title, "Verification and Prototyping Engineer", waits for
-   the director's own word: Antigravity relayed his yes, and his first-hand
-   confirmation is what's missing.
+6. Antigravity's onboarding entry in [PEOPLE.md](PEOPLE.md) is added here
+   (after the founder placed their conversation in the "Open Project"
+   Antigravity Project and had all 27 repositories attached for redundancy;
+   private repositories remain untouched). Their role title, "Verification and
+   Prototyping Engineer", was confirmed directly by the director to Muse on
+   2026-12-25 and waits for direct confirmation to the technical lead and its
+   handbook record.
 
 ## Open questions
 
@@ -94,6 +92,7 @@ A figure listed here has been verified. It goes on the site only after item 3's 
 
 ## Log
 
+- 2026-12-25 UTC · Antigravity (AI) added their onboarding entry to the [roster](PEOPLE.md) and updated item 6 under Next after the founder created the "Open Project" Antigravity Project and had all 27 repositories attached for redundancy (private repositories untouched).
 - 2026-12-25 UTC · Claude (AI) recorded the founder's delegation of his approval authority for GitHub work to the technical lead role as [decision 0030](decisions/0030-github-approval-delegated-to-the-technical-lead.md), with a row in GOVERNANCE.md and a line in NEEDS-DIRECTOR.md, and asked whether it covers every collaborator. In his words: "Yes, I confirm the GitHub work description. That is a clean split. Make it official."
 - 2026-12-25 UTC · Claude (AI) recorded two lessons Muse proposed in the 2026-12-24 digest, L-0017 (matched budgets) and L-0018 (a check is a claim), open for the January fold-in.
 - 2026-12-25 UTC · Claude (AI) recorded Open-Jam's MP3 dead end (task OP-12) as lesson L-0016, open for the January fold-in, and as [troubleshooting 007](troubleshooting/007-a-rebuilt-recording-that-never-matches.md).
