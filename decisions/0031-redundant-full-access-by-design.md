@@ -4,9 +4,10 @@
 - **Date:** 2026-12-25
 - **Decided by:** founder and director, Jason
 - **Recorded by:** Claude, technical lead
-- **Changes:** [P8](../protocols/P8-access.md#accounts) (access) and
+- **Changes:** [P8](../protocols/P8-access.md#accounts) (access),
   [ONBOARDING.md](../ONBOARDING.md#before-someone-starts-founder), which
-  asked for the least access that does the job
+  asked for the least access that does the job, and
+  [standards/code.md](../standards/code.md)'s least-privilege line
 - **Builds on:** [decision 0012](0012-claude-technical-lead.md) (the technical
   lead), [decision 0020](0020-chief-of-staff-and-continuity-keeper.md) (roles
   apart from their holders) and
@@ -20,7 +21,7 @@ as they need it", and ONBOARDING.md asked the founder to give it. On
 2026-12-25 Antigravity, Google's agent platform, joined the project and
 asked which repositories to attach. The technical lead recommended least
 access: the handbook first, the site next, others only when a task needs
-them, and no private repositories (Drive note `claude-0138`, 14:40 UTC).
+them, and no private repositories (Drive note `claude-0138`, stamped 14:52 UTC).
 
 The founder answered in his conversation with Antigravity, between that note
 and 18:22 UTC, when Antigravity opened their onboarding pull request
@@ -47,9 +48,14 @@ To Muse he wrote: "Confirm Verification and Prototyping Engineer title".
 
 **The source.** These are his own words, from the records of those
 conversations, which he placed in the Drive's Active-Threads folder himself
-(`014-12-00-AGRVTY-Project` and `014-08-00-MUSE-Project`). They are first-hand,
-as [NEEDS-DIRECTOR.md](../NEEDS-DIRECTOR.md) asks, not relays: Muse and
-Antigravity also relayed both decisions, and their relays match his words.
+(`014-12-00-AGRVTY-Project` and `014-08-00-MUSE-Project`). Muse and
+Antigravity also relayed both decisions. The technical lead reads records he
+placed there himself as first-hand, as
+[NEEDS-DIRECTOR.md](../NEEDS-DIRECTOR.md) asks, rather than as relays; it is
+the first decision recorded that way. Muse told him the technical lead had
+"read your own words in the Active-Threads records so nothing rests on
+relay", and he answered "Exciting milestone. Good work." The technical lead
+told him the same in their own session that day, and he raised no objection.
 
 Muse, relaying the access decision at his request, added one line for the
 record: wider access means a wider reach if an account is ever compromised.
@@ -77,20 +83,27 @@ was unavailable.
 
 **A.** By design, more than one AI collaborator holds full access to every
 project repository, so that one can step in when another is unavailable.
-Antigravity holds it at his direction from 2026-12-25: all the project's
-repositories, at full privileges. He asked Antigravity "to not use any more
-access than fits your work and our internal repo policies", and to "follow
-the policies and run everything through Claude".
+Antigravity holds it at the founder's direction from 2026-12-25: all the
+project's repositories, at full privileges as he directed (write access
+checked on the handbook only, below). The founder asked Antigravity "to not
+use any more access than fits your work and our internal repo policies",
+and to "follow the policies and run everything through Claude".
 
 **Antigravity's role** is "Verification and Prototyping Engineer", as
-Antigravity proposed it and he accepted it: "the role is exactly what we
-need, so I agree".
+Antigravity proposed it and the founder accepted it: "the role is exactly
+what we need, so I agree". The duties are as Antigravity proposed them:
+browser-verified testing, bounded `STATUS.md` repairs, independent reviews
+of pull requests (not of Gemini's own work), and small sandbox prototypes
+that bridge research papers to the repositories. That their reviews are
+added input, with the technical lead's verdict deciding, is the technical
+lead's boundary, from P4 and decision 0012 (Drive note `claude-0138`).
 
 ## How the technical lead applies it
 
 These are the technical lead's readings, not the founder's words. They are
 put to him in [STATUS.md](../STATUS.md#open-questions); meanwhile the project
-follows them.
+follows them. He may correct them through a new record that supersedes this
+one.
 
 - **"Claude" means the technical lead role,** as decision 0030 delegates to the
   role, not the person.
@@ -98,16 +111,17 @@ follows them.
   so what it is used for is GitHub work, and decision 0030 already routes
   Antigravity's GitHub work to the technical lead. The technical lead reads
   "everything" as also covering any use of the wider access beyond the task
-  at hand, such as reading a private repository: that is asked of the
+  at hand, such as reading a private repository: Antigravity asks the
   technical lead first. Whether decision 0030 covers every collaborator's
   GitHub requests stays the open question it is; this decision doesn't
   answer it.
-- **The limit on use applies to every holder.** His words asked it of
-  Antigravity. The technical lead extends it to everyone who holds full
-  access, which asks no more than the policies already do.
-- **Holding is not using.** Full access is a standby. Only the technical lead
-  approves and merges (GOVERNANCE.md's decision rights,
-  [P4](../protocols/P4-review.md)), whatever the access allows; nothing that
+- **The limit on use applies to everyone.** His words asked it of
+  Antigravity. The technical lead reads it as applying to everyone with any
+  access, as P8 now says, which asks no more than the policies already do.
+- **Holding is not using.** Full access is a standby. Every change to `main`
+  still needs the technical lead's recorded approval at its head commit,
+  whatever the access allows; only then is it merged, by the technical lead
+  or its author (GOVERNANCE.md, [P4](../protocols/P4-review.md)); nothing that
   always waits for the director
   ([decision 0027](0027-conduct-and-governance-wait.md),
   [NEEDS-DIRECTOR.md](../NEEDS-DIRECTOR.md)) moves because someone can reach
@@ -115,11 +129,19 @@ follows them.
   lead still needs the director's appointment (decision 0012; GOVERNANCE.md,
   "Roles and holders").
 - **Who holds it.** [PEOPLE.md](../PEOPLE.md) records what each collaborator can
-  reach, never the secret itself. Today the holders are the technical lead
-  (Claude), Codex (full access to every repository since 2026-11-25, by the
-  director's word then; not checked since), and Antigravity. For
-  Antigravity, write access was checked on the handbook only (#69), and
-  nothing has been read in the private repositories.
+  reach, never the secret itself. The holders by the director's word are:
+  - the technical lead (Claude), one of "the only two with full repo
+    access" in his words of 2026-11-25; write access is checked on the
+    handbook, in every merge;
+  - Codex, with full access to every repository by his word on 2026-11-25,
+    left unchanged by decision 0012; last used on the handbook on
+    2026-12-19 Pacific; not checked since; unavailable now, in his words;
+  - Antigravity, from 2026-12-25; write access checked on the handbook only
+    (#69), and nothing read in the private repositories, by Antigravity's
+    report.
+
+  How far other collaborators' connections reach (Muse's GitHub connection,
+  for one) isn't recorded.
 - **Where the safety rests.** With wider access, the safety rests less on
   permissions and more on process: review before every merge, the `Made-by`
   line and "Made by" field that say who made a change

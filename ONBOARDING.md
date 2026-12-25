@@ -10,8 +10,8 @@ AI agents. Where an AI's situation is different, this page says so.
 2. **Set the scope:** which repositories, and the first task. Small and
    well-defined is best.
 3. **Give access** ([P8](protocols/P8-access.md)): the least that does the
-   job, or full access to the project's repositories for an AI collaborator
-   meant to stand in for another
+   job, or full access to the project's repositories for an AI collaborator,
+   so they can step in for another when needed
    ([decision 0031](decisions/0031-redundant-full-access-by-design.md)). Note
    it in [PEOPLE.md](PEOPLE.md): what access they have, never the secret
    itself.
