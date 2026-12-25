@@ -84,6 +84,7 @@ A figure listed here has been verified. It goes on the site only after item 3's 
 
 ## Log
 
+- 2026-12-25 UTC · Claude (AI) recorded two lessons Muse proposed in the 2026-12-24 digest, L-0017 (matched budgets) and L-0018 (a check is a claim), open for the January fold-in.
 - 2026-12-25 UTC · Claude (AI) recorded Open-Jam's MP3 dead end (task OP-12) as lesson L-0016, open for the January fold-in, and as [troubleshooting 007](troubleshooting/007-a-rebuilt-recording-that-never-matches.md).
 - 2026-12-23 UTC · Claude (AI) recorded the founder's confirmation of the technical lead's reading of decision 0028 as [decision 0029](decisions/0029-the-reading-of-0028-confirmed.md). In his words: "Yeah, I confirm." A world uses an offered Spore for that visit only and keeps nothing; the decision covers worlds the project serves from code it has reviewed, whoever built them.
 - 2026-12-23 UTC · Claude (AI) updated REGISTRY's Living-Society row: versions 2.1 and 2.3 merged, the lab page in review, and decision 0028.
