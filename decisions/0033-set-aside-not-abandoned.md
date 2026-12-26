@@ -10,9 +10,9 @@
 ## Context
 
 Some of the project's work stops before it is finished. Some ideas are never
-built at all. Until now, the records have called such work "aborted", or
-closed it without saying it could be taken up again: the founder described
-the Drive's Archive as holding "records from earlier aborted phases", and
+built at all. Until now, such work has been called "aborted", or closed
+without a note on how it could be taken up again: the founder described the
+Drive's Archive as holding "records from earlier aborted phases", and
 Involute's STATUS says Design B (OP-52) "closes without being built".
 
 On 2026-12-26 the founder said how such work is to be seen and kept:
@@ -83,10 +83,13 @@ them, through a new record that supersedes this one.
   2026-12-25. The quantum circuits work is set aside, not aborted. It stopped
   at its own track's best result (round 8, a public score of 4.10880); Design
   B (task OP-52), never built, would have been the next step. Involute's
-  STATUS keeps its note.
+  STATUS is to keep its note (Involute #112).
 - **The Drive's Archive** (the technical lead's reading): the earlier phases
   kept there are set aside, not aborted. Each gets its note as it is examined
-  under decision 0032.
+  under decision 0032. The founder said on 2026-12-20 that much of the
+  Archive "will never be part of the public records"; that is held back
+  under decision 0032's item 3 until he says otherwise, and STATUS asks him
+  whether it still stands.
 
 ## Dissent
 
