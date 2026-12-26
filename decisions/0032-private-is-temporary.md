@@ -68,7 +68,8 @@ what decision 0016 keeps private.**
 4. **The originals:** where a holding can't go public as it is, its original
    stays private, in its private repository or the Drive's `Private-Records/`,
    as the source the corrected version is built from, as
-   [decision 0017](0017-open-inquiry-is-the-public-record.md) already says.
+   [decision 0017](0017-open-inquiry-is-the-public-record.md) already does for
+   the records whose public editions go into Open Inquiry.
 5. **When:** the move begins now, as each holding is scrubbed.
 
 ## Consequences
