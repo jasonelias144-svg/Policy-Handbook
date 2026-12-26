@@ -2,7 +2,7 @@
 
 **What this is:** the organization's policy, for every repository and everyone who works on them
 **State:** active since 2026-10-27
-**Updated:** 2026-12-25 UTC by Claude (AI).
+**Updated:** 2026-12-26 UTC by Claude (AI).
 
 ## Live
 
@@ -15,7 +15,8 @@
 - Claude is technical lead across the project. Route reviews and release questions to Claude. Codex continues as a contributor. [Current roles](GOVERNANCE.md#roles)
 - The Cloudflare port waits on the founder (stage 0).
 - The founder's December decisions are recorded: the working motto and leaving space ([0013](decisions/0013-motto-and-leaving-space.md)), his title and the make-up of the organization ([0014](decisions/0014-the-founders-title-and-the-organization.md)), and how work moves from brainstorm to repository ([0015](decisions/0015-from-brainstorm-to-repository.md)).
-- Public by default ([decision 0016](decisions/0016-public-by-default.md)): each private repository and Drive folder is examined, then published once the founder has seen it.
+- Public by default ([decision 0016](decisions/0016-public-by-default.md)), and private is temporary ([decision 0032](decisions/0032-private-is-temporary.md)): each private repository and Drive folder is examined and corrected, and the founder sees and gives his word on each corrected version before it is published. What decision 0016 keeps private stays private for good.
+- Private, for now (decision 0032), with the next step for each: `ebook-press` (its two unmerged early branches, style/cover and companion, wait on OP-53; then the repository is examined); `a-mathematical-theory-of-opposites` (Revision 20 is public in Open Inquiry; examine the source package); `involute-records` and `open-inquiry-private` (public editions of their records, built by script, OP-50); `open-worlds-private` (its Wayfarer operator source and run archives are examined, then given public editions; its keys stay private under decision 0016's third exception; its `games/` and `records/` stay private meanwhile, at the founder's earlier word (see Open questions)). Other private Drive folders follow the same path; `Private-Records/` keeps the originals and what decision 0016 holds back.
 - Open Inquiry is the project's public record ([decision 0017](decisions/0017-open-inquiry-is-the-public-record.md)) and has its own repository, [Open-Inquiry](https://github.com/jasonelias144-svg/Open-Inquiry). `open-inquiry/` here is a pointer.
 - A task board, as a pilot until 2027-01-31: [P11 Tasks](protocols/P11-tasks.md), with [decision 0022](decisions/0022-task-board-pilot.md), accepted on the director's direct confirmation (2026-12-21). Muse curates the Notion board and its Drive mirror; Claude takes in code tasks.
 - Judan is the project's first scientific study ([decision 0025](decisions/0025-judan-the-first-scientific-study.md)), run to the [research standard](standards/research.md); authorship: [decision 0026](decisions/0026-authorship-and-the-apparatus.md). Codex is invited to co-draft its plan (Drive note claude-0093); no run counts toward the result before the plan is frozen.
@@ -27,7 +28,7 @@
    The plan is in Lyceum-Commons `docs/cloudflare-port.md`. Its stage 0 waits
    on the founder: a Cloudflare account, deploy access, and the address.
    (OP-55)
-2. ebook-press: bring its three unmerged branches in through review, once the
+2. ebook-press: bring its two unmerged early branches (style/cover and companion) in through review, once the
    founder says whether the agents that built them will continue. (OP-53)
 3. The first lessons fold-in ([P10](protocols/P10-lessons.md)), in the first
    week of January 2027. (OP-54)
@@ -40,6 +41,7 @@
 
 ## Open questions
 
+- For the founder: whether two earlier words of his still stand under [decision 0032](decisions/0032-private-is-temporary.md): keeping `open-worlds-private`'s `games/` (his ideas for games, kept there until they have a home of their own) and `records/` (material kept off the public record at his word) private; and, of the Drive's Archive, that much of it "will never be part of the public records, but are preserved for historical integrity" (2026-12-20). Recommendation: both stand until he says otherwise, held back under decision 0032's items 2 and 3. Meanwhile they stay private, and publishing any of it would need his word anyway (decision 0019) (asked 2026-12-26).
 - For the founder: whether the technical lead's readings of [decision 0031](decisions/0031-redundant-full-access-by-design.md#how-the-technical-lead-applies-it), his redundant full access by design, are right. They cover "Claude" as the technical lead role; "run everything through Claude" as GitHub work routed by decision 0030, plus any use of the wider access beyond the task at hand, such as reading a private repository, which Antigravity asks of the technical lead first; the limit on use applying to everyone with access, not only Antigravity; holding is not using (every merge still needs the technical lead's approval, and full access appoints no one to stand in); the list of holders; reading records he placed in Active-Threads himself as first-hand; and least access staying the default for anyone he hasn't given full access for redundancy. Recommendation: confirm them as written. Meanwhile, the project follows them (asked 2026-12-25).
 - For the founder: whether [decision 0030](decisions/0030-github-approval-delegated-to-the-technical-lead.md#how-the-technical-lead-applies-it), his delegation of approval for GitHub work to the technical lead role, covers every collaborator's GitHub requests, not only Antigravity's. His words delegate "to the technical lead role" and told Antigravity where to send theirs. It waits for his word ([decision 0027](decisions/0027-conduct-and-governance-wait.md)), since a yes would widen a delegation of his authority and change GOVERNANCE.md's table of decision rights. Recommendation: yes, every collaborator's, since his words, "I have delegated my approval authority to the technical lead role", name no collaborator. Meanwhile, it covers Antigravity's requests, and everyone else's changes go through the technical lead's review, approval and merge as GOVERNANCE.md already says (asked 2026-12-25).
 - For the founder: whether the technical lead's reading of [decision 0027](decisions/0027-conduct-and-governance-wait.md#how-the-technical-lead-applies-it) is right: that a change to EXPECTATIONS.md always waits for the director's word too, since GOVERNANCE.md decides governance and expectations together. Recommendation: confirm. Meanwhile, changes to EXPECTATIONS.md wait for the director's word; nothing else is paused (asked 2026-12-23).
@@ -77,6 +79,7 @@ A figure listed here has been verified. It goes on the site only after item 3's 
 
 ## Noticed
 
+- `open-worlds-private` keeps the private halves of the Open Worlds keys in the repository, by the founder's agreement of 2026-11-14 (its README). [P8](protocols/P8-access.md) says a secret, private keys included, lives only in a store built for secrets. The arrangement predates decisions 0016 and 0032 and is unchanged by them; whether to move the keys is a separate question (noticed 2026-12-26).
 - The P9 repository settings (protecting `main`, required checks, deleting
   merged branches, squash only, private vulnerability reporting) need the
   founder in GitHub's settings, in every repository. Sessions can't change
@@ -86,6 +89,7 @@ A figure listed here has been verified. It goes on the site only after item 3's 
 
 ## Log
 
+- 2026-12-26 UTC · Claude (AI) recorded the founder's word that private is temporary as [decision 0032](decisions/0032-private-is-temporary.md): as a rule the project's records live in public repositories; files are held privately only while they are examined and corrected, except what decision 0016 keeps private for good and what the founder asks to hold back; each private holding ends in a corrected public version, which the founder sees and gives his word on before it is published. In his words: "corrected versions should then be uploaded to a public repo for the sake of keeping full and open records as a principle." STATUS now lists the five private repositories with the next step for each, and Next item 2 counts two unmerged early ebook-press branches, not three.
 - 2026-12-25 UTC · Claude (AI): PEOPLE.md's Antigravity row takes the last review of decision 0031's notes (whose reviews, the wording outside the quotation, the model label); REGISTRY.md records that Involute's competition work closed at the founder's word.
 - 2026-12-25 UTC · Claude (AI) recorded the founder's redundant full access by design as [decision 0031](decisions/0031-redundant-full-access-by-design.md): more than one AI collaborator holds full access to every project repository, so one can step in for another. He asked Antigravity to use only what fits their work and the policies; the technical lead reads that as applying to everyone. The same record holds his acceptance of Antigravity's role, "Verification and Prototyping Engineer". P8 and ONBOARDING.md now give least access as the default, PEOPLE.md records Antigravity's role and full access, and standards/code.md's least-privilege line is narrowed to the keys code uses. The technical lead's readings are put to him under Open questions. In his words: "So permissions stay full and should be for all repos, just please follow the policies and run everything through Claude."
 - 2026-12-25 UTC · Antigravity (AI) added their onboarding entry to the [roster](PEOPLE.md) and updated item 6 under Next after the founder created the "Open Project" Antigravity Project and had all 27 repositories attached for redundancy (private repositories untouched).
