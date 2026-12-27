@@ -49,8 +49,9 @@ decision rights below.
 **Roles and holders.** Every office here (the director, the technical lead,
 the chief of staff and continuity keeper, and the social lead) is described
 apart from whoever holds it; the founder's place is not an office. The
-director decides who holds a role. A change of holder is recorded as a decision and in [PEOPLE.md](PEOPLE.md), and the
-outgoing holder hands over what the next one needs.
+director decides who holds a role. A change of holder is recorded as a
+decision and in [PEOPLE.md](PEOPLE.md), and the outgoing holder hands over
+what the next one needs.
 
 **Teams and the project level.** Work is organized in teams, each under a
 lead ([decision 0036](decisions/0036-teams-under-leads.md)). The director gives each team its
