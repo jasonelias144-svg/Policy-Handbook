@@ -105,7 +105,7 @@ The founder has also delegated his approval for GitHub work (reviews, merges,
 branches, pull requests and the repository work around them) to the
 technical lead role, for the requests of every member of the technical team
 ([decision 0030](decisions/0030-github-approval-delegated-to-the-technical-lead.md), [decision 0037](decisions/0037-github-delegation-covers-the-technical-team.md)).
-It moves none of the steps on this page that always wait for him.
+It moves none of the steps on this page that always wait for the director.
 
 ## What doesn't need the director
 

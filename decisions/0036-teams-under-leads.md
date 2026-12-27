@@ -7,8 +7,9 @@
 - **Builds on:** [decision 0012](0012-claude-technical-lead.md) (the technical
   lead), [decision 0020](0020-chief-of-staff-and-continuity-keeper.md) (the
   chief of staff) and [decision 0034](0034-a-social-lead.md) (the social lead)
-- **Changes:** [GOVERNANCE.md](../GOVERNANCE.md#decision-rights) (the row on
-  people) and [ONBOARDING.md](../ONBOARDING.md) (a step 5)
+- **Changes:** [GOVERNANCE.md](../GOVERNANCE.md) (the paragraph on teams and
+  the project level under Roles, and the row on people) and
+  [ONBOARDING.md](../ONBOARDING.md) (a step 5)
 
 ## Context
 
@@ -78,10 +79,10 @@ question in [STATUS.md](../STATUS.md#open-questions). He may correct any of
 them, through a new record that supersedes this one.
 
 - **Smaller teams.** A smaller team within a team works under that team's
-  lead, as the founder put it for smaller software teams in the technical team,
-  "where I would deal directly with the technical lead". Only the lead of a
-  team the director adds at the project level works with the director
-  directly.
+  lead, as the founder put it for the technical team, "where I would deal
+  directly with the technical lead", where he foresees smaller software teams.
+  Only the lead of a team the director adds at the project level works at the
+  project level.
 - **A lead is the usual route, not the only one.** Even when the project leans
   on the structure, anyone may still bring the director what only the director
   decides.

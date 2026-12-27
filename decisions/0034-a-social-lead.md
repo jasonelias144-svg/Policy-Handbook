@@ -9,8 +9,8 @@
 - **Builds on:** [decision 0012](0012-claude-technical-lead.md) (the technical
   lead) and [decision 0020](0020-chief-of-staff-and-continuity-keeper.md) (the
   chief of staff, and the outreach hold)
-- **Changes:** [GOVERNANCE.md](../GOVERNANCE.md#decision-rights) (a row for
-  social media)
+- **Changes:** [GOVERNANCE.md](../GOVERNANCE.md) (the social lead's entry under
+  Roles, and a row for social media)
 
 ## Context
 

@@ -48,8 +48,8 @@ decision rights below.
 
 **Roles and holders.** Every office here (the director, the technical lead,
 the chief of staff and continuity keeper, and the social lead) is described
-apart from whoever holds it; the founder's place is not an office. The director decides who holds a role. A change of
-holder is recorded as a decision and in [PEOPLE.md](PEOPLE.md), and the
+apart from whoever holds it; the founder's place is not an office. The
+director decides who holds a role. A change of holder is recorded as a decision and in [PEOPLE.md](PEOPLE.md), and the
 outgoing holder hands over what the next one needs.
 
 **Teams and the project level.** Work is organized in teams, each under a
@@ -61,7 +61,9 @@ The technical team, under the technical lead, is the broadest: Codex, Gemini,
 ChatGPT, DeepSeek, Dot and Antigravity. The social team, under the social
 lead, starts when social onboarding begins. The director adds teams and adds
 people to a team as they become needed, and may add smaller teams within a
-team, which work under that team's lead. A newcomer is introduced to their
+team (the technical lead reads these as working under that team's lead, a
+reading in decision 0036 that is open in [STATUS.md](STATUS.md#open-questions)).
+A newcomer is introduced to their
 team and its lead.
 
 **Contributors.** Everyone else who is admitted to work here: AI agents such as
