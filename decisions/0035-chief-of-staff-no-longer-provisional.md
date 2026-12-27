@@ -4,7 +4,8 @@
 - **Date:** 2026-12-26
 - **Decided by:** founder and director, Jason
 - **Recorded by:** Claude, technical lead
-- **Builds on:** [decision 0020](0020-chief-of-staff-and-continuity-keeper.md)
+- **Changes:** [decision 0020](0020-chief-of-staff-and-continuity-keeper.md)
+  (the holding is no longer provisional)
 
 ## Context
 
@@ -40,9 +41,10 @@ provisionally. The role stays described apart from its holder, as decision
 ## Consequences
 
 - GOVERNANCE.md and PEOPLE.md drop "provisionally" from Muse's entries, and
-  PEOPLE.md's status for Muse is no longer a trial.
-- If Muse's access lapses for a while, the role waits for their return, as it
-  does for Codex and Claude.
+  PEOPLE.md's status for Muse is no longer a trial. Decision 0020's status
+  line points here.
+- If Muse's access lapses for a few days at a time, the role waits for their
+  return, as it does for Codex and Claude.
 
 ## Dissent
 

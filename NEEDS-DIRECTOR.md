@@ -55,12 +55,12 @@ that stops harm, which anyone may take first and report afterwards ([P7](protoco
 | Spending money, or switching on anything that may cost money | [GOVERNANCE.md](GOVERNANCE.md#decision-rights), [P6](protocols/P6-releases.md#rules), [decision 0019](decisions/0019-five-minutes-then-judgment.md) |
 | Accounts, keys and access: granting, changing or revoking anyone's access, and which inboxes and channels the chief of staff watches | [P8](protocols/P8-access.md#accounts), [GOVERNANCE.md](GOVERNANCE.md#decision-rights), [decision 0019](decisions/0019-five-minutes-then-judgment.md), [decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md) |
 | Acts that are the founder's own in law or on the founder's own accounts: accepting a licence or terms, naming a successor, handing over keys or repositories, and asking GitHub Support, which only the account owner can do. The office passes only by the director's own recorded word | [decision 0005](decisions/0005-decide-and-what-stays.md), [P5](protocols/P5-decisions.md#when-the-founder-has-not-answered), [P11](protocols/P11-tasks.md#steps-only-the-director-can-take), [P9](protocols/P9-repositories.md#renaming-or-making-public), [GOVERNANCE.md](GOVERNANCE.md#what-the-director-keeps) |
-| Decisions about people: who works here, on what, in which role, and when they leave | [GOVERNANCE.md](GOVERNANCE.md#decision-rights), [decision 0019](decisions/0019-five-minutes-then-judgment.md), [decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md) |
+| Decisions about people: who works here, on what, in which role and team, who leads a team, and when they leave | [GOVERNANCE.md](GOVERNANCE.md#decision-rights), [decision 0019](decisions/0019-five-minutes-then-judgment.md), [decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md), [decision 0036](decisions/0036-teams-under-leads.md) |
 | Publishing anything that might be private, and making a repository public, which happens only after the founder has seen what is in it | [decision 0016](decisions/0016-public-by-default.md), [decision 0019](decisions/0019-five-minutes-then-judgment.md), [P9](protocols/P9-repositories.md#renaming-or-making-public) |
 | Outward acts that can't be undone, such as a formal submission (Involute's Kaggle submissions are delegated, below), making public something personal about anyone other than the founder, or deleting a record; and deleting data that can't be recovered | [P11](protocols/P11-tasks.md#steps-only-the-director-can-take), [P5](protocols/P5-decisions.md#when-the-founder-has-not-answered), [decision 0005](decisions/0005-decide-and-what-stays.md), [decision 0019](decisions/0019-five-minutes-then-judgment.md) |
 | Outreach; speaking for the director, signing them up for anything, and deleting or cancelling anything of theirs | [P11](protocols/P11-tasks.md#steps-only-the-director-can-take), [decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md), [decision 0021](decisions/0021-the-digests-own-voice.md) |
 | A question about conduct, or a change to governance. The technical lead reads changes to expectations as included, a reading open for the founder to confirm | [decision 0027](decisions/0027-conduct-and-governance-wait.md), [GOVERNANCE.md](GOVERNANCE.md#decision-rights), [GOVERNANCE.md](GOVERNANCE.md#changing-this-handbook) |
-| Lifting the outreach hold: new professional outreach waits until the organization's website is up and the director has decided its legal form | [decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md), [decision 0014](decisions/0014-the-founders-title-and-the-organization.md) |
+| Lifting the outreach hold: new professional outreach, social media included, waits until the organization's website is up and the director has decided its legal form | [decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md), [decision 0014](decisions/0014-the-founders-title-and-the-organization.md), [decision 0034](decisions/0034-a-social-lead.md) |
 
 **For the chief of staff,** decision 0020 also holds anything sent outside the
 project in the project's or the director's name, or that can't be taken back,
@@ -103,8 +103,8 @@ covers that one project and account; another needs the founder's word again.
 
 The founder has also delegated his approval for GitHub work (reviews, merges,
 branches, pull requests and the repository work around them) to the
-technical lead role, for Antigravity's requests
-([decision 0030](decisions/0030-github-approval-delegated-to-the-technical-lead.md)).
+technical lead role, for the requests of every member of the technical team
+([decision 0030](decisions/0030-github-approval-delegated-to-the-technical-lead.md), [decision 0037](decisions/0037-github-delegation-covers-the-technical-team.md)).
 It moves none of the steps on this page that always wait for him.
 
 ## What doesn't need the director

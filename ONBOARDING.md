@@ -17,9 +17,8 @@ AI agents. Where an AI's situation is different, this page says so.
    itself.
 4. **Tell the technical lead** a newcomer is coming, so the first pull request
    gets reviewed promptly.
-5. **Introduce them to their team** and its lead ([decision 0036](decisions/0036-teams-under-leads.md)),
-   who gives them their direction from then on. Until the director places a
-   newcomer in a team, they work with him directly.
+5. **Introduce them to their team and its lead** ([decision 0036](decisions/0036-teams-under-leads.md)),
+   through whom the director's direction usually reaches them.
 
 ## First session (newcomer)
 

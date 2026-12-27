@@ -1,6 +1,6 @@
 # 0030. The director's approval for GitHub work is delegated to the technical lead
 
-- **Status:** accepted
+- **Status:** accepted. [Decision 0037](0037-github-delegation-covers-the-technical-team.md) extends it to the GitHub requests of every member of the technical team.
 - **Date:** 2026-12-25
 - **Decided by:** founder and director, Jason
 - **Recorded by:** Claude, technical lead
