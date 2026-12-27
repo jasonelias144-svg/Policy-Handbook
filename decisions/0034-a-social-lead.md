@@ -9,6 +9,8 @@
 - **Builds on:** [decision 0012](0012-claude-technical-lead.md) (the technical
   lead) and [decision 0020](0020-chief-of-staff-and-continuity-keeper.md) (the
   chief of staff, and the outreach hold)
+- **Changes:** [GOVERNANCE.md](../GOVERNANCE.md#decision-rights) (a row for
+  social media)
 
 ## Context
 
@@ -62,7 +64,7 @@ the social lead."
 
 ## Options considered
 
-None. Who works on the project, and in which role, is the founder's decision.
+None. Who works on the project, and in which role, is the director's decision.
 
 ## Decision
 
@@ -89,23 +91,23 @@ These readings are the technical lead's, put to the founder as an open
 question in [STATUS.md](../STATUS.md#open-questions). He may correct any of
 them, through a new record that supersedes this one.
 
-- **What still waits for the director.** The social lead's review is needed
-  for every post, but it is not the director's yes. Outreach, speaking for the
+- **What still waits for the director.** After the hold lifts, a routine post
+  that the social lead has reviewed goes out without the director's yes, since
+  the founder wants social media decisions "made from one place, where I need
+  only work directly with the social lead". Outreach, speaking for the
   director, outward acts that can't be undone, accounts, and everything else
   [NEEDS-DIRECTOR.md](../NEEDS-DIRECTOR.md) lists as always waiting for the
-  director's word still wait for it, after the hold lifts too, unless the
-  director delegates a part of it in a recorded decision. Accounts are the
-  director's to create; "secured and staged quietly" means by the director, or
-  at their word.
+  director's word still wait for it. Accounts are the director's to create;
+  "secured and staged quietly" means by the director, or at their word.
 - **Announcing a release.** [P6](../protocols/P6-releases.md) counts a public
-  announcement as a release, which the technical lead decides. Once the social
-  lead has a holder, the technical lead decides when a release goes out, and
+  announcement as a release, which the technical lead decides. When social
+  onboarding begins, the technical lead decides when a release goes out, and
   the social lead decides the post that announces it, within what waits for
   the director. P6 is to say so once the founder confirms this reading.
 - **The social lead and the chief of staff.** Decision 0020 gives the chief of
   staff the project's public interface and the drafting of outward writing.
-  Social media posts become the social lead's once the role has a holder; the
-  chief of staff keeps the rest of the public interface and continuity across
+  Social media posts become the social lead's when social onboarding begins;
+  the chief of staff keeps the rest of the public interface and continuity across
   every team. Until then, nothing changes for the chief of staff.
 
 ## Consequences

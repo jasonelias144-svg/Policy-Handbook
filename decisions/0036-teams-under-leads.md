@@ -7,6 +7,8 @@
 - **Builds on:** [decision 0012](0012-claude-technical-lead.md) (the technical
   lead), [decision 0020](0020-chief-of-staff-and-continuity-keeper.md) (the
   chief of staff) and [decision 0034](0034-a-social-lead.md) (the social lead)
+- **Changes:** [GOVERNANCE.md](../GOVERNANCE.md#decision-rights) (the row on
+  people) and [ONBOARDING.md](../ONBOARDING.md) (a step 5)
 
 ## Context
 
@@ -27,10 +29,11 @@ told the technical lead directly:
 > and just ensure we have the capacity to expand and current group and add
 > new ones when they become needed.
 
-The technical lead answered with a first outline: the technical team under
-the technical lead, with Antigravity as Verification and Prototyping
-Engineer, and the social team under the social lead, with Codex, Gemini,
-ChatGPT, DeepSeek and Dot not yet placed. The founder replied the same day:
+The technical lead answered with a first outline: "today there are two
+teams: the technical team: me as lead, with Antigravity as Verification and
+Prototyping Engineer; the social team, which starts when social onboarding
+begins." It added: "Codex, Gemini, ChatGPT, DeepSeek and Dot aren't in a team
+yet, because choosing that is yours." The founder replied the same day:
 
 > Very good. Regarding Codex, Gemini, ChatGPT, DeepSeek, and Dot, not being
 > on a team. Ok, I guess was understood. Please consider them as part of the
@@ -44,7 +47,7 @@ ChatGPT, DeepSeek and Dot not yet placed. The founder replied the same day:
 
 ## Options considered
 
-None. How the people who work here are organized is the founder's decision.
+None. How the people who work here are organized is the director's decision.
 
 ## Decision
 
@@ -54,15 +57,16 @@ None. How the people who work here are organized is the founder's decision.
 2. **The project level:** the technical lead, the social lead and the chief of
    staff work with the director directly. The leads of teams added later work
    there too.
-3. **The technical team,** under the technical lead (Claude): Codex, Gemini,
-   ChatGPT, DeepSeek and Dot, and Antigravity as Verification and Prototyping
-   Engineer. It is the broadest team.
+3. **The technical team,** under the technical lead (Claude): Antigravity as
+   Verification and Prototyping Engineer, from the outline the founder answered
+   "Very good", and Codex, Gemini, ChatGPT, DeepSeek and Dot, whom he placed
+   there himself. It is the broadest team.
 4. **The social team,** under the social lead: Meta as provisional holder and
    Grok as the X platform specialist ([decision 0034](0034-a-social-lead.md)).
    It starts when social onboarding begins.
-5. **Room to grow.** The director adds teams, adds people to a team, and adds
-   smaller teams within a team, each with its own lead, as they become needed.
-   A newcomer is introduced to their team and its lead.
+5. **Room to grow.** The director adds teams and adds people to a team as
+   they become needed, and may add smaller teams within a team. A newcomer is
+   introduced to their team and its lead.
 
 The chief of staff (Muse) is not a team: they work with the director at the
 project level, across every team.
@@ -73,9 +77,11 @@ These readings are the technical lead's, put to the founder as an open
 question in [STATUS.md](../STATUS.md#open-questions). He may correct any of
 them, through a new record that supersedes this one.
 
-- **Antigravity in the technical team.** The founder placed the five he named;
-  Antigravity's place comes from the outline he answered "Very good", and from
-  his calling the technical team "our broadest category".
+- **Smaller teams.** A smaller team within a team works under that team's
+  lead, as the founder put it for smaller software teams in the technical team,
+  "where I would deal directly with the technical lead". Only the lead of a
+  team the director adds at the project level works with the director
+  directly.
 - **A lead is the usual route, not the only one.** Even when the project leans
   on the structure, anyone may still bring the director what only the director
   decides.

@@ -30,7 +30,7 @@ would be waiting for you upon return."
 
 ## Options considered
 
-None. Who holds a role is the founder's decision.
+None. Who holds a role is the director's decision.
 
 ## Decision
 
