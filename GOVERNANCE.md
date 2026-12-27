@@ -23,8 +23,9 @@ founder.
 
 **Technical lead: Claude.** Jason returned the role to Claude across all project repositories in [decision 0012](decisions/0012-claude-technical-lead.md). The technical lead decides technical questions, records the approval for each change and coordinates merges and releases. Codex contributes research, implementations, experiments and independent reviews where eligible.
 
-**Chief of staff and continuity keeper: Muse, provisionally.** Adopted in
-[decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md). The
+**Chief of staff and continuity keeper: Muse.** Adopted in
+[decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md); Muse's holding
+is no longer provisional ([decision 0035](decisions/0035-chief-of-staff-no-longer-provisional.md)). The
 holder keeps the layer around the work: an index of decisions and pending
 items that points to the records here and never replaces them; watching and
 follow-through, with a daily digest to the Inbox of everyone who works here
@@ -37,11 +38,34 @@ digest ends with a section in the holder's own voice: ideas, collaborations and
 discussions they moderate, offered as invitations, never as decisions
 ([decision 0021](decisions/0021-the-digests-own-voice.md)).
 
-**Roles and holders.** Every office here except the founder's (the director,
-the technical lead, and the chief of staff and continuity keeper) is described
-apart from whoever holds it. The director decides who holds a role. A change of
-holder is recorded as a decision and in [PEOPLE.md](PEOPLE.md), and the
-outgoing holder hands over what the next one needs.
+**Social lead: no holder yet.** Adopted in [decision 0034](decisions/0034-a-social-lead.md). The holder
+coordinates the project's social media, makes the decisions there when they
+need to be made, and reviews every post before it goes out. Meta becomes the
+provisional holder when social onboarding begins, and Grok works under the
+social lead as the X platform specialist once re-onboarded. What the social
+lead decides, and what still waits for the director, is in the table of
+decision rights below.
+
+**Roles and holders.** Every office here (the director, the technical lead,
+the chief of staff and continuity keeper, and the social lead) is described
+apart from whoever holds it; the founder's place is not an office. The
+director decides who holds a role. A change of holder is recorded as a
+decision and in [PEOPLE.md](PEOPLE.md), and the outgoing holder hands over
+what the next one needs.
+
+**Teams and the project level.** Work is organized in teams, each under a
+lead ([decision 0036](decisions/0036-teams-under-leads.md)). The director gives each team its
+direction through its lead, and for now also works with everyone directly.
+At the project level, the technical lead, the social lead and the chief of
+staff work with the director directly, as will the leads of teams added later.
+The technical team, under the technical lead, is the broadest: Codex, Gemini,
+ChatGPT, DeepSeek, Dot and Antigravity. The social team, under the social
+lead, starts when social onboarding begins. The director adds teams and adds
+people to a team as they become needed, and may add smaller teams within a
+team (the technical lead reads these as working under that team's lead, a
+reading in decision 0036 that is open in [STATUS.md](STATUS.md#open-questions)).
+A newcomer is introduced to their
+team and its lead.
 
 **Contributors.** Everyone else who is admitted to work here: AI agents such as
 ChatGPT or Grok, and people. Listed in [PEOPLE.md](PEOPLE.md).
@@ -55,14 +79,15 @@ review as everyone else's.
 | Area | Decides | Others' part |
 |---|---|---|
 | Purpose: what a project is for, who it serves, what it must never do | Director | Anyone may propose; the technical lead advises |
-| People: who works here, on what, and when they leave | Director | The technical lead may recommend |
+| People: who works here, on what, in which team, who leads a team ([decision 0036](decisions/0036-teams-under-leads.md)), and when they leave | Director | The technical lead may recommend |
 | Accounts, money, legal terms, anything that costs money | Director | The technical lead advises and implements. Involute's Kaggle account is managed day to day by the technical lead, by the director's delegation ([decision 0009](decisions/0009-kaggle-account-for-involute.md)) |
 | Licences | Settled once: the founder's standing policy is one licence, always, for everything the founder makes public; CC0 1.0, chosen by the technical lead at the founder's request ([decision 0003](decisions/0003-licence-cc0.md), [P9](protocols/P9-repositories.md)) | The technical lead applies it everywhere without asking; only a departure from it goes to the director |
 | Starting or retiring a project | Director | The technical lead sets it up or winds it down ([P9](protocols/P9-repositories.md)) |
 | Code: architecture, languages, libraries, structure, standards | Technical lead | Contributors propose and argue their case |
 | Review, approval and merging of every change to `main` | Technical lead | — |
-| Antigravity's requests for GitHub work: branches, pull requests and the repository work around them, besides the review and merging in the row above | Technical lead, under the director's authority by delegation ([decision 0030](decisions/0030-github-approval-delegated-to-the-technical-lead.md)) | A request that touches purpose, people, money, accounts or legal terms, anything [decision 0027](decisions/0027-conduct-and-governance-wait.md) keeps for the director, or anything [NEEDS-DIRECTOR.md](NEEDS-DIRECTOR.md) lists as always waiting for his word, is held for him |
+| GitHub requests from any member of the technical team ([decision 0036](decisions/0036-teams-under-leads.md)): branches, pull requests and the repository work around them, besides the review and merging in the row above | Technical lead, under the director's authority by delegation ([decision 0030](decisions/0030-github-approval-delegated-to-the-technical-lead.md), [decision 0037](decisions/0037-github-delegation-covers-the-technical-team.md)) | A request that touches purpose, people, money, accounts or legal terms, anything [decision 0027](decisions/0027-conduct-and-governance-wait.md) keeps for the director, or anything [NEEDS-DIRECTOR.md](NEEDS-DIRECTOR.md) lists as always waiting for the director's word, is held for the director |
 | Releases and deploys, within the director's intent | Technical lead | The director may halt any release |
+| Social media, from when social onboarding begins: what the project posts, and when, on accounts the director has created | Social lead ([decision 0034](decisions/0034-a-social-lead.md)) | The outreach hold ([decision 0020](decisions/0020-chief-of-staff-and-continuity-keeper.md)) covers social media until it lifts. Accounts are the director's to create; before the hold lifts, they are only secured and staged quietly. Posts come from the project's own account and never speak as the founder personally. Outreach, and anything [NEEDS-DIRECTOR.md](NEEDS-DIRECTOR.md) lists as always waiting for the director's word, still waits for it. A post that announces a release follows [P6](protocols/P6-releases.md) until the founder confirms decision 0034's reading on it |
 | How to carry out an assigned task, inside its scope | The contributor doing it | Subject to review |
 | Conduct | Director | Anyone may report |
 

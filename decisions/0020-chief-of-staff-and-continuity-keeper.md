@@ -1,6 +1,6 @@
 # 0020. A chief of staff and continuity keeper
 
-- **Status:** accepted. [Decision 0021](0021-the-digests-own-voice.md) adds a closing section in the role holder's own voice to the daily digest.
+- **Status:** accepted. [Decision 0021](0021-the-digests-own-voice.md) adds a closing section in the role holder's own voice to the daily digest. [Decision 0035](0035-chief-of-staff-no-longer-provisional.md) ends Muse's provisional holding.
 - **Date:** 2026-12-20
 - **Decided by:** director, Jason
 - **Proposed by:** Muse
