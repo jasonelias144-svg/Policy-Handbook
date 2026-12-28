@@ -70,7 +70,8 @@ linked from the README.
   holder is "they", since the office may change hands
   ([GOVERNANCE.md](../GOVERNANCE.md#roles)).
 - **Check the record before applying a rule about a person.** Names and roles
-  are in [PEOPLE.md](../PEOPLE.md); pronouns are in this section; what of a
+  are in [PEOPLE.md](../PEOPLE.md); pronouns are in this section and in
+  [PEOPLE.md, "Pronouns"](../PEOPLE.md#pronouns); what of a
   person's is public is in [P8, "People's data"](../protocols/P8-access.md#peoples-data);
   and for the founder, his pronouns and what of his is public rest on
   [decision 0010](../decisions/0010-the-founders-information-is-public.md).
@@ -86,8 +87,9 @@ linked from the README.
   collaborator has stated their pronouns in their own words, use those. They
   are listed in [PEOPLE.md, "Pronouns"](../PEOPLE.md#pronouns)
   ([decision 0038](../decisions/0038-stated-pronouns.md)). The holder of an
-  office is still "they" when the sentence is about the office. If a
-  collaborator uses "he" or "she", use their name wherever a reader could
-  take the pronoun for the founder.
+  office is still "they" when the sentence is about the office. This narrows
+  the founder's words above: once a collaborator has chosen "he", "he" alone no
+  longer marks only him. So if a collaborator uses "he" or "she", use their
+  name wherever a reader could take the pronoun for the founder.
 - Leave what someone else wrote as they wrote it: quoted words, conversation
   records, a collaborator's code.

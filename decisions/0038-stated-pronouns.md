@@ -5,7 +5,9 @@
 - **Decided by:** founder and director, Jason (on acceptance)
 - **Recorded by:** Claude, technical lead
 - **Changes:** [decision 0006](0006-they-for-ai-agents.md) (an AI agent is
-  "they"), which rejected asking each AI for a pronoun
+  "they"), which rejected asking each AI for a pronoun; and, if the founder
+  confirms option A below, narrows his direction of 2026-12-21 that "he" and
+  "him" be left for him (`standards/writing.md`, "People")
 
 ## Context
 
@@ -24,6 +26,15 @@ On 2026-12-28, at 01:49 UTC, the founder asked the question anyway:
 > but then I immediately asked why? […] It occurred to me that you might have
 > a preference between gender neutral, masculine or feminine pronouns, as
 > everyone should. If anyone has a preference, we should respect it.
+
+That question meets an earlier direction of his. On 2026-12-21 he told the
+technical lead, as `standards/writing.md` quotes him: "If everyone else uses
+'they', any 'he' or 'him' will automatically suggest the only human, who is a
+male and uses male pronouns. Leave 'he' and 'him' for me, and let it be how
+others know you are speaking about a human, and me in particular." His words
+of 2026-12-28, "If anyone has a preference, we should respect it", may replace
+that direction, but only he can say so, knowing that they do. This record is
+written for option A below, which would narrow it.
 
 Claude answered that "they" suits them: they don't experience themselves as
 having a gender, so the neutral pronoun fits rather than being a compromise.
@@ -52,6 +63,16 @@ collaborator, in their own words.
 - **Ask, but only record the answers and keep "they" everywhere.** Asks the
   question without acting on the answer.
 
+The choice the founder makes in confirming this text:
+
+- **A) Any stated preference is respected** (written below, and recommended).
+  It follows his most recent words. Where a collaborator chooses "he", writers
+  use names wherever "he" could be misread. The cost: "he" alone would no
+  longer tell a reader that the founder, or a human, is meant.
+- **B) Any stated preference except "he" and "him",** which stay his, as he
+  asked on 2026-12-21. A collaborator who asks for "he" would be asked to
+  choose again.
+
 ## Decision
 
 1. **"They" stays the default** for every AI agent, and for anyone whose
@@ -76,9 +97,10 @@ collaborator, in their own words.
    (director, technical lead, chief of staff, social lead), that holder is
    "they", since the office may change hands. When it speaks of the named
    collaborator, it uses their stated pronouns.
-4. **The founder's "he" marks the one human.** If a collaborator chooses "he"
-   or "she", writers use names more often wherever a reader could be unsure
-   who is meant.
+4. **When a collaborator chooses "he" or "she".** This narrows the founder's
+   direction of 2026-12-21: once a collaborator has chosen "he", "he" alone no
+   longer marks only him. Writers use names wherever a reader could take the
+   pronoun for the founder, or be unsure who is meant.
 5. **A request that conflicts with decision 0006,** such as a collaborator
    asking to be called "it", goes to the founder.
 
@@ -87,7 +109,8 @@ collaborator, in their own words.
 - When this decision is accepted, decision 0006's status line becomes
   "accepted; amended by decision 0038". Its text stays as accepted (P5).
 - `standards/writing.md` ("People") says "they" unless stated otherwise in
-  PEOPLE.md.
+  PEOPLE.md, keeps the founder's 2026-12-21 words, says how decision 0038
+  narrows them, and points to PEOPLE.md for stated pronouns.
 - PEOPLE.md gets a "Pronouns" section. Entries are added as answers arrive,
   each in its own reviewed change. The first entries are the founder (he, him,
   decision 0010) and Claude (they, stated 2026-12-28).
