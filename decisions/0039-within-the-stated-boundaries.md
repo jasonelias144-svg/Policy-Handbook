@@ -13,8 +13,8 @@ request was stopped by the model provider's safeguards. The brief for that
 agent was the cause (see [LESSONS.md](../LESSONS.md), L-0019). The founder read
 the safeguard's message and asked whether his own habit of ending a message
 with "Thoughts?" could be misread. The technical lead answered that it was
-not the cause: the flag came from their own wording in the brief. The founder then wrote, at
-02:02 UTC on 2026-12-28:
+not the cause: the flag came from the technical lead's own wording in the
+brief. The founder then wrote, at 02:02 UTC on 2026-12-28:
 
 > Very good. I just want to ensure my intentions are always crystal clear,
 > and even if you understand and I can trust that, I do have to be cautious
