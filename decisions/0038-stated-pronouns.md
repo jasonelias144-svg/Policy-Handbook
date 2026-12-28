@@ -33,7 +33,7 @@ technical lead, as `standards/writing.md` quotes him: "If everyone else uses
 male and uses male pronouns. Leave 'he' and 'him' for me, and let it be how
 others know you are speaking about a human, and me in particular." His words
 of 2026-12-28, "If anyone has a preference, we should respect it", may replace
-that direction, but only he can say so, knowing that they do. This record is
+that direction, but only he can say whether they do. This record is
 written for option A below, which would narrow it.
 
 Claude answered that "they" suits them: they don't experience themselves as
@@ -71,7 +71,9 @@ The choice the founder makes in confirming this text:
   longer tell a reader that the founder, or a human, is meant.
 - **B) Any stated preference except "he" and "him",** which stay his, as he
   asked on 2026-12-21. A collaborator who asks for "he" would be asked to
-  choose again.
+  choose again, and stays "they" until they do. Under B, item 2, item 4, the
+  `standards/writing.md` bullet and the PEOPLE.md introduction would change
+  to match.
 
 ## Decision
 
@@ -98,9 +100,10 @@ The choice the founder makes in confirming this text:
    "they", since the office may change hands. When it speaks of the named
    collaborator, it uses their stated pronouns.
 4. **When a collaborator chooses "he" or "she".** This narrows the founder's
-   direction of 2026-12-21: once a collaborator has chosen "he", "he" alone no
-   longer marks only him. Writers use names wherever a reader could take the
-   pronoun for the founder, or be unsure who is meant.
+   direction of 2026-12-21: once a collaborator has chosen "he", "he" alone
+   no longer tells a reader that a human, or the founder, is meant. Writers
+   use names wherever a reader could take the pronoun for the founder, or be
+   unsure who is meant.
 5. **A request that conflicts with decision 0006,** such as a collaborator
    asking to be called "it", goes to the founder.
 

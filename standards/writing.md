@@ -61,7 +61,7 @@ linked from the README.
 
 - Refer to people by name or role. Use "they" for anyone whose pronouns haven't been stated.
 - **The founder uses "he" and "him"** ([decision 0010](../decisions/0010-the-founders-information-is-public.md)).
-  With "they" for every agent, "he" marks the one human here. In his words,
+  Until a collaborator chooses "he", "he" marks the one human here. In his words,
   to the technical lead on 2026-12-21: "If everyone else uses 'they', any
   'he' or 'him' will automatically suggest the only human, who is a male and
   uses male pronouns. Leave 'he' and 'him' for me, and let it be how others
@@ -88,8 +88,9 @@ linked from the README.
   are listed in [PEOPLE.md, "Pronouns"](../PEOPLE.md#pronouns)
   ([decision 0038](../decisions/0038-stated-pronouns.md)). The holder of an
   office is still "they" when the sentence is about the office. This narrows
-  the founder's words above: once a collaborator has chosen "he", "he" alone no
-  longer marks only him. So if a collaborator uses "he" or "she", use their
-  name wherever a reader could take the pronoun for the founder.
+  the founder's words above: once a collaborator has chosen "he", "he" alone
+  no longer tells a reader that a human, or the founder, is meant. So if a
+  collaborator uses "he" or "she", use their name wherever a reader could take
+  the pronoun for the founder, or be unsure who is meant.
 - Leave what someone else wrote as they wrote it: quoted words, conversation
   records, a collaborator's code.
