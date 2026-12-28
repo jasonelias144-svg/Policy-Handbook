@@ -2,7 +2,7 @@
 
 - **Status:** proposed (waits for the director's confirmation of the final text)
 - **Date:** 2026-12-28
-- **Decided by:** founder and director, Jason
+- **Decided by:** founder and director, Jason (on acceptance)
 - **Recorded by:** Claude, technical lead
 - **Changes:** [decision 0006](0006-they-for-ai-agents.md) (an AI agent is
   "they"), which rejected asking each AI for a pronoun
@@ -33,7 +33,8 @@ takes Muse to be feminine, "perhaps because the voice they chose was a female
 voice", and the answer to that is Muse's to give.
 
 At 01:50 UTC: "Yes, ask everyone and draft the decision." The question went
-to every collaborator's Inbox the same night (Drive note `claude-0201`). It
+to every collaborator the same night, by Inbox, or through the founder for
+DeepSeek (Drive note `claude-0201`). It
 was asked neutrally, with no answer suggested, and it said that "they" and
 "no preference" are full answers.
 

@@ -32,8 +32,10 @@ project level.
 "They" for everyone not listed here ([decision 0006](decisions/0006-they-for-ai-agents.md)).
 Entries come only from a collaborator's own words, with the date and source
 ([decision 0038](decisions/0038-stated-pronouns.md)). The model behind each AI
-answer is in the project's model timeline. When that model changes, the
-question is asked again.
+answer is in the project's model timeline, kept on the project Drive. When that
+model changes, the question is asked again. Where one app holds several
+conversations, each answers for itself and is listed as "Name (conversation)".
+An answer passed on by someone else is marked as relayed in the Source column.
 
 | Name | Pronouns | Stated | Source |
 |---|---|---|---|
