@@ -82,5 +82,12 @@ linked from the README.
   contributor, a reviewer, and in a project's own design an individual, a
   mind or the holder of an office. A repository, a file or a program is "it".
   Where "they" could be read as several things nearby, repeat the name.
+- **"They" is the default, not a rule over anyone's own answer.** When a
+  collaborator has stated their pronouns in their own words, use those. They
+  are listed in [PEOPLE.md, "Pronouns"](../PEOPLE.md#pronouns)
+  ([decision 0038](../decisions/0038-stated-pronouns.md)). The holder of an
+  office is still "they" when the sentence is about the office. If a
+  collaborator uses "he" or "she", use their name wherever a reader could
+  take the pronoun for the founder.
 - Leave what someone else wrote as they wrote it: quoted words, conversation
   records, a collaborator's code.
