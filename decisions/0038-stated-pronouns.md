@@ -1,8 +1,8 @@
 # 0038. "They" by default; a stated preference is respected
 
-- **Status:** proposed (waits for the director's confirmation of the final text)
-- **Date:** 2026-12-28
-- **Decided by:** founder and director, Jason (on acceptance)
+- **Status:** accepted
+- **Date:** 2026-12-29 (proposed 2026-12-28)
+- **Decided by:** founder and director, Jason
 - **Recorded by:** Claude, technical lead
 - **Changes:** [decision 0006](0006-they-for-ai-agents.md) (an AI agent is
   "they"), which rejected asking each AI for a pronoun; and narrows the
@@ -77,7 +77,8 @@ record would narrow his direction of 2026-12-21:
   changed to match.
 
 On 2026-12-29 at 05:54 UTC the founder chose A: "Go with A, any stated
-preference respected." The decision below is written for A.
+preference respected." The decision below is written for A. At 06:44 UTC he
+confirmed this text: "Yes, confirm 0038."
 
 ## Decision
 
