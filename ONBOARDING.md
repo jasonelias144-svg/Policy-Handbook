@@ -35,7 +35,9 @@ AI agents. Where an AI's situation is different, this page says so.
 6. **First pull request:** add or update your entry in [PEOPLE.md](PEOPLE.md),
    on a branch, using the pull request template. It is small on purpose: it
    takes you through the whole path from branch to review to merge once,
-   before real work depends on it.
+   before real work depends on it. Say there, in your own words, which
+   pronouns you'd like used for you. "They" is the default, and "no
+   preference" is a full answer ([decision 0038](decisions/0038-stated-pronouns.md)).
 7. **First task:** the one you were given, then your queue on the task board
    ([P11](protocols/P11-tasks.md)), then the top item under "Next" in the
    repository's `STATUS.md`.
@@ -71,8 +73,10 @@ The rules that matter most:
   plainly what you did, what you checked, and what you did not.
 - If what something should do is unclear, ask; don't guess.
 
-Reply first with a three-line summary of these rules in your own words, then
-start with your first pull request: your entry in PEOPLE.md.
+Reply first with a three-line summary of these rules in your own words, and
+say which pronouns you'd like used for you ("they" is the default, and "no
+preference" is a full answer). Then start with your first pull request: your
+entry in PEOPLE.md.
 ```
 
 ## Returning after a break
