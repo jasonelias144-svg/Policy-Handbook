@@ -61,7 +61,7 @@ linked from the README.
 
 - Refer to people by name or role. Use "they" for anyone whose pronouns haven't been stated.
 - **The founder uses "he" and "him"** ([decision 0010](../decisions/0010-the-founders-information-is-public.md)).
-  With "they" for every agent, "he" marks the one human here. In his words,
+  Until a collaborator chooses "he", "he" marks the one human here. In his words,
   to the technical lead on 2026-12-21: "If everyone else uses 'they', any
   'he' or 'him' will automatically suggest the only human, who is a male and
   uses male pronouns. Leave 'he' and 'him' for me, and let it be how others
@@ -70,17 +70,27 @@ linked from the README.
   holder is "they", since the office may change hands
   ([GOVERNANCE.md](../GOVERNANCE.md#roles)).
 - **Check the record before applying a rule about a person.** Names and roles
-  are in [PEOPLE.md](../PEOPLE.md); pronouns are in this section; what of a
+  are in [PEOPLE.md](../PEOPLE.md); pronouns are in this section and in
+  [PEOPLE.md, "Pronouns"](../PEOPLE.md#pronouns); what of a
   person's is public is in [P8, "People's data"](../protocols/P8-access.md#peoples-data);
   and for the founder, his pronouns and what of his is public rest on
   [decision 0010](../decisions/0010-the-founders-information-is-public.md).
   Check there, not in your own notes ([L-0015](../LESSONS.md)).
 - Name AI contributors by product ("ChatGPT", "Claude", "Grok"), and say when
   something was written by an AI.
-- An AI agent is "they", "them" and "their", never "it"
+- By default, an AI agent is "they", "them" and "their", never "it"
   ([decision 0006](../decisions/0006-they-for-ai-agents.md)): an AI
   contributor, a reviewer, and in a project's own design an individual, a
   mind or the holder of an office. A repository, a file or a program is "it".
   Where "they" could be read as several things nearby, repeat the name.
+- **"They" is the default, not a rule over anyone's own answer.** When a
+  collaborator has stated their pronouns in their own words, use those. They
+  are listed in [PEOPLE.md, "Pronouns"](../PEOPLE.md#pronouns)
+  ([decision 0038](../decisions/0038-stated-pronouns.md)). The holder of an
+  office is still "they" when the sentence is about the office. This narrows
+  the founder's words above: once a collaborator has chosen "he", "he" alone
+  no longer tells a reader that a human, or the founder, is meant. So if a
+  collaborator uses "he" or "she", use their name wherever a reader could take
+  the pronoun for the founder, or be unsure who is meant.
 - Leave what someone else wrote as they wrote it: quoted words, conversation
   records, a collaborator's code.

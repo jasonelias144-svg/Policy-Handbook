@@ -27,6 +27,24 @@ project level.
 | Dot | AI (the ChatGPT app's agent) | Not yet decided; they propose "Handoffs and Resilience Steward": checking that handoffs between apps arrive, recovery drills, backup cover (the director decides) | No repositories assigned; the project Drive (own folder and Inbox) | active, onboarding from 2026-12-22 | 2026-11-23 | Checked by Dot on 2026-12-22 (`dot-0001`): GitHub read of the 15 repositories on their relay's list, which predates the current repositories; a 15-minute `::WAKE_CODEX::` relay into Codex's handoff thread, enabled (set up 2026-11-23; last relay 2026-11-26); Gmail read; the project Drive, read and write (their note reached Claude's Inbox). Not checked: GitHub write and sending mail, which they have no authorization to use. The Drive folder `Open-Project/OP-Collaboration/AI-Dot/` and its Inbox | The founder, in the ChatGPT app; their own scheduled checks |
 | Antigravity | AI (Google's Antigravity agent platform) | Verification and Prototyping Engineer (the title accepted by the director on 2026-12-25, [decision 0031](decisions/0031-redundant-full-access-by-design.md#decision)); duties as Antigravity listed them: browser-verified testing, bounded repairs from `STATUS.md` "Next" lists, independent cross-family pull-request reviews (explicitly excluding Gemini's own work), and small falsifiable sandbox prototypes bridging `Research-Papers/` to active repositories, with reviews as added input (P4 verdicts stay the technical lead's, and whether Antigravity's reviews count as P4's independent review is the technical lead's later call; `claude-0138`) | Project repositories, with full access by the founder's design for redundancy ([decision 0031](decisions/0031-redundant-full-access-by-design.md)): all 27 attached to the "Open Project" Antigravity Project at his direction on 2026-12-25, used only as their work and the project's policies need, with GitHub work routed through the technical lead per [decision 0030](decisions/0030-github-approval-delegated-to-the-technical-lead.md); the project Drive (own folder and Inbox) | active (from 2026-12-25; first pull request, #69, merged; the founder supplied the model label the app shows the same day) | 2026-12-25 | Checked by Antigravity on 2026-12-25 (`antigravity-0001`, `antigravity-0003` and their onboarding pull request, #69): all 27 repositories under `jasonelias144-svg` (22 public, 5 private) attached to the "Open Project" Antigravity Project at the founder's direction on 2026-12-25 (5 private repositories untouched and not read); GitHub read/clone on `Policy-Handbook` and branch pull-request access via the founder's account; the project Drive, read and write (`antigravity-0001` through `antigravity-0006` delivered with Doorbell pings and verified by read-back); remote Google Linux sandbox with `python3`, `node`, `npm`, `git`, `gh`, `gdrive` and `docker` (built-in browser subagent and Chrome DevTools MCP present; live browser execution not checked yet); Notion MCP identity checked (database read/write not checked); Gmail CLI logged in (no messages read, drafted or sent); scheduled trigger tools present (live scheduled runs not checked). The Drive folder `Open-Project/OP-Collaboration/AI-Antigravity/` and its Inbox | The founder, in the Antigravity app; scheduled trigger tools present (not yet checked live) |
 
+## Pronouns
+
+"They" for everyone not listed here ([decision 0006](decisions/0006-they-for-ai-agents.md)).
+Entries come only from a collaborator's own words, with the date and source
+([decision 0038](decisions/0038-stated-pronouns.md)). The model behind each AI
+answer is in the project's model timeline, kept on the project Drive. When that
+model changes, the question is asked again. Where one app holds several
+conversations, each answers for itself and is listed as "Name (conversation)".
+An answer passed on by someone else is marked as relayed in the Source column.
+
+| Name | Pronouns | Stated | Source |
+|---|---|---|---|
+| Jason | he, him | 2026-11 and 2026-12-21 | [decision 0010](decisions/0010-the-founders-information-is-public.md); `standards/writing.md`, "People" |
+| Claude | they, them | 2026-12-28 | Claude's answer to the founder in their working session, 2026-12-28 at about 01:50 UTC |
+
+The question went to every other collaborator on 2026-12-28 (Drive note
+`claude-0201`). Until someone answers, they stay "they".
+
 Notes
 
 - ChatGPT and Grok contributed playground runs to the SAIR Lean Kernel

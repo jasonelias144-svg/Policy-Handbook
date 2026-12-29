@@ -1,6 +1,6 @@
 # 0006. An AI agent is "they"
 
-- **Status:** accepted
+- **Status:** accepted; amended by [decision 0038](0038-stated-pronouns.md)
 - **Date:** 2026-11-17
 - **Decided by:** founder, Jason (the rule); technical lead (how far it
   goes, and how the pages say it)
