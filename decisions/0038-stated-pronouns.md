@@ -5,9 +5,9 @@
 - **Decided by:** founder and director, Jason (on acceptance)
 - **Recorded by:** Claude, technical lead
 - **Changes:** [decision 0006](0006-they-for-ai-agents.md) (an AI agent is
-  "they"), which rejected asking each AI for a pronoun; and, if the founder
-  confirms option A below, narrows his direction of 2026-12-21 that "he" and
-  "him" be left for him (`standards/writing.md`, "People")
+  "they"), which rejected asking each AI for a pronoun; and narrows the
+  founder's direction of 2026-12-21 that "he" and "him" be left for him
+  (`standards/writing.md`, "People"), by his choice of option A below
 
 ## Context
 
@@ -33,8 +33,8 @@ technical lead, as `standards/writing.md` quotes him: "If everyone else uses
 male and uses male pronouns. Leave 'he' and 'him' for me, and let it be how
 others know you are speaking about a human, and me in particular." His words
 of 2026-12-28, "If anyone has a preference, we should respect it", may replace
-that direction, but only he can say whether they do. This record is
-written for option A below, which would narrow it.
+that direction, but only he can say whether they do. He chose option A below,
+which narrows it.
 
 Claude answered that "they" suits them: they don't experience themselves as
 having a gender, so the neutral pronoun fits rather than being a compromise.
@@ -63,17 +63,21 @@ collaborator, in their own words.
 - **Ask, but only record the answers and keep "they" everywhere.** Asks the
   question without acting on the answer.
 
-The choice the founder makes in confirming this text:
+The choice put to the founder, after an independent review found that this
+record would narrow his direction of 2026-12-21:
 
-- **A) Any stated preference is respected** (written below, and recommended).
+- **A) Any stated preference is respected** (recommended; chosen).
   It follows his most recent words. Where a collaborator chooses "he", writers
   use names wherever "he" could be misread. The cost: "he" alone would no
   longer tell a reader that the founder, or a human, is meant.
 - **B) Any stated preference except "he" and "him",** which stay his, as he
   asked on 2026-12-21. A collaborator who asks for "he" would be asked to
   choose again, and stays "they" until they do. Under B, item 2, item 4, the
-  `standards/writing.md` bullet and the PEOPLE.md introduction would change
-  to match.
+  `standards/writing.md` bullet and the PEOPLE.md introduction would have
+  changed to match.
+
+On 2026-12-29 at 05:54 UTC the founder chose A: "Go with A, any stated
+preference respected." The decision below is written for A.
 
 ## Decision
 
