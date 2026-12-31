@@ -82,49 +82,52 @@ of Glion and MycoNet (2026-12-31: Glion #10, MycoNet #5), and are recorded in
 7. **A composed model, X[Y], is a composite architecture, and its card gives
    two labels,** because a one-way composite can show a new ability and a
    coupled one can fail to:
-   - **Wiring:** one-way until a channel that carries influence back to the
-     inner model is found and named, whether by the feedback check below, by
-     a replay-test failure traced to the shell (such as a write into the inner
-     model's state), or in the shell's code; then coupled, which here always
-     means influence running both ways. Other fields call
-     one-way influence coupling too, so a card that says "coupled" says what
-     it means.
+   - **Wiring:** one-way until a channel back is found and named: something
+     the shell passes to, or writes into, the inner model that depends on
+     the inner model's earlier answers. Then coupled, which here always means
+     influence running both ways. Other fields call one-way influence
+     coupling too, so a card that says "coupled" says what it means.
    - **Ability:** "no new ability measured" until a measurement planned in
      advance, on held-out tasks, shows an ability neither part has alone;
      then the ability, with its evidence.
 
-   For Glion[MycoNet] the founder chose the wording "a one-way composite
+   For Glion[MycoNet] the founder approved the wording "a one-way composite
    architecture, not yet a coupled one"
    ([decision 0042](../decisions/0042-model-releases-on-hugging-face.md)). A
    composite is called a new architecture of its own only when it is coupled
-   and shows a measured new ability: the technical lead's proposal, open for
-   the founder in STATUS. Two checks look for a channel back:
+   and meets the further conditions in Glion's composition note, a measured
+   new ability among them: the technical lead's proposal, open for the
+   founder in STATUS. Two checks look for a channel back:
    - **The feedback check:** run the shell twice over the same inputs, once
      with the inner model's own answers and once with changed ones. The
      changes reach every part of an answer the shell reads, refusals
      included, across its range (confidence at both extremes, for example).
-     If what the shell passes the inner model differs, influence runs back:
-     name the channel. If it is the same, no feedback was found under those
+     If what the shell passes the inner model differs, that is a channel
+     back: name it. If it is the same, no feedback was found under those
      changes. Read that together with the shell's code, since a fixed set of
-     changes can miss a loop.
+     changes can miss a loop, and a write into the inner model's state
+     doesn't pass through the interface at all.
    - **The replay test:** a separate copy of the inner model, fed the prompts
      and contexts the composite itself received, for the calls the shell
      forwards, gives the same answers as the inner model inside. It matches
      whenever the inner model is reached only through its interface and gets
-     its inputs unchanged. A failure traced to the shell, such as a write
-     into the inner model's state, which the feedback check can't see, is a
-     channel back. A pass does not show one-way wiring, since a loop that
-     closes through the shell's gate alone passes it. A recording taken from
-     inside always matches, and shows nothing.
+     its inputs unchanged. A failure is a channel back only when it is traced
+     to something that depends on the inner model's earlier answers, such as
+     a write into its state scaled by them. A fixed change to its inputs,
+     such as a prompt template, fails the replay test but stays one-way, and
+     the card says what the shell changes. A pass does not show one-way
+     wiring, since a loop that closes through the shell's gate alone passes
+     it. A recording taken from inside always matches, and shows nothing.
 
    Each check has a negative control that it must catch. Glion[MycoNet] is the
-   first example. Glion's `docs/GLION_MYCONET_COMPOSITION.md` sets out what a
-   composite must show to be called a new architecture of its own (a named
-   channel back, the measurement planned in advance with each channel cut and
-   each side replaced by a stub, a stable loop) and the terms other fields
-   use; those conditions apply to every composite. An ability
-   that needs training can be shown by a recorded, reproducible run as well
-   as by a test CI runs.
+   first example. Glion's `docs/GLION_MYCONET_COMPOSITION.md` sets out the
+   conditions for a new architecture of its own in full (a channel back; the
+   inner model's answers changing the shell's decisions; a shell that
+   depends on what is inside it; a measured new ability, planned in advance,
+   with each channel cut and each side replaced by a stub; training as one
+   unit; a stable loop) and the terms other fields use. They apply to every
+   composite. An ability that needs training can be shown by a recorded,
+   reproducible run as well as by a test CI runs.
 8. **The licence is CC0-1.0,** as in the source repositories, and the card
    credits who designed and built the model.
 

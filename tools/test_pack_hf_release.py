@@ -121,19 +121,33 @@ class Pack(TestCase):
             damage_then_check.__name__ = f"damage at {offset}"
             return damage_then_check
 
-        def swap_manifest_then_check(zpath, folder, manifest, files):
+        def directory(field, value):
+            # Set a field of the first central-directory entry: the method
+            # (offset 10) or the flags (offset 8), which zipfile refuses with
+            # NotImplementedError or RuntimeError rather than BadZipFile.
+            def change_then_check(zpath, *rest):
+                data = bytearray(zpath.read_bytes())
+                at = data.find(b"PK\x01\x02") + field
+                data[at:at + 2] = value.to_bytes(2, "little")
+                zpath.write_bytes(bytes(data))
+                return real(zpath, *rest)
+            change_then_check.__name__ = f"directory field {field} = {value}"
+            return change_then_check
+
+        def swap_manifest_then_check(zpath, *rest):
             with zipfile.ZipFile(zpath) as z:
                 members = {n: z.read(n) for n in z.namelist()}
             members["HF_RELEASE.json"] = members["HF_RELEASE.json"].replace(b'"M"', b'"X"')
             with zipfile.ZipFile(zpath, "w") as z:
                 for n, d in sorted(members.items()):
                     z.writestr(n, d)
-            return real(zpath, folder, manifest, files)
+            return real(zpath, *rest)
 
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
             build(t / "M", {"README.md": b"# card\n" * 40, "a.py": b"x = 1\n" * 40})
-            for broken in (damage_at(40), damage_at(60), damage_at(200), swap_manifest_then_check):
+            for broken in (damage_at(40), damage_at(60), damage_at(200), directory(10, 99),
+                           directory(8, 0x01), directory(8, 0x20), swap_manifest_then_check):
                 pack.read_back = broken
                 try:
                     self.assertEqual(pack.main(["pack", str(t / "deep" / "out"), f"M:v1:{t / 'M'}"]), 1)
@@ -142,32 +156,78 @@ class Pack(TestCase):
                 self.assertFalse((t / "deep").exists(), broken.__name__)
 
     def test_failed_read_back_removes_what_was_written(self):
+        real = pack.read_back
+
+        def fail(*args):
+            real(*args)
+            raise pack.PackError("read-back failed")
+
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
             build(t / "M", {"README.md": b"# card\n", "a.py": b"x\n"})
-            real = pack.sha
-            calls = []
-
-            def wrong_after_writing(data):
-                calls.append(1)
-                return "0" * 64 if len(calls) > 4 else real(data)
-
-            pack.sha = wrong_after_writing
+            (t / "keep" / "M").mkdir(parents=True)
+            pack.read_back = fail
             try:
-                with self.assertRaisesRegex(pack.PackError, "differs from the manifest"):
+                for out in (t / "out", t / "keep", t / "x1" / ".." / "dd" / "out"):
+                    with self.assertRaisesRegex(pack.PackError, "read-back failed"):
+                        pack.pack(out, "M", "v1", t / "M")
+            finally:
+                pack.read_back = real
+            self.assertFalse((t / "out").exists())
+            self.assertEqual(list((t / "keep" / "M").iterdir()), [])
+            self.assertFalse((t / "x1").exists() or (t / "dd").exists())
+
+    def test_an_interrupt_is_cleaned_up_and_passed_on(self):
+        real = pack.read_back
+
+        def interrupt(*args):
+            raise KeyboardInterrupt
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            pack.read_back = interrupt
+            try:
+                with self.assertRaises(KeyboardInterrupt):
                     pack.pack(t / "out", "M", "v1", t / "M")
             finally:
-                pack.sha = real
-            self.assertFalse((t / "out" / "M").exists())
-            (t / "keep" / "M").mkdir(parents=True)
-            pack.sha = wrong_after_writing
-            calls.clear()
+                pack.read_back = real
+            self.assertFalse((t / "out").exists())
+
+    def test_copies_come_from_the_zipped_bytes(self):
+        real = pack.read_back
+
+        def edit_card_then_check(zpath, dest, *rest):
+            (folder / "README.md").write_bytes(b"# a different card\n")
+            return real(zpath, dest, *rest)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            folder = t / "M"
+            build(folder, {"README.md": b"# card\n"})
+            pack.read_back = edit_card_then_check
             try:
-                with self.assertRaises(pack.PackError):
-                    pack.pack(t / "keep", "M", "v1", t / "M")
+                zpath, _, _ = pack.pack(t / "out", "M", "v1", folder)
             finally:
-                pack.sha = real
-            self.assertEqual(list((t / "keep" / "M").iterdir()), [])
+                pack.read_back = real
+            with zipfile.ZipFile(zpath) as z:
+                self.assertEqual(z.read("README.md"), b"# card\n")
+            self.assertEqual((t / "out" / "M" / "README.md").read_bytes(), b"# card\n")
+            self.assertEqual(sorted(p.name for p in (t / "out" / "M").iterdir()),
+                             ["HF_RELEASE.json", "M-v1-c0ffee1.zip", "README.md", "SHA256SUMS.txt"])
+
+    def test_more_paths_refused_before_writing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "U", {"README.md": b"# card\n", "\udcff.py": b"x\n"}, name="U")
+            with self.assertRaisesRegex(pack.PackError, "not a valid UTF-8 path"):
+                pack.pack(t / "out", "U", "v1", t / "U")
+            self.assertFalse((t / "out").exists())
+            build(t / "M", {"README.md": b"# card\n"})
+            (t / "file").mkdir()
+            (t / "file" / "M").write_bytes(b"not a folder")
+            with self.assertRaisesRegex(pack.PackError, "is a file, not a folder"):
+                pack.pack(t / "file", "M", "v1", t / "M")
 
 
 if __name__ == "__main__":

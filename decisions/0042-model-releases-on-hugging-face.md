@@ -63,12 +63,13 @@ what the model's repository holds, what a card says, how a package is built,
 checked, staged on the Drive, posted, verified, recorded and taken down. Each
 post, and the account it goes to, stays the founder's decision. A composed
 model is a composite architecture, and its card gives two labels: its wiring
-(one-way until a channel back to the inner model is found and named, by a
-feedback check, a replay test or the shell's code, then coupled, meaning
-both ways) and its ability ("no new ability measured" until
-a planned measurement shows one). It is called a new architecture of its own
-only when it is coupled and shows a measured new ability, a criterion open
-for the founder. `tools/pack_hf_release.py` stages a built folder on the
+(one-way until a channel back is found and named, something the shell passes
+to, or writes into, the inner model that depends on the inner model's
+earlier answers; then coupled, meaning both ways) and its ability ("no new
+ability measured" until a planned measurement shows one). It is called a new
+architecture of its own only when it is coupled and meets the further
+conditions in Glion's composition note, a measured new ability among them, a
+criterion open for the founder. `tools/pack_hf_release.py` stages a built folder on the
 Drive.
 
 ## Consequences

@@ -12,7 +12,8 @@ OUT/NAME/, which must be empty or missing, with:
 - NAME-VERSION-COMMIT.zip: the folder's files at the top of the zip, sorted,
   with one fixed date, so the same folder gives the same zip (with the same
   Python and zlib);
-- README.md and HF_RELEASE.json, copied from the folder, to read on the Drive;
+- README.md and HF_RELEASE.json, from the same bytes as the zip, to read on
+  the Drive;
 - SHA256SUMS.txt: the zip's own SHA-256.
 
 It checks every release before writing any, and stops, writing nothing,
@@ -21,14 +22,19 @@ manifest itself), each a regular file with the listed size and hash, the
 manifest lists README.md, its commit is a hexadecimal commit id (7 to 40
 characters), and its name is NAME. It refuses symbolic links, empty folders
 and anything that is not a regular file, and an OUT/NAME/ that already holds
-files. After writing each release, it reads the zip back and checks every
-file in it, the manifest included, against the folder. If writing or that
-check fails, for any reason, including a damaged zip, it removes what it
-wrote for that release (and any folders it made for it) and stops with exit
-code 1.
+files, or a path that is not valid UTF-8. It reads each file once and builds
+the zip and both copies from those bytes, checked again against the
+manifest. The zip is written under a temporary name; it reads it back, checks
+every member against those bytes, checks the copies and the checksum, and
+only then gives the zip its name. If anything fails while writing a release,
+for any reason, it removes what it wrote for that release (and any folders
+it made for it) and stops with exit code 1; an interrupt is cleaned up the
+same way and then passed on. Releases already written by the same run are
+kept.
 """
 import hashlib
 import json
+import os
 import re
 import sys
 import zipfile
@@ -69,6 +75,11 @@ def check_folder(folder, name):
                 raise PackError(f"{folder}: {path.relative_to(folder)} is an empty folder")
         elif not path.is_file():
             raise PackError(f"{folder}: {path.relative_to(folder)} is not a regular file")
+    for path in listed:
+        try:
+            path.encode("utf-8")
+        except UnicodeEncodeError:
+            raise PackError(f"{folder}: {path!r} is not a valid UTF-8 path")
     if manifest.get("name") != name:
         raise PackError(f"{folder}: manifest names {manifest.get('name')!r}, not {name!r}")
     files = sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file())
@@ -78,12 +89,21 @@ def check_folder(folder, name):
         missing = sorted(set(expected) - set(files))
         raise PackError(f"{folder}: files differ from the manifest (extra {extra}, missing {missing})")
     for path, entry in listed.items():
-        data = (folder / path).read_bytes()
-        if len(data) != entry["bytes"] or sha(data) != entry["sha256"]:
-            raise PackError(f"{folder}: {path} does not match the manifest")
+        matches(folder, path, entry)
     if not isinstance(commit, str) or not COMMIT.fullmatch(commit):
         raise PackError(f"{folder}: the manifest's commit is not a commit id")
     return manifest, files
+
+
+def matches(folder, path, entry):
+    """Read one listed file and return its bytes if they match the manifest."""
+    try:
+        data = (folder / path).read_bytes()
+    except OSError as e:
+        raise PackError(f"{folder}: {path} can't be read ({e.strerror or e})")
+    if len(data) != entry["bytes"] or sha(data) != entry["sha256"]:
+        raise PackError(f"{folder}: {path} does not match the manifest")
+    return data
 
 
 def check(out, name, version, folder):
@@ -92,8 +112,10 @@ def check(out, name, version, folder):
         if not WORD.fullmatch(word):
             raise PackError(f"not a plain name or version: {word!r}")
     manifest, files = check_folder(Path(folder), name)
-    dest = Path(out) / name
-    if dest.exists() and (not dest.is_dir() or any(dest.iterdir())):
+    dest = Path(os.path.abspath(Path(out) / name))
+    if dest.exists() and not dest.is_dir():
+        raise PackError(f"{dest} is a file, not a folder")
+    if dest.is_dir() and any(dest.iterdir()):
         raise PackError(f"{dest} already holds files; pack into an empty folder")
     return manifest, files, dest
 
@@ -109,45 +131,68 @@ def pack(out, name, version, folder):
     try:
         dest.mkdir(parents=True, exist_ok=True)
         return write(dest, name, version, folder, manifest, files)
-    except (PackError, OSError, zipfile.BadZipFile, zlib.error) as e:
+    except BaseException as e:
+        clean(dest, made)
+        if isinstance(e, PackError) or not isinstance(e, Exception):
+            raise
+        raise PackError(f"{dest}: {type(e).__name__}: {e}; nothing kept") from e
+
+
+def clean(dest, made):
+    """Remove what was written into dest, and the folders pack() made."""
+    try:
         if dest.is_dir():
             for child in dest.iterdir():
                 child.unlink()
         for path in made:
             if path.is_dir():
                 path.rmdir()
-        if isinstance(e, PackError):
-            raise
-        raise PackError(f"{dest}: {type(e).__name__}: {e}; nothing kept") from e
+    except OSError as e:
+        print(f"pack_hf_release: could not clean up {dest}: {e}", file=sys.stderr)
 
 
 def write(dest, name, version, folder, manifest, files):
+    entries = {e["path"]: e for e in manifest["files"]}
+    data = {rel: matches(folder, rel, entries[rel]) if rel in entries else (folder / rel).read_bytes()
+            for rel in files}
+    try:
+        same = json.loads(data["HF_RELEASE.json"].decode("utf-8")) == manifest
+    except ValueError:
+        same = False
+    if not same:
+        raise PackError(f"{folder}: HF_RELEASE.json changed while packing")
     zname = f"{name}-{version}-{manifest['commit'][:7]}.zip"
-    with zipfile.ZipFile(dest / zname, "w", zipfile.ZIP_DEFLATED) as z:
+    partial = dest / (zname + ".partial")
+    with zipfile.ZipFile(partial, "w", zipfile.ZIP_DEFLATED) as z:
         for rel in files:
             info = zipfile.ZipInfo(rel, date_time=DATE)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
-            z.writestr(info, (folder / rel).read_bytes())
+            z.writestr(info, data[rel])
     for copied in ("README.md", "HF_RELEASE.json"):
-        (dest / copied).write_bytes((folder / copied).read_bytes())
-    zsha = sha((dest / zname).read_bytes())
+        (dest / copied).write_bytes(data[copied])
+    zsha = sha(partial.read_bytes())
     (dest / "SHA256SUMS.txt").write_text(f"{zsha}  {zname}\n", encoding="utf-8")
-    read_back(dest / zname, folder, manifest, files)
+    read_back(partial, dest, data, zsha)
+    partial.rename(dest / zname)
+    if sha((dest / zname).read_bytes()) != zsha:
+        raise PackError(f"{zname}: changed after it was checked")
     return dest / zname, zsha, len(files)
 
 
-def read_back(zpath, folder, manifest, files):
-    """Open the written zip and check every file in it against the folder."""
-    listed = {e["path"]: e["sha256"] for e in manifest["files"]}
+def read_back(zpath, dest, data, zsha):
+    """Open the written zip and check every member, the copies and the checksum."""
     with zipfile.ZipFile(zpath) as z:
-        if sorted(z.namelist()) != files:
+        if sorted(z.namelist()) != sorted(data):
             raise PackError(f"{zpath.name}: the zip's file list differs from the folder")
-        for path, digest in listed.items():
-            if sha(z.read(path)) != digest:
-                raise PackError(f"{zpath.name}: {path} differs from the manifest")
-        if z.read("HF_RELEASE.json") != (folder / "HF_RELEASE.json").read_bytes():
-            raise PackError(f"{zpath.name}: HF_RELEASE.json differs from the folder's")
+        for rel, expected in data.items():
+            if z.read(rel) != expected:
+                raise PackError(f"{zpath.name}: {rel} differs from the folder")
+    for copied in ("README.md", "HF_RELEASE.json"):
+        if (dest / copied).read_bytes() != data[copied]:
+            raise PackError(f"{dest / copied}: differs from the zip")
+    if sha(zpath.read_bytes()) != zsha:
+        raise PackError(f"{zpath.name}: differs from its checksum")
 
 
 def main(argv):
