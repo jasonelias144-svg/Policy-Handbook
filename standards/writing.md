@@ -57,7 +57,7 @@ linked from the README.
 - Name things exactly: file paths, commands, pull request numbers, commit SHAs.
 - Dates as `YYYY-MM-DD`; times in UTC unless a local time is stated. The
   founder works in Pacific Time, and the commits GitHub makes under his
-  account carry a Pacific offset, −07:00 or −08:00
+  account carry a Pacific offset, `-07:00` or `-08:00`
   ([decision 0040](../decisions/0040-time-zones-in-the-records.md)).
 
 ## People
