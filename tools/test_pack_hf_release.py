@@ -107,6 +107,40 @@ class Pack(TestCase):
             self.assertEqual(pack.main(["pack", str(t / "out"), good]), 0)
             self.assertEqual(len(list((t / "out" / "M").iterdir())), 4)
 
+    def test_damaged_zip_is_refused_and_removed(self):
+        real = pack.read_back
+
+        def damage_at(offset):
+            # 40: a member's name in its header; 60: its compressed bytes
+            # (zlib fails); 200: later bytes (the CRC check fails).
+            def damage_then_check(zpath, *rest):
+                data = bytearray(zpath.read_bytes())
+                data[offset] ^= 0xFF
+                zpath.write_bytes(bytes(data))
+                return real(zpath, *rest)
+            damage_then_check.__name__ = f"damage at {offset}"
+            return damage_then_check
+
+        def swap_manifest_then_check(zpath, folder, manifest, files):
+            with zipfile.ZipFile(zpath) as z:
+                members = {n: z.read(n) for n in z.namelist()}
+            members["HF_RELEASE.json"] = members["HF_RELEASE.json"].replace(b'"M"', b'"X"')
+            with zipfile.ZipFile(zpath, "w") as z:
+                for n, d in sorted(members.items()):
+                    z.writestr(n, d)
+            return real(zpath, folder, manifest, files)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n" * 40, "a.py": b"x = 1\n" * 40})
+            for broken in (damage_at(40), damage_at(60), damage_at(200), swap_manifest_then_check):
+                pack.read_back = broken
+                try:
+                    self.assertEqual(pack.main(["pack", str(t / "deep" / "out"), f"M:v1:{t / 'M'}"]), 1)
+                finally:
+                    pack.read_back = real
+                self.assertFalse((t / "deep").exists(), broken.__name__)
+
     def test_failed_read_back_removes_what_was_written(self):
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)

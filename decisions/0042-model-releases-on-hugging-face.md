@@ -30,7 +30,8 @@ wording in its body, and its closing question left out "architecture"
 ("Should I change the wording to 'a one-way composite, not yet a coupled
 one'?"). The founder answered: "Yes, use the one-way composite wording".
 The cards use the wording the body named, which keeps the word
-"architecture" that he cares about; that reading is open for him in STATUS.
+"architecture" that he cares about; STATUS asks him to say if he meant the
+shorter wording.
 
 A survey of other fields' terms the same day found that "coupled" needs a
 definition, since one-way coupling is still coupling in cybernetics and
@@ -62,8 +63,9 @@ what the model's repository holds, what a card says, how a package is built,
 checked, staged on the Drive, posted, verified, recorded and taken down. Each
 post, and the account it goes to, stays the founder's decision. A composed
 model is a composite architecture, and its card gives two labels: its wiring
-(one-way until a feedback check fails and the channel back is named, then
-coupled, meaning both ways) and its ability ("no new ability measured" until
+(one-way until a channel back to the inner model is found and named, by a
+feedback check, a replay test or the shell's code, then coupled, meaning
+both ways) and its ability ("no new ability measured" until
 a planned measurement shows one). It is called a new architecture of its own
 only when it is coupled and shows a measured new ability, a criterion open
 for the founder. `tools/pack_hf_release.py` stages a built folder on the

@@ -22,14 +22,17 @@ manifest lists README.md, its commit is a hexadecimal commit id (7 to 40
 characters), and its name is NAME. It refuses symbolic links, empty folders
 and anything that is not a regular file, and an OUT/NAME/ that already holds
 files. After writing each release, it reads the zip back and checks every
-file against the manifest again; if that fails, it removes what it wrote for
-that release and stops.
+file in it, the manifest included, against the folder. If writing or that
+check fails, for any reason, including a damaged zip, it removes what it
+wrote for that release (and any folders it made for it) and stops with exit
+code 1.
 """
 import hashlib
 import json
 import re
 import sys
 import zipfile
+import zlib
 from pathlib import Path
 
 DATE = (2026, 12, 31, 0, 0, 0)
@@ -98,16 +101,24 @@ def check(out, name, version, folder):
 def pack(out, name, version, folder):
     folder = Path(folder)
     manifest, files, dest = check(out, name, version, folder)
-    made = not dest.exists()
-    dest.mkdir(parents=True, exist_ok=True)
+    made = []
+    for parent in [dest, *dest.parents]:
+        if parent.exists():
+            break
+        made.append(parent)
     try:
+        dest.mkdir(parents=True, exist_ok=True)
         return write(dest, name, version, folder, manifest, files)
-    except PackError:
-        for child in dest.iterdir():
-            child.unlink()
-        if made:
-            dest.rmdir()
-        raise
+    except (PackError, OSError, zipfile.BadZipFile, zlib.error) as e:
+        if dest.is_dir():
+            for child in dest.iterdir():
+                child.unlink()
+        for path in made:
+            if path.is_dir():
+                path.rmdir()
+        if isinstance(e, PackError):
+            raise
+        raise PackError(f"{dest}: {type(e).__name__}: {e}; nothing kept") from e
 
 
 def write(dest, name, version, folder, manifest, files):
@@ -122,14 +133,21 @@ def write(dest, name, version, folder, manifest, files):
         (dest / copied).write_bytes((folder / copied).read_bytes())
     zsha = sha((dest / zname).read_bytes())
     (dest / "SHA256SUMS.txt").write_text(f"{zsha}  {zname}\n", encoding="utf-8")
+    read_back(dest / zname, folder, manifest, files)
+    return dest / zname, zsha, len(files)
+
+
+def read_back(zpath, folder, manifest, files):
+    """Open the written zip and check every file in it against the folder."""
     listed = {e["path"]: e["sha256"] for e in manifest["files"]}
-    with zipfile.ZipFile(dest / zname) as z:
+    with zipfile.ZipFile(zpath) as z:
         if sorted(z.namelist()) != files:
-            raise PackError(f"{zname}: the zip's file list differs from the folder")
+            raise PackError(f"{zpath.name}: the zip's file list differs from the folder")
         for path, digest in listed.items():
             if sha(z.read(path)) != digest:
-                raise PackError(f"{zname}: {path} differs from the manifest")
-    return dest / zname, zsha, len(files)
+                raise PackError(f"{zpath.name}: {path} differs from the manifest")
+        if z.read("HF_RELEASE.json") != (folder / "HF_RELEASE.json").read_bytes():
+            raise PackError(f"{zpath.name}: HF_RELEASE.json differs from the folder's")
 
 
 def main(argv):
