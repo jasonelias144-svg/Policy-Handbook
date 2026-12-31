@@ -77,9 +77,11 @@ linked from the README.
   [PEOPLE.md, "Pronouns"](../PEOPLE.md#pronouns); what of a
   person's is public is in [P8, "People's data"](../protocols/P8-access.md#peoples-data);
   and for the founder, his pronouns and what of his is public rest on
-  [decision 0010](../decisions/0010-the-founders-information-is-public.md) and,
-  for his time zone,
-  [decision 0040](../decisions/0040-time-zones-in-the-records.md).
+  [decision 0010](../decisions/0010-the-founders-information-is-public.md);
+  for his time zone, on
+  [decision 0040](../decisions/0040-time-zones-in-the-records.md); and for his
+  age, his date of birth and the years he went to school, on
+  [decision 0041](../decisions/0041-anonymity-is-not-privacy.md).
   Check there, not in your own notes ([L-0015](../LESSONS.md)).
 - Name AI contributors by product ("ChatGPT", "Claude", "Grok"), and say when
   something was written by an AI.
