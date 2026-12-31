@@ -152,7 +152,10 @@ of Glion and MycoNet (2026-12-31: Glion #10, MycoNet #5), and are recorded in
     takes that repository's version, and its card names the commit of each
     inner model it was tested with; a coupled version gets a new version or
     name of its own. When a package is rebuilt, the contents of its
-    `Ready/<Name>/` folder are replaced, not added to.
+    `Ready/<Name>/` folder are replaced, not added to. A run that was
+    stopped can leave a hidden `.<Name>.partial-…` folder in `Ready/`: it is
+    not a release, the next run names it, and it can be deleted once no
+    other run is going.
 12. **Each post is the founder's decision,** package by package, because a
     file posted to a public Hugging Face repository stays in that
     repository's history even if it is later removed. Making something

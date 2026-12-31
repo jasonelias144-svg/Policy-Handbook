@@ -513,11 +513,20 @@ class Pack(TestCase):
 
     def run_child(self, mode, t, files=None):
         """Run the packer's main() in a child Python, with one hook set by mode,
-        so that a signal the packer fails to catch can't end the test run."""
+        so that the signal it sends itself can't end the test run."""
         return subprocess.run(self.child_args(mode, t, files), capture_output=True, text=True, timeout=60)
 
     def private_folders(self, out):
         return sorted(out.glob(".M.partial-*")) if out.is_dir() else []
+
+    def new_folder_mode(self, parent):
+        """The mode, setgid bit included, that a new folder gets in parent."""
+        fresh = parent / "fresh-folder-for-its-mode"
+        fresh.mkdir()
+        try:
+            return fresh.stat().st_mode & 0o7777
+        finally:
+            fresh.rmdir()
 
     def test_a_killed_run_leaves_no_release(self):
         if os.name != "posix":
@@ -529,10 +538,10 @@ class Pack(TestCase):
                 out = t / "deep" / "out"
                 self.assertEqual(r.returncode, -getattr(signal, name), (name, r.stderr))
                 self.assertFalse((out / "M").exists(), name)
-                # What is left is the private folder, which only its owner can open.
+                # What is left is the private folder, made as a new folder there would be.
                 left = self.private_folders(out)
                 self.assertEqual(len(left), 1, name)
-                self.assertEqual(left[0].stat().st_mode & 0o777, 0o700, name)
+                self.assertEqual(left[0].stat().st_mode & 0o7777, self.new_folder_mode(out), name)
                 self.assertEqual(sorted(p.name for p in left[0].iterdir()),
                                  ["HF_RELEASE.json", "M-v1-c0ffee1.zip", "README.md", "SHA256SUMS.txt"], name)
                 # The next run says it is there, leaves it, and writes the release.
@@ -624,17 +633,21 @@ class Pack(TestCase):
             self.assertEqual((t / "out" / "M" / "README.md").read_bytes(), b"not the packer's card")
             self.assertEqual(self.private_folders(t / "out"), [])
 
-    def test_an_empty_destination_is_replaced_and_gets_the_usual_mode(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            t = Path(tmp)
-            build(t / "M", {"README.md": b"# card\n"})
-            (t / "out" / "M").mkdir(parents=True)
-            (t / "fresh").mkdir()
-            usual = (t / "fresh").stat().st_mode & 0o777
-            zpath, _, _ = pack.pack(t / "out", "M", "v1", t / "M")
-            self.assertTrue(zpath.is_file())
-            self.assertEqual((t / "out" / "M").stat().st_mode & 0o777, usual)
-            self.assertEqual(self.private_folders(t / "out"), [])
+    def test_a_new_destination_gets_the_mode_a_new_folder_gets(self):
+        for umask in (0o022, 0o027, 0o077):
+            with tempfile.TemporaryDirectory() as tmp:
+                t = Path(tmp)
+                build(t / "M", {"README.md": b"# card\n"})
+                (t / "out").mkdir()
+                old = os.umask(umask)
+                try:
+                    usual = self.new_folder_mode(t / "out")
+                    zpath, _, _ = pack.pack(t / "out", "M", "v1", t / "M")
+                finally:
+                    os.umask(old)
+                self.assertTrue(zpath.is_file())
+                self.assertEqual((t / "out" / "M").stat().st_mode & 0o7777, usual, oct(umask))
+                self.assertEqual(self.private_folders(t / "out"), [])
 
     def test_cleanup_failures_are_reported(self):
         real_read_back, real_rmtree = pack.read_back, pack.shutil.rmtree
@@ -721,28 +734,34 @@ class Pack(TestCase):
     def test_a_cleanup_that_cannot_look_is_reported_not_a_traceback(self):
         real_read_back, real_exists = pack.read_back, Path.exists
 
-        def fail(*args):
-            real_read_back(*args)
-            raise OSError("disk gone")
-
         def exists(path, *args, **kwargs):
-            if path.name.startswith(".M.partial-"):
+            if cleaning and (path.name.startswith(".M.partial-") if target == "private" else path.name == "out"):
                 raise OSError(errno.EIO, "Input/output error", str(path))
             return real_exists(path, *args, **kwargs)
 
-        with tempfile.TemporaryDirectory() as tmp:
-            t = Path(tmp)
-            build(t / "M", {"README.md": b"# card\n"})
-            err = io.StringIO()
-            pack.read_back, Path.exists = fail, exists
-            try:
-                with contextlib.redirect_stderr(err):
-                    result = pack.main(["pack", str(t / "out"), f"M:v1:{t / 'M'}"])
-            finally:
-                pack.read_back, Path.exists = real_read_back, real_exists
-            self.assertEqual(result, 1)
-            self.assertIn("could not remove", err.getvalue())
-            self.assertIn("some files could not be removed", err.getvalue())
+        for target in ("private", "made"):  # the first look of each of the cleanup's two loops
+            cleaning = False
+            with tempfile.TemporaryDirectory() as tmp:
+                t = Path(tmp)
+                build(t / "M", {"README.md": b"# card\n"})
+                err = io.StringIO()
+
+                def failing_read_back(*args):
+                    nonlocal cleaning
+                    real_read_back(*args)
+                    cleaning = True
+                    raise OSError("disk gone")
+
+                pack.read_back, Path.exists = failing_read_back, exists
+                try:
+                    with contextlib.redirect_stderr(err):
+                        result = pack.main(["pack", str(t / "deep" / "out"), f"M:v1:{t / 'M'}"])
+                finally:
+                    pack.read_back, Path.exists = real_read_back, real_exists
+                self.assertEqual(result, 1, target)
+                self.assertIn("could not remove", err.getvalue(), target)
+                self.assertIn("Input/output error", err.getvalue(), target)
+                self.assertIn("some files could not be removed", err.getvalue(), target)
 
     def test_a_refused_mode_change_still_writes_the_release(self):
         real = pack.os.chmod
@@ -753,6 +772,9 @@ class Pack(TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
             build(t / "M", {"README.md": b"# card\n"})
+            (t / "out" / "M").mkdir(parents=True)
+            os.chmod(t / "out" / "M", 0o750)  # an empty destination: the only case with a mode to set
+            usual = self.new_folder_mode(t / "out")
             err = io.StringIO()
             pack.os.chmod = refuse
             try:
@@ -761,8 +783,8 @@ class Pack(TestCase):
             finally:
                 pack.os.chmod = real
             self.assertTrue((t / "out" / "M" / "M-v1-c0ffee1.zip").is_file())
-            self.assertIn("its mode can't be set", err.getvalue())
-            self.assertEqual((t / "out" / "M").stat().st_mode & 0o777, 0o700)
+            self.assertIn("can't be set", err.getvalue())
+            self.assertEqual((t / "out" / "M").stat().st_mode & 0o7777, usual)
 
     def test_the_release_keeps_the_mode_of_an_empty_destination(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -1035,13 +1057,166 @@ class Pack(TestCase):
                     pack.pack(t / "out", "M", "v1", t / "M")
                 self.assertFalse((t / "out").exists())
 
+    def test_cleanup_removes_nothing_through_an_out_swapped_for_a_link(self):
+        real = pack.read_back
+
+        def swap_out_then_fail(zpath, tmp, *rest):
+            (t / "out").rename(t / "out-moved")
+            (t / "victim" / tmp.name).mkdir(parents=True)  # what rmtree would reach through the link
+            (t / "victim" / tmp.name / "README.md").write_bytes(b"someone's own card")
+            (t / "out").symlink_to(t / "victim")
+            raise pack.PackError("read-back failed")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            (t / "out").mkdir()
+            err = io.StringIO()
+            pack.read_back = swap_out_then_fail
+            try:
+                with contextlib.redirect_stderr(err), self.assertRaisesRegex(pack.PackError, "read-back failed"):
+                    pack.pack(t / "out", "M", "v1", t / "M")
+            finally:
+                pack.read_back = real
+            left = [p for p in (t / "victim").iterdir()]
+            self.assertEqual(len(left), 1)
+            self.assertEqual((left[0] / "README.md").read_bytes(), b"someone's own card")
+            self.assertIn("is no longer the folder this run made", err.getvalue())
+
+    def test_an_interrupt_during_the_cleanup_of_a_failure_is_held_until_it_is_done(self):
+        real_read_back, real_rmtree = pack.read_back, pack.shutil.rmtree
+        calls = []
+
+        def fail(*args):
+            real_read_back(*args)
+            raise pack.PackError("read-back failed")
+
+        def interrupted_once(path, *args, **kwargs):
+            calls.append(path)
+            if len(calls) == 1:
+                raise KeyboardInterrupt  # as a Ctrl-C landing in a slow rmtree
+            return real_rmtree(path, *args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            err = io.StringIO()
+            pack.read_back, pack.shutil.rmtree = fail, interrupted_once
+            try:
+                with contextlib.redirect_stderr(err), self.assertRaises(KeyboardInterrupt):
+                    pack.main(["pack", str(t / "deep" / "out"), f"M:v1:{t / 'M'}"])
+            finally:
+                pack.read_back, pack.shutil.rmtree = real_read_back, real_rmtree
+            self.assertEqual(len(calls), 2)  # the step it stopped was tried again
+            self.assertFalse((t / "deep").exists())
+            self.assertIn("read-back failed", err.getvalue())  # the failure is still said
+            self.assertIn("interrupted", err.getvalue())
+
+    def test_a_second_interrupt_during_the_cleanup_stops_it(self):
+        real_read_back, real_rmtree = pack.read_back, pack.shutil.rmtree
+
+        def fail(*args):
+            real_read_back(*args)
+            raise pack.PackError("read-back failed")
+
+        def always_interrupted(path, *args, **kwargs):
+            raise KeyboardInterrupt
+
+        real_remove_made, later_steps = pack.remove_made, []
+
+        def remove_made(path):
+            later_steps.append(path)
+            return real_remove_made(path)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            pack.read_back, pack.shutil.rmtree, pack.remove_made = fail, always_interrupted, remove_made
+            try:
+                with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(KeyboardInterrupt):
+                    pack.pack(t / "out", "M", "v1", t / "M")
+            finally:
+                pack.read_back, pack.shutil.rmtree, pack.remove_made = real_read_back, real_rmtree, real_remove_made
+            self.assertEqual(later_steps, [])  # the cleanup stopped at the second interrupt
+            self.assertEqual(len(self.private_folders(t / "out")), 1)  # left, as after a SIGTERM
+            self.assertFalse((t / "out" / "M").exists())
+
+    def test_a_folder_someone_else_made_first_is_not_removed(self):
+        real_read_back, real_mkdir = pack.read_back, Path.mkdir
+
+        def fail(*args):
+            real_read_back(*args)
+            raise pack.PackError("read-back failed")
+
+        def made_by_someone_else_first(path, *args, **kwargs):
+            if path == t / "a":
+                real_mkdir(path)  # another process makes it just before this run does
+                raise FileExistsError(errno.EEXIST, "File exists", str(path))
+            return real_mkdir(path, *args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp).resolve()
+            build(t / "M", {"README.md": b"# card\n"})
+            pack.read_back, Path.mkdir = fail, made_by_someone_else_first
+            try:
+                with self.assertRaisesRegex(pack.PackError, "read-back failed"):
+                    pack.pack(t / "a", "M", "v1", t / "M")
+            finally:
+                pack.read_back, Path.mkdir = real_read_back, real_mkdir
+            self.assertTrue((t / "a").is_dir())  # empty, but not this run's to remove
+            self.assertEqual(list((t / "a").iterdir()), [])
+
+    def test_a_failed_rename_says_why(self):
+        real = pack.os.rename
+        cases = [(errno.ENOTEMPTY, "changed after it was checked"), (errno.EEXIST, "changed after it was checked"),
+                 (errno.EACCES, "can't be written"), (errno.EXDEV, "can't be written")]
+        for code, said in cases:
+            def refuse(*args, **kwargs):
+                raise OSError(code, os.strerror(code))
+
+            with tempfile.TemporaryDirectory() as tmp:
+                t = Path(tmp)
+                build(t / "M", {"README.md": b"# card\n"})
+                pack.os.rename = refuse
+                try:
+                    with self.assertRaisesRegex(pack.PackError, said):
+                        pack.pack(t / "out", "M", "v1", t / "M")
+                finally:
+                    pack.os.rename = real
+                self.assertFalse((t / "out").exists(), code)
+
+    def test_on_windows_an_empty_destination_is_made_again_if_the_rename_fails(self):
+        real_name, real_rename = pack.os.name, pack.os.rename
+
+        def refuse(*args, **kwargs):
+            raise PermissionError(errno.EACCES, "Access is denied")  # as when a scanner holds a file
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            tmp_folder, dest = t / "out" / ".M.partial-0123456789abcdef", t / "out" / "M"
+            tmp_folder.mkdir(parents=True)
+            (tmp_folder / "README.md").write_bytes(b"# card\n")
+            dest.mkdir()
+            os.chmod(dest, 0o750)
+            pack.os.rename = refuse
+            pack.os.name = "nt"  # only publish() reads it; the paths stay POSIX ones
+            try:
+                with self.assertRaisesRegex(pack.PackError, "can't be written"):
+                    pack.publish(tmp_folder, dest)
+            finally:
+                pack.os.name, pack.os.rename = real_name, real_rename
+            self.assertTrue(dest.is_dir())
+            self.assertEqual(list(dest.iterdir()), [])
+            self.assertEqual(dest.stat().st_mode & 0o7777, 0o750)
+            self.assertTrue((tmp_folder / "README.md").is_file())
+
     def test_a_destination_swapped_while_the_zip_is_built_is_refused(self):
         real = pack.matches
         calls = []
 
-        def swap_on_the_second_read(folder, path, entry):
+        def swap_on_the_fifth_read(folder, path, entry):
             calls.append(path)
-            if len(calls) == 5:  # main()'s check and pack()'s read two files each; this is the write's first read
+            if len(calls) == 5:  # main()'s check and pack()'s check read two files each; this is the write's first read
                 (t / "out" / "M").symlink_to(elsewhere)
             return real(folder, path, entry)
 
@@ -1050,11 +1225,14 @@ class Pack(TestCase):
             elsewhere = t / "elsewhere"
             elsewhere.mkdir()
             build(t / "M", {"README.md": b"# card\n", "a.py": b"x\n"})
-            pack.matches = swap_on_the_second_read
+            pack.matches = swap_on_the_fifth_read
+            err = io.StringIO()
             try:
-                self.assertEqual(pack.main(["pack", str(t / "out"), f"M:v1:{t / 'M'}"]), 1)
+                with contextlib.redirect_stderr(err):
+                    self.assertEqual(pack.main(["pack", str(t / "out"), f"M:v1:{t / 'M'}"]), 1)
             finally:
                 pack.matches = real
+            self.assertIn("changed after it was checked", err.getvalue())
             self.assertEqual(len(calls), 6)
             self.assertEqual(list(elsewhere.iterdir()), [])
             self.assertTrue((t / "out" / "M").is_symlink())
