@@ -107,10 +107,11 @@ of Glion and MycoNet (2026-12-31: Glion #10, MycoNet #5), and are recorded in
      changes can miss a loop.
    - **The replay test:** a separate copy of the inner model, fed the prompts
      and contexts the composite itself received, for the calls the shell
-     forwards, gives the same answers as the inner model inside. It matches whenever the inner model is reached only
-     through its interface and gets its inputs unchanged, so it checks that,
-     not the wiring: a loop that closes through the shell's gate alone passes
-     it. A recording taken from inside always matches, and shows nothing.
+     forwards, gives the same answers as the inner model inside. It matches
+     whenever the inner model is reached only through its interface and gets
+     its inputs unchanged, so it checks that, not the wiring: a loop that
+     closes through the shell's gate alone passes it. A recording taken from
+     inside always matches, and shows nothing.
 
    Each check has a negative control that it must catch. Glion[MycoNet] is the
    first example. Glion's `docs/GLION_MYCONET_COMPOSITION.md` sets out what a
