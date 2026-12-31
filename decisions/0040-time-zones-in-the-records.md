@@ -5,8 +5,9 @@
 - **Decided by:** founder and director, Jason
 - **Recorded by:** Claude, technical lead
 - **Changes:** [standards/writing.md](../standards/writing.md) (the line on
-  dates and times) and [P8](../protocols/P8-access.md#peoples-data) (the
-  founder's information)
+  dates and times, and "People"), [P8](../protocols/P8-access.md#peoples-data)
+  (the founder's information), and adds his time zone to
+  [decision 0010](0010-the-founders-information-is-public.md)'s list
 
 ## Context
 
@@ -76,7 +77,8 @@ while daylight saving time is in force.
 
 - Nothing is rewritten. A reader who sees `-07:00` or `-08:00` on a commit
   can read it as Pacific Time, by this record.
-- The writing standard points here from its line on dates and times.
+- The writing standard points here from its line on dates and times, and P8
+  ("People's data") from its line on the founder's information.
 - What else about the founder may appear in the records is for a separate
   decision, which he confirms.
 
