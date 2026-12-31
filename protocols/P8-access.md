@@ -41,9 +41,13 @@ connection strings, and connector URLs that carry a key.
 - The founder's own information (his name, email addresses, account names
   and pronouns) is public by his choice
   ([decision 0010](../decisions/0010-the-founders-information-is-public.md)),
-  and so are details that bear only on his anonymity, such as his age; his
-  current address and location stay private
-  ([decision 0041](../decisions/0041-anonymity-is-not-privacy.md)).
+  and so are his time zone
+  ([decision 0040](../decisions/0040-time-zones-in-the-records.md)) and the
+  details listed in
+  [decision 0041](../decisions/0041-anonymity-is-not-privacy.md): his age, his
+  date of birth where it is relevant, and the years he went to school. His
+  current address and location, and anything else he has not released, stay
+  private.
   Everyone else's follows the rules above.
 
 ## Identity

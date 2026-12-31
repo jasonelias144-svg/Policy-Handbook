@@ -1,23 +1,29 @@
 # 0041. Anonymity is not privacy
 
-- **Status:** proposed
+- **Status:** proposed (waits for the director's confirmation of the final
+  text)
 - **Date:** 2026-12-31 UTC (2026-12-30 Pacific)
 - **Decided by:** founder and director, Jason
 - **Recorded by:** Claude, technical lead
-- **Builds on:** [decision 0010](0010-the-founders-information-is-public.md)
-  (the founder's own information is public) and
-  [decision 0040](0040-time-zones-in-the-records.md) (his time zone)
-- **Changes:** [P8](../protocols/P8-access.md#peoples-data) (people's data), and
-  narrows "the founder's personal circumstances" in
-  [decision 0016](0016-public-by-default.md)'s first exception
+- **Builds on:** [decision 0040](0040-time-zones-in-the-records.md) (his time
+  zone)
+- **Changes:** adds to
+  [decision 0010](0010-the-founders-information-is-public.md)'s list of the
+  founder's information that may appear; narrows
+  [decision 0016](0016-public-by-default.md)'s first exception (personal data,
+  and "the founder's personal circumstances", the example
+  [decision 0032](0032-private-is-temporary.md) repeats) for the details
+  listed below; [P8](../protocols/P8-access.md#peoples-data) (people's data);
+  [standards/writing.md](../standards/writing.md) ("People")
 
 ## Context
 
 Decision 0010 made public the founder's name, email addresses, account names
-and pronouns. Records kept other details out to protect his anonymity: a hint
-of his age, for example, was cut from his own message about a teacher. On
-2026-12-31 he said that those cuts protect anonymity, not privacy, and that
-his anonymity is likely to end soon:
+and pronouns, and decision 0040 his time zone. Hints of his age were kept out
+of the records, as a kind of detail he had asked to keep out: one was cut,
+for example, from his own message about a teacher. On 2026-12-31, at 04:23
+UTC, he wrote that such details are "more concerns of anonymity than
+privacy":
 
 > We must understand that my days of anonymity are probably going to be over
 > soon. And those details are more concerns of anonymity than privacy. I
@@ -29,13 +35,13 @@ his anonymity is likely to end soon:
 > all that. So it is ok to imply my age, that will be one data point to
 > connect me with a long history of work.
 
-That was at 04:23 UTC. Two minutes later:
+Two minutes later:
 
 > I mean. I'm already using my full name. I'll have to update my Linked In,
 > the years I went to school are public record.
 
-Asked whether his date of birth should stay out, as a detail used to check
-identity, he answered at 04:38 UTC:
+The technical lead then asked whether his exact date of birth, address and
+identity numbers should stay out. He answered at 04:38 UTC:
 
 > Yeah, birthdate is public record. And being the only Jason Skophammer,
 > those records should be relatively easy to find. But current address or
@@ -44,7 +50,7 @@ identity, he answered at 04:38 UTC:
 > stage, though not much later.
 
 At 04:41 UTC he asked that further details be released "as needed, in
-layers", and at 04:44 UTC:
+layers", and at 04:44 UTC, on his date of birth:
 
 > Yeah, I think a public birthday is part of the whole thing. It is not
 > something to hide. I don't go out of my way to mention it. But any public
@@ -52,39 +58,42 @@ layers", and at 04:44 UTC:
 
 ## Options considered
 
-- **Keep cutting details that could identify him.** This protects nothing
+- **Keep leaving out details that could identify him.** This protects little
   once his full name is public, and it leaves gaps in a record meant to show
   how the work came about.
-- **Make everything about him public.** This would expose where he lives,
-  which he keeps private.
-- **Separate anonymity from privacy, and release further details in
-  layers.** He chose this.
+- **Let any detail that bears only on anonymity appear.** This would leave
+  each writer to judge what counts, and could release more than he has.
+- **A closed list of what he has released, the rest released in layers.**
+  His words point to this: "as needed, in layers".
 
 ## Decision
 
-- **Details that bear only on anonymity may appear.** Besides what decision
-  0010 lists, the records may give his age, and the years and schools of his
-  education; his time zone may appear under decision 0040.
-- **His date of birth may appear where it is relevant.** It is not hidden,
-  and it is not added for its own sake.
-- **His current address and location stay private,** "At least until, I am
-  out there physically making connections."
-- **Further details are released in layers,** when he releases them.
-- **Decision 0016's first exception is read with this.** The details above
-  are not among "the founder's personal circumstances" that it keeps
-  private; financial data, and his other personal circumstances, stay out.
+- **Besides decision 0010's list and his time zone (decision 0040), the
+  records may:**
+  - imply his age, and state it where it is relevant;
+  - give his date of birth where it is relevant; it is not hidden, and it is
+    not added for its own sake;
+  - give the years he went to school.
+- **His current address and location, and anything else he has not
+  released, stay private** until he releases them, "as needed, in layers".
+- **Decision 0016's first exception is read with this.** The details listed
+  above are not among the personal data or "the founder's personal
+  circumstances" that it keeps private; everything else of his stays there.
 - **Everything else stands.** Other people's personal data stays out
-  ([P8](../protocols/P8-access.md#peoples-data)), and so does what he has
-  shared with one agent only and asked to keep out.
+  ([P8](../protocols/P8-access.md#peoples-data)). What he has shared with one
+  agent only stays with that agent until he releases it, and what he asks to
+  hold back stays private for as long as he asks (decision 0032, item 2).
 
 ## Consequences
 
-- P8's line on the founder's information points here as well as to decision
-  0010.
-- Cuts made only to protect his anonymity, such as hints of his age, may be
-  undone, each in its own reviewed change.
-- Reviews of records stop treating a hint of his age, or the years of his
-  education, as a privacy problem; a hint of where he lives still is one.
+- P8's line on the founder's information, and the writing standard's
+  "People" rule, point here as well as to decisions 0010 and 0040.
+- Cuts of the details listed above may be undone, each in its own reviewed
+  change; the keep-out list the reviews follow drops those details and keeps
+  the rest.
+- Reviews of records stop treating these details as a privacy problem; his
+  address, his location, and anything he has not released still are.
+- On acceptance, the status lines of decisions 0010 and 0016 point here.
 
 ## Dissent
 
