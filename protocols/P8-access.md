@@ -40,7 +40,10 @@ connection strings, and connector URLs that carry a key.
 - Never copy real users' data into tests, issues or chats.
 - The founder's own information (his name, email addresses, account names
   and pronouns) is public by his choice
-  ([decision 0010](../decisions/0010-the-founders-information-is-public.md)).
+  ([decision 0010](../decisions/0010-the-founders-information-is-public.md)),
+  and so are details that bear only on his anonymity, such as his age; his
+  current address and location stay private
+  ([decision 0041](../decisions/0041-anonymity-is-not-privacy.md)).
   Everyone else's follows the rules above.
 
 ## Identity
