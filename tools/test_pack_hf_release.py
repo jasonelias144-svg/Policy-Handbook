@@ -347,6 +347,136 @@ class Pack(TestCase):
                 pack.read_back = real
             self.assertFalse((t / "out").exists())
 
+    def test_nan_and_infinity_are_refused_anywhere(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            good = (t / "M" / "HF_RELEASE.json").read_text()
+            for constant in ("NaN", "Infinity", "-Infinity"):
+                (t / "M" / "HF_RELEASE.json").write_text(good[:-1] + ', "extra": %s}' % constant)
+                with self.assertRaisesRegex(pack.PackError, "no readable HF_RELEASE.json", msg=constant):
+                    pack.pack(t / "out", "M", "v1", t / "M")
+            self.assertFalse((t / "out").exists())
+
+    def test_paths_that_differ_only_in_case_or_unicode_form_are_refused(self):
+        for files in ({"a.py": b"1\n", "A.py": b"2\n"},
+                      {"\u00e9.py": b"1\n", "e\u0301.py": b"2\n"},
+                      {"hf_release.json": b"{}\n"}):
+            with tempfile.TemporaryDirectory() as tmp:
+                t = Path(tmp)
+                build(t / "M", {"README.md": b"# card\n", **files})
+                with self.assertRaisesRegex(pack.PackError, "differ only in letter case or Unicode form"):
+                    pack.pack(t / "out", "M", "v1", t / "M")
+                self.assertFalse((t / "out").exists())
+
+    def test_a_linked_destination_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            (t / "elsewhere").mkdir()
+            (t / "out").mkdir()
+            (t / "out" / "M").symlink_to(t / "elsewhere")
+            with self.assertRaisesRegex(pack.PackError, "symbolic link"):
+                pack.pack(t / "out", "M", "v1", t / "M")
+            self.assertEqual(list((t / "elsewhere").iterdir()), [])
+
+    def test_a_destination_swapped_after_the_check_is_refused(self):
+        real = pack.check
+
+        def check_then_swap(out, name, *rest):
+            result = real(out, name, *rest)
+            (Path(out) / name).symlink_to(elsewhere)
+            return result
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            elsewhere = t / "elsewhere"
+            elsewhere.mkdir()
+            build(t / "M", {"README.md": b"# card\n"})
+            (t / "out").mkdir()
+            pack.check = check_then_swap
+            try:
+                with self.assertRaisesRegex(pack.PackError, "changed after it was checked"):
+                    pack.pack(t / "out", "M", "v1", t / "M")
+            finally:
+                pack.check = real
+            self.assertEqual(list(elsewhere.iterdir()), [])
+
+    def test_a_link_loop_is_an_error_not_a_traceback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            (t / "a").symlink_to(t / "b")
+            (t / "b").symlink_to(t / "a")
+            self.assertEqual(pack.main(["pack", str(t / "a"), f"M:v1:{t / 'M'}"]), 1)
+            self.assertEqual(pack.main(["pack", str(t / "a" / "x"), f"M:v1:{t / 'M'}"]), 1)
+
+    def test_out_is_resolved_before_dot_dot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            (t / "deep" / "real").mkdir(parents=True)
+            (t / "link").symlink_to(t / "deep" / "real")
+            zpath, _, _ = pack.pack(t / "link" / ".." / "out", "M", "v1", t / "M")
+            self.assertEqual(zpath.parent, (t / "deep" / "out" / "M").resolve())
+            self.assertFalse((t / "out").exists())
+
+    def test_a_file_that_appears_first_is_never_overwritten_or_removed(self):
+        real = pack.write
+
+        def someone_writes_the_card_then_pack(dest, *rest):
+            (dest / "README.md").write_bytes(b"not the packer's card")
+            return real(dest, *rest)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            pack.write = someone_writes_the_card_then_pack
+            try:
+                with self.assertRaisesRegex(pack.PackError, "FileExistsError"):
+                    pack.pack(t / "out", "M", "v1", t / "M")
+            finally:
+                pack.write = real
+            self.assertEqual([p.name for p in (t / "out" / "M").iterdir()], ["README.md"])
+            self.assertEqual((t / "out" / "M" / "README.md").read_bytes(), b"not the packer's card")
+
+    def test_a_termination_signal_is_cleaned_up_with_its_exit_code(self):
+        import os
+        import signal
+        if not hasattr(signal, "SIGTERM") or os.name != "posix":
+            self.skipTest("POSIX signals only")
+        real = pack.read_back
+        before = signal.getsignal(signal.SIGTERM)
+
+        def terminated(*args):
+            os.kill(os.getpid(), signal.SIGTERM)
+            for _ in range(1000):  # the handler runs between bytecodes
+                pass
+            raise AssertionError("the signal did not arrive")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            pack.read_back = terminated
+            try:
+                code = pack.main(["pack", str(t / "deep" / "out"), f"M:v1:{t / 'M'}"])
+            finally:
+                pack.read_back = real
+            self.assertEqual(code, 128 + signal.SIGTERM)
+            self.assertFalse((t / "deep").exists())
+        self.assertEqual(signal.getsignal(signal.SIGTERM), before)
+
+    def test_the_full_output_path_is_printed(self):
+        import contextlib
+        import io as stdio
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            printed = stdio.StringIO()
+            with contextlib.redirect_stdout(printed):
+                self.assertEqual(pack.main(["pack", str(t / "out"), f"M:v1:{t / 'M'}"]), 0)
+            self.assertIn(str((t / "out" / "M" / "M-v1-c0ffee1.zip").resolve()), printed.getvalue())
+
 
 if __name__ == "__main__":
     main()
