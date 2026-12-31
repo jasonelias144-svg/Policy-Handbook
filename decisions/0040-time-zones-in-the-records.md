@@ -4,6 +4,8 @@
 - **Date:** 2026-12-31 UTC (2026-12-30 Pacific)
 - **Decided by:** founder and director, Jason
 - **Recorded by:** Claude, technical lead
+- **Changes:** [standards/writing.md](../standards/writing.md) (the line on
+  dates and times)
 
 ## Context
 
@@ -37,6 +39,12 @@ while daylight saving time is in force.
 ## Decision
 
 - **A local time from the founder with no zone stated is Pacific Time.**
+- **His time zone may appear in the records.** At 04:41 UTC he wrote: "Also,
+  a time-zone is not a location, so I am fine with operating from PST, like
+  much of the industry. Just wanted to be clear about that. I am ok with time
+  zone." His location is another matter: at 04:38 UTC he wrote, "But current
+  address or location or anything else, those I consider a matter of
+  privacy."
 - **The records keep UTC.** Dates and times in the records stay in UTC, as
   the [writing standard](../standards/writing.md) already says, unless a
   local time is stated.
@@ -64,27 +72,13 @@ while daylight saving time is in force.
     environment (Antigravity's, Codex's, and in one case Claude's own), and
     its `Made-by:` trailer says whose.
 
-## How the technical lead reads it (the founder may correct this reading)
-
-- He did not say in so many words that his time zone is not private. The
-  records already give dates in Pacific Time (decisions 0011, 0012, 0013,
-  0015, 0022 and 0031, and PEOPLE.md), and he asked that the offsets be
-  documented, which names it. At 04:23 UTC on 2026-12-31, answering a question
-  from the technical lead, he also wrote: "We must understand that my days of
-  anonymity are probably going to be over soon. And those details are more
-  concerns of anonymity than privacy." At 04:38 UTC he added that his current
-  address and location are private: "But current address or location or
-  anything else, those I consider a matter of privacy." A time zone covers a
-  wide region, and he asked that it be documented. The technical lead reads
-  his time zone as information that may appear in the records. How far that
-  goes beyond the time zone is for a separate decision, which the founder
-  confirms.
-
 ## Consequences
 
 - Nothing is rewritten. A reader who sees `-07:00` or `-08:00` on a commit
   can read it as Pacific Time, by this record.
 - The writing standard points here from its line on dates and times.
+- What else about the founder may appear in the records is for a separate
+  decision, which he confirms.
 
 ## Dissent
 
