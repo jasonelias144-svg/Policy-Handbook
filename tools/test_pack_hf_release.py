@@ -275,5 +275,78 @@ class Pack(TestCase):
                 self.assertFalse((t / "out").exists(), hook.__name__)
 
 
+    def test_repeated_keys_and_malformed_entries_are_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n", "private.py": b"x\n"})
+            good = json.loads((t / "M" / "HF_RELEASE.json").read_text())
+            entry = json.dumps(good["files"][0])
+            both = json.dumps(good["files"])
+            card = next(e for e in good["files"] if e["path"] == "README.md")
+            texts = [
+                # A repeated "files" key, the shorter list first.
+                '{"name": "M", "commit": "c0ffee1234", "files": [%s], "files": %s}' % (json.dumps(card), both),
+                # A repeated key inside an entry.
+                '{"name": "M", "commit": "c0ffee1234", "files": [%s]}'
+                % both[1:-1].replace('"bytes": %d' % card["bytes"], '"bytes": 999, "bytes": %d' % card["bytes"], 1),
+                # A repeated name.
+                '{"name": "X", "name": "M", "commit": "c0ffee1234", "files": %s}' % both,
+            ]
+            for size in ("7.0", "true", "1e400", "Infinity", "-1"):
+                texts.append(json.dumps(good).replace('"bytes": %d' % card["bytes"], '"bytes": ' + size, 1))
+            texts.append(json.dumps(good).replace(card["sha256"], card["sha256"].upper(), 1))
+            texts.append(json.dumps(good).replace(card["sha256"], card["sha256"][:63], 1))
+            for text in texts:
+                (t / "M" / "HF_RELEASE.json").write_text(text)
+                with self.assertRaisesRegex(pack.PackError, "no readable HF_RELEASE.json", msg=text[:80]):
+                    pack.pack(t / "out", "M", "v1", t / "M")
+            self.assertFalse((t / "out").exists())
+
+    def test_out_linked_into_the_folder_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            (t / "link").symlink_to(t / "M")
+            with self.assertRaisesRegex(pack.PackError, "inside"):
+                pack.pack(t / "link", "M", "v1", t / "M")
+            self.assertEqual(sorted(p.name for p in (t / "M").iterdir()), ["HF_RELEASE.json", "README.md"])
+
+    def test_cleanup_keeps_files_it_did_not_write(self):
+        real = pack.read_back
+
+        def someone_adds_a_file_then_fail(zpath, dest, *rest):
+            (dest / "notes.txt").write_text("not the packer's")
+            raise pack.PackError("read-back failed")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            pack.read_back = someone_adds_a_file_then_fail
+            try:
+                with self.assertRaises(pack.PackError):
+                    pack.pack(t / "out", "M", "v1", t / "M")
+            finally:
+                pack.read_back = real
+            self.assertEqual([p.name for p in (t / "out" / "M").iterdir()], ["notes.txt"])
+
+    def test_checksum_file_must_match_byte_for_byte(self):
+        real = pack.read_back
+
+        def carriage_return_then_check(zpath, dest, *rest):
+            sums = dest / "SHA256SUMS.txt"
+            sums.write_bytes(sums.read_bytes().replace(b"\n", b"\r"))
+            return real(zpath, dest, *rest)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            pack.read_back = carriage_return_then_check
+            try:
+                self.assertEqual(pack.main(["pack", str(t / "out"), f"M:v1:{t / 'M'}"]), 1)
+            finally:
+                pack.read_back = real
+            self.assertFalse((t / "out").exists())
+
+
 if __name__ == "__main__":
     main()
