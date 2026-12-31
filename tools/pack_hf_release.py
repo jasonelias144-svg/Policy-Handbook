@@ -33,47 +33,29 @@ files, and an OUT inside FOLDER. OUT's own symbolic links are followed before
 those real paths.
 
 For the zip and the copies it reads each file once, checks those bytes against
-the manifest again, and builds the zip in memory. It creates every file it
-writes as new, so it never overwrites a file, writes the zip under a temporary
-name, reads it back, checks every member, both copies, SHA256SUMS.txt and the
-written bytes, and only then gives the zip its name. Packing needs up to about
-five times the release's size in memory.
+the manifest again, and builds the zip in memory. It writes the release into a
+new private folder beside OUT/NAME/ (OUT/.NAME.partial-XXXXXXXX, which only its
+owner can open), creating each file there as new, reads the zip back, checks
+every member, both copies, SHA256SUMS.txt and the written bytes, and only then
+renames the folder to OUT/NAME/, in one step. An empty OUT/NAME/ is replaced by
+the rename; anything else found there by then, a symbolic link included, makes
+the rename fail and is left as it is. So OUT/NAME/ is either a complete,
+checked release or not there at all. Packing needs up to about five times the
+release's size in memory.
 
 If anything fails while writing a release, for any reason, it removes the
-files it created for that release, and any folders it made for it if they are
-empty, and stops with exit code 1.
-
-Until it makes its first folder it has written nothing, and an interrupt
-(Ctrl-C), a termination signal (SIGTERM) or a hang-up (SIGHUP) acts as it does
-for any program that doesn't catch it: SIGTERM and SIGHUP end the run where it
-stands, which the system can do even in most reads stuck on a stalled network
-or FUSE folder. From the first folder until the run ends, the three are only
-recorded when they arrive, and acted on at the next step: between files, before
-each file is written and between the checks. So a signal can't come between
-creating a file and recording it, or during the cleanup, and two signals
-together are acted on once. An interrupt is cleaned up and then passed on;
-SIGTERM and SIGHUP are cleaned up and stop it with exit code 128 plus the
-signal's number. Files are compressed and read back in 4 MiB pieces, with a
-check between pieces, so on a local disk a signal is acted on within seconds
-for files of up to a few GiB: reading a whole file to check its size and hash,
-hashing the zip and writing it are single steps, which take longer for larger
-files and on slow storage. The same signal sent again, a second or more after
-the first (Ctrl-C pressed again, or SIGTERM sent again), ends the run at once,
-as the system would, without cleaning up. A copy that comes sooner is taken as
-the same signal: GNU timeout sends SIGTERM to the packer and then to its
-process group, and a launcher may pass on a Ctrl-C that the terminal also
-sends. The repeat ends a step that waits for something that never comes, such
-as a pipe that is never written. It does not end a read or write stuck inside
-the system itself, as on a stalled network or FUSE folder: no signal the packer
-catches wakes such a step. After the first folder only SIGKILL (kill -9) ends
-it, and not even that once a FUSE daemon has taken the request; the files it
-had written are then left in OUT/NAME/ and must be removed by hand. A signal
-that is ignored when it starts (as SIGHUP is under nohup) stays ignored.
-Releases already written by the same run are kept. These guarantees assume
-nothing else writes into OUT/NAME/ while it runs: it checks again just before
-writing that OUT/NAME/ is still the real folder, and its cleanup removes
-nothing through a folder that has been swapped for a link, at OUT/NAME/ or
-above it.
+private folder, and any folders it made for OUT if they are empty, and stops
+with exit code 1. An interrupt (Ctrl-C) is cleaned up the same way and then
+passed on. It catches no other signal: SIGTERM, SIGHUP or SIGKILL end it at
+once, as they would any program, including in a read or write stuck on a
+stalled network or FUSE folder wherever the system itself can end it (Ctrl-C
+can't, there, since Python catches it). A run ended that way leaves at most its
+private folder, which is not a release and can be deleted (the next run for the
+same NAME says it is there), and any folders it made for OUT. Releases already
+written by the same run are kept. These guarantees assume that nothing else
+writes into OUT while it runs: it checks just before it makes the private
+folder that OUT is still the real folder, and its cleanup removes nothing
+through a folder that has been swapped for a link.
 """
 import hashlib
 import io
@@ -81,18 +63,16 @@ import json
 import math
 import os
 import re
-import signal
+import shutil
 import stat
 import sys
-import time
+import tempfile
 import unicodedata
 import zipfile
 import zlib
 from pathlib import Path
 
 DATE = (2026, 12, 31, 0, 0, 0)
-CHUNK = 4 * 1024 * 1024  # bytes compressed or read back between two checkpoints
-REPEAT = 1.0  # seconds: a copy of a signal sooner than this is the same signal
 WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 COMMIT = re.compile(r"[0-9a-f]{7,40}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
@@ -101,70 +81,6 @@ USAGE = "python3 -I tools/pack_hf_release.py OUT NAME:VERSION:FOLDER [NAME:VERSI
 
 class PackError(Exception):
     pass
-
-
-class Stopped(BaseException):
-    """A termination signal, acted on at a checkpoint so that pack() cleans up."""
-
-    def __init__(self, signum):
-        super().__init__(signum)
-        self.signum = signum
-        self.during = None  # the release being written, if any
-
-
-CAUGHT = [getattr(signal, n) for n in ("SIGINT", "SIGTERM", "SIGHUP") if hasattr(signal, n)]
-received = []  # signals recorded since main() began
-recorded_at = {}  # when each was first recorded (time.monotonic())
-
-
-def forget_signals():
-    received.clear()
-    recorded_at.clear()
-
-
-def note(signum, frame):
-    """main()'s signal handler, from the first folder on: record the signal and
-    nothing else. The same signal sent again REPEAT seconds or more after the
-    first ends the run at once, as the system would, without cleaning up: a way
-    out of a step that waits for something that never comes, but not of one
-    stuck inside the system. A copy that comes sooner is the same signal (GNU
-    timeout sends SIGTERM to the packer and then to its process group)."""
-    now = time.monotonic()
-    if signum in received:
-        if now - recorded_at[signum] < REPEAT:
-            return
-        if os.name == "posix":
-            signal.signal(signum, signal.SIG_DFL)
-            os.kill(os.getpid(), signum)
-        os._exit(128 + signum)
-    received.append(signum)
-    recorded_at[signum] = now
-
-
-def checkpoint():
-    """Act on the first signal recorded: Ctrl-C as an interrupt, others as Stopped."""
-    if received:
-        if received[0] == getattr(signal, "SIGINT", None):
-            raise KeyboardInterrupt
-        raise Stopped(received[0])
-
-
-def catch_signals():
-    """Record SIGINT, SIGTERM and SIGHUP instead of acting on them at once.
-    main() calls it just before the first folder is made; until then they keep
-    the actions they had. A signal that is ignored stays ignored. Returns the
-    handlers to restore."""
-    forget_signals()
-    previous = {}
-    for signum in CAUGHT:
-        try:
-            current = signal.getsignal(signum)
-            if current in (signal.SIG_IGN, None):
-                continue
-            previous[signum] = signal.signal(signum, note)
-        except (ValueError, OSError):  # not the main thread: leave signals alone
-            pass
-    return previous
 
 
 def say(message):
@@ -281,7 +197,6 @@ def check_folder(folder, name):
         missing = sorted(set(expected) - set(files))
         raise PackError(f"{folder}: files differ from the manifest (extra {extra}, missing {missing})")
     for path, entry in listed.items():
-        checkpoint()
         matches(folder, path, entry)
     if not isinstance(commit, str) or not COMMIT.fullmatch(commit):
         raise PackError(f"{folder}: the manifest's commit is not a commit id")
@@ -321,23 +236,27 @@ def check(out, name, version, folder):
     return manifest, files, dest, raw
 
 
-def pack(out, name, version, folder, before_writing=None):
-    """Write one release. before_writing, if given, is called just before the
-    first folder is made: main() uses it to start recording signals."""
+def pack(out, name, version, folder):
+    """Write one release into a private folder beside OUT/NAME/, check it there,
+    then rename it to OUT/NAME/. Returns (zip path, its SHA-256, file count)."""
     folder = Path(folder)
     manifest, files, dest, raw = check(out, name, version, folder)
-    made, created = [], []
-    if before_writing is not None:
-        before_writing()
+    made, tmp = [], None
     try:
-        make_folders(dest, made)
-        if dest.is_symlink() or resolved(dest) != dest or any(dest.iterdir()):
-            raise PackError(f"{dest} changed after it was checked")
-        return write(dest, name, version, folder, manifest, files, raw, created)
+        make_folders(dest.parent, made)
+        if dest.parent.is_symlink() or resolved(dest.parent) != dest.parent:
+            raise PackError(f"{dest.parent} changed after it was checked")
+        left = sorted(p.name for p in dest.parent.glob(f".{name}.partial-*"))
+        if left:
+            say(f"{dest.parent}: {', '.join(left)} left by a run that was stopped; "
+                "not a release, and it can be deleted")
+        tmp = Path(tempfile.mkdtemp(prefix=f".{name}.partial-", dir=dest.parent))
+        zname, zsha = write(tmp, name, version, folder, manifest, files, raw)
+        publish(tmp, dest)
+        tmp = None  # it is OUT/NAME/ now
+        return dest / zname, zsha, len(files)
     except BaseException as e:
-        failures = clean(made, created)
-        if isinstance(e, Stopped) and e.during is None:
-            e.during, e.left = name, failures
+        failures = clean(tmp, made)
         if isinstance(e, PackError) or not isinstance(e, Exception):
             raise
         kept = "some files could not be removed (see above)" if failures else "nothing kept"
@@ -360,28 +279,26 @@ def make_folders(dest, made):
         made.insert(0, path)
 
 
-def create(path, data, created):
-    """Write data to a new file and record it; never replace a file that exists.
-    No signal acts between the open and the record: main()'s handler only
-    records a signal, and the next checkpoint() acts on it."""
+def create(path, data):
+    """Write data to a new file; never replace a file that exists."""
     with open(path, "xb") as f:
-        created.append(path)
         f.write(data)
 
 
-def clean(made, created):
-    """Remove the files pack() created, then the folders it made if they are
-    empty. Nothing is removed through a folder that is no longer the real one.
-    Returns how many could not be removed."""
+def clean(tmp, made):
+    """Remove the private folder, whose files this run wrote, then the folders
+    this run made for OUT if they are empty. Nothing is removed through a
+    folder that is no longer the real one. Returns how many could not be
+    removed."""
     failures = 0
-    for path in reversed(created):
+    if tmp is not None and (tmp.exists() or tmp.is_symlink()):
         try:
-            if path.parent.is_symlink() or resolved(path.parent) != path.parent:
-                raise OSError(f"{path.parent} is no longer the folder it was written into")
-            path.unlink(missing_ok=True)
+            if tmp.is_symlink() or resolved(tmp) != tmp:
+                raise OSError(f"{tmp} is no longer the folder this run made")
+            shutil.rmtree(tmp)
         except (OSError, PackError) as e:
             failures += 1
-            say(f"could not remove {path}: {e}")
+            say(f"could not remove {tmp}: {e}")
     for path in made:
         try:
             if not path.exists() and not path.is_symlink():
@@ -395,49 +312,30 @@ def clean(made, created):
     return failures
 
 
-def write(dest, name, version, folder, manifest, files, raw, created):
+def write(tmp, name, version, folder, manifest, files, raw):
+    """Write the zip, the two copies and SHA256SUMS.txt into the private folder
+    tmp, then read them back. Returns (zip name, its SHA-256)."""
     entries = {e["path"]: e for e in manifest["files"]}
-    data = {}
-    for rel in files:
-        checkpoint()
-        data[rel] = matches(folder, rel, entries[rel]) if rel in entries else (folder / rel).read_bytes()
+    data = {rel: matches(folder, rel, entries[rel]) if rel in entries else (folder / rel).read_bytes()
+            for rel in files}
     if data["HF_RELEASE.json"] != raw:
         raise PackError(f"{folder}: HF_RELEASE.json changed while packing")
     zname = f"{name}-{version}-{manifest['commit'][:7]}.zip"
-    partial = dest / (zname + ".partial")
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as z:
         for rel in files:
-            checkpoint()
             info = zipfile.ZipInfo(rel, date_time=DATE)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
-            info.file_size = len(data[rel])  # as writestr() sets it, so the zip is the same
-            view = memoryview(data[rel])
-            with z.open(info, "w") as member:
-                for at in range(0, len(view), CHUNK):
-                    checkpoint()
-                    member.write(view[at:at + CHUNK])
+            z.writestr(info, data[rel])
     zbytes = buffer.getvalue()
     zsha = sha(zbytes)
-    checkpoint()
-    if dest.is_symlink() or resolved(dest) != dest:
-        raise PackError(f"{dest} changed while the zip was built")
-    create(partial, zbytes, created)
+    create(tmp / zname, zbytes)
     for copied in ("README.md", "HF_RELEASE.json"):
-        checkpoint()
-        create(dest / copied, data[copied], created)
-    checkpoint()
-    create(dest / "SHA256SUMS.txt", f"{zsha}  {zname}\n".encode("utf-8"), created)
-    checkpoint()
-    read_back(partial, dest, data, zsha)
-    checkpoint()
-    create(dest / zname, b"", created)  # claims the name, so the rename replaces only this run's file
-    os.replace(partial, dest / zname)
-    if sha((dest / zname).read_bytes()) != zsha:
-        raise PackError(f"{zname}: changed after it was checked")
-    checkpoint()
-    return dest / zname, zsha, len(files)
+        create(tmp / copied, data[copied])
+    create(tmp / "SHA256SUMS.txt", f"{zsha}  {zname}\n".encode("utf-8"))
+    read_back(tmp / zname, tmp, data, zsha)
+    return zname, zsha
 
 
 def read_back(zpath, dest, data, zsha):
@@ -447,27 +345,30 @@ def read_back(zpath, dest, data, zsha):
         if sorted(z.namelist()) != sorted(data):
             raise PackError(f"{zpath.name}: the zip's file list differs from the folder")
         for rel, expected in data.items():
-            checkpoint()
-            at = 0
-            with z.open(rel) as member:
-                while True:
-                    piece = member.read(CHUNK)
-                    if not piece:
-                        break
-                    checkpoint()
-                    if piece != expected[at:at + len(piece)]:
-                        raise PackError(f"{zpath.name}: {rel} differs from the folder")
-                    at += len(piece)
-            if at != len(expected):
+            if z.read(rel) != expected:
                 raise PackError(f"{zpath.name}: {rel} differs from the folder")
     for copied in ("README.md", "HF_RELEASE.json"):
         if (dest / copied).read_bytes() != data[copied]:
             raise PackError(f"{dest / copied}: differs from the zip")
-    zname = zpath.name[:-len(".partial")] if zpath.name.endswith(".partial") else zpath.name
-    if (dest / "SHA256SUMS.txt").read_bytes() != f"{zsha}  {zname}\n".encode("utf-8"):
+    if (dest / "SHA256SUMS.txt").read_bytes() != f"{zsha}  {zpath.name}\n".encode("utf-8"):
         raise PackError(f"{dest / 'SHA256SUMS.txt'}: differs from the zip's checksum")
     if sha(zpath.read_bytes()) != zsha:
         raise PackError(f"{zpath.name}: differs from the zip that was built")
+
+
+def publish(tmp, dest):
+    """Rename the checked private folder to dest in one step. dest must still be
+    missing or an empty folder: the rename replaces an empty folder and fails
+    on anything else, a link included, which it leaves as it is."""
+    try:
+        mask = os.umask(0)
+        os.umask(mask)
+        os.chmod(tmp, 0o777 & ~mask)  # the mode a new folder gets
+        if os.name == "nt" and dest.is_dir() and not dest.is_symlink():
+            dest.rmdir()  # Windows renames only onto a missing name; this fails if dest holds anything
+        os.rename(tmp, dest)
+    except OSError as e:
+        raise PackError(f"{dest}: {e.strerror or e}; it changed after it was checked")
 
 
 def main(argv):
@@ -478,15 +379,6 @@ def main(argv):
             except (OSError, ValueError):
                 pass
         return 2
-    forget_signals()
-    previous = {}  # the handlers to restore, once recording has started
-    started = []
-
-    def start_recording():
-        if not started:
-            started.append(True)
-            previous.update(catch_signals())
-
     written = []
     try:
         specs = []
@@ -501,35 +393,18 @@ def main(argv):
         for parts in specs:
             check(argv[1], *parts)
         for parts in specs:
-            checkpoint()
-            path, zsha, count = pack(argv[1], *parts, before_writing=start_recording)
+            path, zsha, count = pack(argv[1], *parts)
             written.append(parts[0])
             try:
                 print(f"{path}: {path.stat().st_size} bytes, {count} files, sha256 {zsha}")
             except (OSError, ValueError):
                 pass
-        checkpoint()
     except PackError as e:
         say(e)
         return 1
-    except Stopped as e:
-        if e.during and getattr(e, "left", 0):
-            where = f"while writing {e.during}; some of its files could not be removed (see above)"
-        elif e.during:
-            where = f"while writing {e.during}; the files it had written were removed"
-        else:
-            where = "while no release was being written"
-        kept = f"; kept: {', '.join(written)}" if written else ""
-        say(f"stopped by signal {e.signum} {where}{kept}")
-        return 128 + e.signum
     except KeyboardInterrupt:
         say("interrupted" + (f"; kept: {', '.join(written)}" if written else ""))
         raise
-    finally:
-        forget_signals()
-        sigint = getattr(signal, "SIGINT", None)
-        for signum in sorted(previous, key=lambda n: n == sigint):  # SIGINT last
-            signal.signal(signum, previous[signum])
     return 0
 
 
