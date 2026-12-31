@@ -56,8 +56,9 @@ linked from the README.
 - Lead with the outcome, then the evidence, then what's left.
 - Name things exactly: file paths, commands, pull request numbers, commit SHAs.
 - Dates as `YYYY-MM-DD`; times in UTC unless a local time is stated. The
-  founder works in Pacific Time, and merge commits made under his account
-  carry its offset ([decision 0040](../decisions/0040-time-zones-in-the-records.md)).
+  founder works in Pacific Time, and the commits GitHub makes under his
+  account carry a Pacific offset, −07:00 or −08:00
+  ([decision 0040](../decisions/0040-time-zones-in-the-records.md)).
 
 ## People
 
