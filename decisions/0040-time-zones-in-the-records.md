@@ -5,14 +5,15 @@
 - **Decided by:** founder and director, Jason
 - **Recorded by:** Claude, technical lead
 - **Changes:** [standards/writing.md](../standards/writing.md) (the line on
-  dates and times)
+  dates and times) and [P8](../protocols/P8-access.md#peoples-data) (the
+  founder's information)
 
 ## Context
 
 A reviewer of a-mathematical-theory-of-opposites #21 noticed that the commits
-GitHub makes when it merges a pull request under the founder's account carry
-a Pacific offset in their dates. The technical lead asked the founder how to
-handle it. He answered, at 04:16 UTC on 2026-12-31:
+GitHub makes when it merges a pull request under the founder's account carry a
+Pacific offset in their author dates. The technical lead asked the founder how
+to handle it. He answered, at 04:16 UTC on 2026-12-31:
 
 > Do whatever makes the most sense to you. No need to change anything that
 > causes no confusion, or if the correction of the confusion is simpler than
@@ -39,12 +40,11 @@ while daylight saving time is in force.
 ## Decision
 
 - **A local time from the founder with no zone stated is Pacific Time.**
-- **His time zone may appear in the records.** At 04:41 UTC he wrote: "Also,
-  a time-zone is not a location, so I am fine with operating from PST, like
-  much of the industry. Just wanted to be clear about that. I am ok with time
-  zone." His location is another matter: at 04:38 UTC he wrote, "But current
-  address or location or anything else, those I consider a matter of
-  privacy."
+- **His time zone may appear in the records.** At 04:41 UTC he wrote: "Also, a
+  time-zone is not a location, so I am fine with operating from PST, like much
+  of the industry. Just wanted to be clear about that. I am ok with time
+  zone." His location is another matter: at 04:38 UTC he wrote that he
+  considers his current address and location a matter of privacy.
 - **The records keep UTC.** Dates and times in the records stay in UTC, as
   the [writing standard](../standards/writing.md) already says, unless a
   local time is stated.

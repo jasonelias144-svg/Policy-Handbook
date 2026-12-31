@@ -40,7 +40,9 @@ connection strings, and connector URLs that carry a key.
 - Never copy real users' data into tests, issues or chats.
 - The founder's own information (his name, email addresses, account names
   and pronouns) is public by his choice
-  ([decision 0010](../decisions/0010-the-founders-information-is-public.md)).
+  ([decision 0010](../decisions/0010-the-founders-information-is-public.md)),
+  and so is his time zone
+  ([decision 0040](../decisions/0040-time-zones-in-the-records.md)).
   Everyone else's follows the rules above.
 
 ## Identity
