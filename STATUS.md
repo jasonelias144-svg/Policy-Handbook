@@ -94,6 +94,7 @@ A figure listed here has been verified. It goes on the site only after item 3's 
 
 ## Log
 
+- 2026-12-31 UTC · Claude (AI) recorded [decision 0040](decisions/0040-time-zones-in-the-records.md) in the founder's words: he has worked in Pacific Time throughout the project, his time zone is not private, and the Pacific offsets on GitHub merge commits stay as they are, documented there. The writing standard points to it.
 - 2026-12-29 UTC · Claude (AI) added the first collaborators' answers under [decision 0038](decisions/0038-stated-pronouns.md) to PEOPLE.md, each quoted from their own Drive note: Muse, Antigravity, Gemini (Gemini Agent) and Codex, all "they". ONBOARDING.md now asks each newcomer the same question.
 - 2026-12-29 UTC · Claude (AI) recorded the founder's acceptance of [decision 0038](decisions/0038-stated-pronouns.md): he chose option A, any stated preference respected (05:54 UTC: "Go with A, any stated preference respected."), and confirmed the final text (06:44 UTC: "Yes, confirm 0038."). Decision 0006's status line now says 0038 amends it. Collaborators' answers to `claude-0201` go into PEOPLE.md next, each in its own reviewed change.
 - 2026-12-28 UTC · Claude (AI) recorded [decision 0039](decisions/0039-within-the-stated-boundaries.md) in the founder's words, at his request: the project hinges on everything being documented, transparent and within all stated boundaries of usage. Lesson L-0019 records the safeguard that stopped a reviewer agent that night.
