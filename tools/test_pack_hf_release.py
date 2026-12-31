@@ -86,6 +86,55 @@ class Pack(TestCase):
         self.assertEqual(pack.main(["pack", "out", "M:v1"]), 1)
         self.assertEqual(pack.main(["pack", "out"]), 2)
 
+    def test_bad_commit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            for n, bad in enumerate(("ab/../../cd", "C0FFEE1", "c0ffee", "c0ffee1 ", 1234567)):
+                build(t / f"M{n}", {"README.md": b"# card\n"}, commit=bad)
+                with self.assertRaisesRegex(pack.PackError, "not a commit id"):
+                    pack.pack(t / "out", "M", "v1", t / f"M{n}")
+            self.assertFalse((t / "out").exists())
+
+    def test_all_checked_before_any_written(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            good, missing = f"M:v1:{t / 'M'}", f"N:v1:{t / 'nowhere'}"
+            self.assertEqual(pack.main(["pack", str(t / "out"), good, missing]), 1)
+            self.assertFalse((t / "out").exists())
+            self.assertEqual(pack.main(["pack", str(t / "out"), good, good]), 1)
+            self.assertFalse((t / "out").exists())
+            self.assertEqual(pack.main(["pack", str(t / "out"), good]), 0)
+            self.assertEqual(len(list((t / "out" / "M").iterdir())), 4)
+
+    def test_failed_read_back_removes_what_was_written(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n", "a.py": b"x\n"})
+            real = pack.sha
+            calls = []
+
+            def wrong_after_writing(data):
+                calls.append(1)
+                return "0" * 64 if len(calls) > 4 else real(data)
+
+            pack.sha = wrong_after_writing
+            try:
+                with self.assertRaisesRegex(pack.PackError, "differs from the manifest"):
+                    pack.pack(t / "out", "M", "v1", t / "M")
+            finally:
+                pack.sha = real
+            self.assertFalse((t / "out" / "M").exists())
+            (t / "keep" / "M").mkdir(parents=True)
+            pack.sha = wrong_after_writing
+            calls.clear()
+            try:
+                with self.assertRaises(pack.PackError):
+                    pack.pack(t / "keep", "M", "v1", t / "M")
+            finally:
+                pack.sha = real
+            self.assertEqual(list((t / "keep" / "M").iterdir()), [])
+
 
 if __name__ == "__main__":
     main()

@@ -15,12 +15,15 @@ OUT/NAME/, which must be empty or missing, with:
 - README.md and HF_RELEASE.json, copied from the folder, to read on the Drive;
 - SHA256SUMS.txt: the zip's own SHA-256.
 
-It stops, and writes nothing for that release, unless the folder holds exactly
-the files its manifest lists (plus the manifest itself), each a regular file
-with the listed size and hash, the manifest lists README.md, and the
-manifest's name is NAME. It refuses symbolic links, empty folders and anything
-that is not a regular file. After writing, it reads the zip back and checks
-every file against the manifest again.
+It checks every release before writing any, and stops, writing nothing,
+unless each folder holds exactly the files its manifest lists (plus the
+manifest itself), each a regular file with the listed size and hash, the
+manifest lists README.md, its commit is a hexadecimal commit id (7 to 40
+characters), and its name is NAME. It refuses symbolic links, empty folders
+and anything that is not a regular file, and an OUT/NAME/ that already holds
+files. After writing each release, it reads the zip back and checks every
+file against the manifest again; if that fails, it removes what it wrote for
+that release and stops.
 """
 import hashlib
 import json
@@ -31,6 +34,7 @@ from pathlib import Path
 
 DATE = (2026, 12, 31, 0, 0, 0)
 WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
+COMMIT = re.compile(r"[0-9a-f]{7,40}")
 USAGE = "python3 -I tools/pack_hf_release.py OUT NAME:VERSION:FOLDER [NAME:VERSION:FOLDER ...]"
 
 
@@ -74,21 +78,39 @@ def check_folder(folder, name):
         data = (folder / path).read_bytes()
         if len(data) != entry["bytes"] or sha(data) != entry["sha256"]:
             raise PackError(f"{folder}: {path} does not match the manifest")
-    if not isinstance(commit, str) or len(commit) < 7:
+    if not isinstance(commit, str) or not COMMIT.fullmatch(commit):
         raise PackError(f"{folder}: the manifest's commit is not a commit id")
     return manifest, files
 
 
-def pack(out, name, version, folder):
+def check(out, name, version, folder):
+    """Everything pack() checks before it writes: return (manifest, files, dest)."""
     for word in (name, version):
         if not WORD.fullmatch(word):
             raise PackError(f"not a plain name or version: {word!r}")
-    folder = Path(folder)
-    manifest, files = check_folder(folder, name)
+    manifest, files = check_folder(Path(folder), name)
     dest = Path(out) / name
     if dest.exists() and (not dest.is_dir() or any(dest.iterdir())):
         raise PackError(f"{dest} already holds files; pack into an empty folder")
+    return manifest, files, dest
+
+
+def pack(out, name, version, folder):
+    folder = Path(folder)
+    manifest, files, dest = check(out, name, version, folder)
+    made = not dest.exists()
     dest.mkdir(parents=True, exist_ok=True)
+    try:
+        return write(dest, name, version, folder, manifest, files)
+    except PackError:
+        for child in dest.iterdir():
+            child.unlink()
+        if made:
+            dest.rmdir()
+        raise
+
+
+def write(dest, name, version, folder, manifest, files):
     zname = f"{name}-{version}-{manifest['commit'][:7]}.zip"
     with zipfile.ZipFile(dest / zname, "w", zipfile.ZIP_DEFLATED) as z:
         for rel in files:
@@ -115,10 +137,18 @@ def main(argv):
         print(f"usage: {USAGE}", file=sys.stderr)
         return 2
     try:
+        specs = []
         for spec in argv[2:]:
             parts = spec.split(":", 2)
             if len(parts) != 3 or not all(parts):
                 raise PackError(f"expected NAME:VERSION:FOLDER, got {spec!r}")
+            specs.append(parts)
+        names = [parts[0] for parts in specs]
+        if len(set(names)) != len(names):
+            raise PackError("each NAME may appear only once")
+        for parts in specs:
+            check(argv[1], *parts)
+        for parts in specs:
             path, zsha, count = pack(argv[1], *parts)
             print(f"{path.name}: {path.stat().st_size} bytes, {count} files, sha256 {zsha}")
     except PackError as e:

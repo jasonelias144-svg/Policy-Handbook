@@ -42,8 +42,8 @@ apart. Never test against real people's data when made-up data will do.
 ## Model releases on Hugging Face
 
 A model posted to Hugging Face is a release like any other, and these rules
-apply on top of the ones above. They come from the first release, of Glion and
-MycoNet (2026-12-31: Glion #10, MycoNet #5), and are recorded in
+apply on top of the ones above. They come from preparing the first release,
+of Glion and MycoNet (2026-12-31: Glion #10, MycoNet #5), and are recorded in
 [decision 0042](../decisions/0042-model-releases-on-hugging-face.md).
 
 ### What goes into the repository
@@ -79,30 +79,46 @@ MycoNet (2026-12-31: Glion #10, MycoNet #5), and are recorded in
    are in 0023's readings, and may stay where the code shows them. Applying
    0023 to cards, and this line between results and specifications, are the
    technical lead's reading, open for the founder in STATUS.
-7. **A composed model, X[Y], is a composite. It is called a new
-   architecture of its own only if influence between its parts runs both
-   ways and it does something they don't do alone,** shown by tests that CI
-   runs. Two checks come first:
-   - **The replay test:** a separate copy of the inner model, fed the
-     composite's own inputs (those the shell lets through), gives the same
-     answers as the inner model inside. A recording taken from inside, or a
-     copy fed what the shell passes on, always matches, so neither shows
-     anything.
-   - **The feedback check:** run the shell twice over the same inputs, once
-     with the inner model's own answers and once with changed ones. In a
-     one-way composite, what the shell passes the inner model is the same
-     both times. The replay test alone cannot show this for every shell.
+7. **A composed model, X[Y], is a composite architecture, and its card gives
+   two labels,** because a one-way composite can show a new ability and a
+   coupled one can fail to:
+   - **Wiring:** one-way until the feedback check below fails and the channel
+     that carries influence back to the inner model is named; then coupled,
+     which here always means influence running both ways. Other fields call
+     one-way influence coupling too, so a card that says "coupled" says what
+     it means.
+   - **Ability:** "no new ability measured" until a measurement planned in
+     advance, on held-out tasks, shows an ability neither part has alone;
+     then the ability, with its evidence.
 
-   Each check has a negative control that it must catch. Until a two-way
-   version fails both checks and shows a measured ability neither part has,
-   its card says plainly that it is a one-way composite, not yet a two-way
-   one, and what the composition adds. Wiring (one-way or two-way) and
-   ability are reported as two labels, since a one-way composite can show a
-   new ability and a two-way one can fail to. Say "two-way" rather than a
-   bare "coupled", which other fields read differently. Glion[MycoNet] is the
-   first example, and Glion's `docs/GLION_MYCONET_COMPOSITION.md` sets out
-   the rest of the test for a two-way version, with the terms other fields
-   use.
+   For Glion[MycoNet] the founder chose the wording "a one-way composite
+   architecture, not yet a coupled one"
+   ([decision 0042](../decisions/0042-model-releases-on-hugging-face.md)). A
+   composite is called a new architecture of its own only when it is coupled
+   and shows a measured new ability: the technical lead's proposal, open for
+   the founder in STATUS. Two checks bear on the wiring:
+   - **The feedback check:** run the shell twice over the same inputs, once
+     with the inner model's own answers and once with changed ones. The
+     changes reach every part of an answer the shell reads, refusals
+     included, across its range (confidence at both extremes, for example).
+     If what the shell passes the inner model differs, influence runs back:
+     name the channel. If it is the same, no feedback was found under those
+     changes. Read that together with the shell's code, since a fixed set of
+     changes can miss a loop.
+   - **The replay test:** a separate copy of the inner model, fed the prompts
+     and contexts the composite itself received, for the calls the shell
+     forwards, gives the same answers as the inner model inside. It matches whenever the inner model is reached only
+     through its interface and gets its inputs unchanged, so it checks that,
+     not the wiring: a loop that closes through the shell's gate alone passes
+     it. A recording taken from inside always matches, and shows nothing.
+
+   Each check has a negative control that it must catch. Glion[MycoNet] is the
+   first example. Glion's `docs/GLION_MYCONET_COMPOSITION.md` sets out what a
+   coupled version must show (the measurement planned in advance, each
+   channel cut, each side replaced by a stub, a stable loop) and the terms
+   other fields use; those conditions apply to every composite. An ability
+   that needs training can be shown by a recorded, reproducible run as well
+   as by a test CI runs.
 8. **The licence is CC0-1.0,** as in the source repositories, and the card
    credits who designed and built the model.
 
@@ -125,7 +141,7 @@ MycoNet (2026-12-31: Glion #10, MycoNet #5), and are recorded in
     The version is the one the model's repository states (its README or
     package metadata). A composition built from another model's repository
     takes that repository's version, and its card names the commit of each
-    inner model it was tested with; a two-way version gets a new version or
+    inner model it was tested with; a coupled version gets a new version or
     name of its own. When a package is rebuilt, the contents of its
     `Ready/<Name>/` folder are replaced, not added to.
 12. **Each post is the founder's decision,** package by package, because a
