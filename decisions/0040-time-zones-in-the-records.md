@@ -6,7 +6,7 @@
 - **Recorded by:** Claude, technical lead
 - **Changes:** [standards/writing.md](../standards/writing.md) (the line on
   dates and times, and "People"), [P8](../protocols/P8-access.md#peoples-data)
-  (the founder's information), and adds his time zone to
+  (the founder's information); and adds his time zone to
   [decision 0010](0010-the-founders-information-is-public.md)'s list
 
 ## Context
