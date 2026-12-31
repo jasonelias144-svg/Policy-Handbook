@@ -1,5 +1,6 @@
 """The Drive packer must refuse a folder that differs from its manifest."""
 import contextlib
+import errno
 import hashlib
 import io
 import json
@@ -49,6 +50,15 @@ elif mode == "int-just-after-open":
         os.kill(me, signal.SIGINT)
         return f
     pack.open = opened
+elif mode.startswith("int-after-mkdir-"):  # Ctrl-C as the Nth folder is made
+    nth, made = int(mode.rsplit("-", 1)[1]), []
+    real_mkdir = os.mkdir
+    def mkdir(*args, **kwargs):
+        real_mkdir(*args, **kwargs)
+        made.append(1)
+        if len(made) == nth:
+            os.kill(me, signal.SIGINT)
+    os.mkdir = mkdir
 elif mode == "kill-in-check":
     reads = []
     def hook(*args):
@@ -322,7 +332,6 @@ class Pack(TestCase):
             with self.assertRaisesRegex(pack.PackError, "is a file, not a folder"):
                 pack.pack(t / "file", "M", "v1", t / "M")
 
-
     def test_manifest_paths_listed_once_as_text(self):
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
@@ -366,7 +375,6 @@ class Pack(TestCase):
                 finally:
                     pack.read_back = real
                 self.assertFalse((t / "out").exists(), hook.__name__)
-
 
     def test_repeated_keys_and_malformed_entries_are_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -507,10 +515,6 @@ class Pack(TestCase):
         """Run the packer's main() in a child Python, with one hook set by mode,
         so that a signal the packer fails to catch can't end the test run."""
         return subprocess.run(self.child_args(mode, t, files), capture_output=True, text=True, timeout=60)
-
-    def stats(r):
-        lines = [line for line in r.stdout.splitlines() if line.startswith("stats ")]
-        return json.loads(lines[-1][len("stats "):])
 
     def private_folders(self, out):
         return sorted(out.glob(".M.partial-*")) if out.is_dir() else []
@@ -683,6 +687,171 @@ class Pack(TestCase):
             self.assertEqual(list(elsewhere.iterdir()), [])
             self.assertEqual(list((t / "out-moved").iterdir()), [])
 
+    def test_an_interrupt_as_a_folder_is_made_is_cleaned_up(self):
+        if os.name != "posix":
+            self.skipTest("POSIX signals only")
+        # The 1st and 2nd folders made are deep/ and deep/out/; the 3rd is the private folder.
+        for n in (1, 2, 3):
+            with tempfile.TemporaryDirectory() as tmp:
+                t = Path(tmp)
+                r = self.run_child(f"int-after-mkdir-{n}", t)
+                self.assertIn("KeyboardInterrupt", r.stderr, n)
+                self.assertFalse((t / "deep").exists(), n)
+
+    def test_an_interrupt_in_the_zip_build_is_passed_on(self):
+        real = zipfile.ZipFile.open
+
+        def open_then_interrupt(self, name, mode="r", *args, **kwargs):
+            handle = real(self, name, mode, *args, **kwargs)
+            if mode == "w":
+                raise KeyboardInterrupt  # the member stays open, as when Ctrl-C lands there
+            return handle
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            zipfile.ZipFile.open = open_then_interrupt
+            try:
+                with self.assertRaises(KeyboardInterrupt):
+                    pack.pack(t / "out", "M", "v1", t / "M")
+            finally:
+                zipfile.ZipFile.open = real
+            self.assertFalse((t / "out").exists())
+
+    def test_a_cleanup_that_cannot_look_is_reported_not_a_traceback(self):
+        real_read_back, real_exists = pack.read_back, Path.exists
+
+        def fail(*args):
+            real_read_back(*args)
+            raise OSError("disk gone")
+
+        def exists(path, *args, **kwargs):
+            if path.name.startswith(".M.partial-"):
+                raise OSError(errno.EIO, "Input/output error", str(path))
+            return real_exists(path, *args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            err = io.StringIO()
+            pack.read_back, Path.exists = fail, exists
+            try:
+                with contextlib.redirect_stderr(err):
+                    result = pack.main(["pack", str(t / "out"), f"M:v1:{t / 'M'}"])
+            finally:
+                pack.read_back, Path.exists = real_read_back, real_exists
+            self.assertEqual(result, 1)
+            self.assertIn("could not remove", err.getvalue())
+            self.assertIn("some files could not be removed", err.getvalue())
+
+    def test_a_refused_mode_change_still_writes_the_release(self):
+        real = pack.os.chmod
+
+        def refuse(*args, **kwargs):
+            raise PermissionError(errno.EPERM, "Operation not permitted")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            err = io.StringIO()
+            pack.os.chmod = refuse
+            try:
+                with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(pack.main(["pack", str(t / "out"), f"M:v1:{t / 'M'}"]), 0)
+            finally:
+                pack.os.chmod = real
+            self.assertTrue((t / "out" / "M" / "M-v1-c0ffee1.zip").is_file())
+            self.assertIn("its mode can't be set", err.getvalue())
+            self.assertEqual((t / "out" / "M").stat().st_mode & 0o777, 0o700)
+
+    def test_the_release_keeps_the_mode_of_an_empty_destination(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            (t / "out" / "M").mkdir(parents=True)
+            os.chmod(t / "out" / "M", 0o750)
+            pack.pack(t / "out", "M", "v1", t / "M")
+            self.assertEqual((t / "out" / "M").stat().st_mode & 0o7777, 0o750)
+
+    def test_a_setgid_out_is_inherited_as_a_new_folder_would(self):
+        if not sys.platform.startswith("linux"):
+            self.skipTest("Linux setgid folders only")
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            (t / "out").mkdir()
+            os.chmod(t / "out", 0o2775)
+            (t / "out" / "fresh").mkdir()
+            usual = (t / "out" / "fresh").stat().st_mode & 0o7777
+            (t / "out" / "fresh").rmdir()
+            if not usual & 0o2000:
+                self.skipTest("this file system does not pass on setgid")
+            pack.pack(t / "out", "M", "v1", t / "M")
+            self.assertEqual((t / "out" / "M").stat().st_mode & 0o7777, usual)
+
+    def test_a_note_on_a_closed_stderr_does_not_stop_the_run(self):
+        if os.name != "posix":
+            self.skipTest("POSIX pipes only")
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            (t / "out" / ".M.partial-left0000").mkdir(parents=True)  # so the run has a note to print
+            r, w = os.pipe()
+            os.close(r)
+            try:
+                p = subprocess.run([sys.executable, "-I", "-B", pack.__file__, str(t / "out"), f"M:v1:{t / 'M'}"],
+                                   stdout=subprocess.DEVNULL, stderr=w, timeout=60)
+            finally:
+                os.close(w)
+            self.assertEqual(p.returncode, 0)
+            self.assertTrue((t / "out" / "M" / "M-v1-c0ffee1.zip").is_file())
+
+    def test_an_interrupt_names_the_releases_kept(self):
+        real = pack.read_back
+
+        def interrupt_the_second(zpath, *rest):
+            real(zpath, *rest)
+            if zpath.name.startswith("N-"):
+                raise KeyboardInterrupt
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            build(t / "N", {"README.md": b"# card\n"}, name="N")
+            err = io.StringIO()
+            pack.read_back = interrupt_the_second
+            try:
+                with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+                    with self.assertRaises(KeyboardInterrupt):
+                        pack.main(["pack", str(t / "out"), f"M:v1:{t / 'M'}", f"N:v1:{t / 'N'}"])
+            finally:
+                pack.read_back = real
+            self.assertIn("interrupted; kept: M", err.getvalue())
+            self.assertNotIn("could not remove", err.getvalue())  # OUT holds M now: not this run's to remove
+            self.assertTrue((t / "out" / "M" / "M-v1-c0ffee1.zip").is_file())
+            self.assertFalse((t / "out" / "N").exists())
+            self.assertEqual(sorted(p.name for p in (t / "out").iterdir()), ["M"])
+
+    def test_a_folder_it_made_that_now_holds_another_file_is_left_quietly(self):
+        real = pack.read_back
+
+        def someone_adds_a_file_to_out_then_fail(zpath, *rest):
+            (t / "out" / "notes.txt").write_text("not the packer's")
+            raise pack.PackError("read-back failed")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            err = io.StringIO()
+            pack.read_back = someone_adds_a_file_to_out_then_fail
+            try:
+                with contextlib.redirect_stderr(err):
+                    self.assertEqual(pack.main(["pack", str(t / "out"), f"M:v1:{t / 'M'}"]), 1)
+            finally:
+                pack.read_back = real
+            self.assertEqual(sorted(p.name for p in (t / "out").iterdir()), ["notes.txt"])
+            self.assertNotIn("could not remove", err.getvalue())
+
     def test_create_never_replaces_a_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "x"
@@ -715,14 +884,14 @@ class Pack(TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
             build(t / "M", {"README.md": b"# card\n"})
-            (t / "victim" / "b" / "M").mkdir(parents=True)
+            (t / "victim" / "b").mkdir(parents=True)  # empty: rmdir would remove it, through the link
             pack.read_back = swap_a_parent_then_fail
             try:
                 with self.assertRaisesRegex(pack.PackError, "read-back failed"):
                     pack.pack(t / "a" / "b", "M", "v1", t / "M")
             finally:
                 pack.read_back = real
-            self.assertTrue((t / "victim" / "b" / "M").is_dir())
+            self.assertTrue((t / "victim" / "b").is_dir())
 
     def test_cleanup_removes_no_file_through_a_swapped_folder(self):
         real = pack.read_back
@@ -787,7 +956,7 @@ class Pack(TestCase):
                                    text=True, timeout=60, preexec_fn=lambda: os.close(2))
                 self.assertEqual((p.returncode, p.stdout), (code, ""), args)
 
-    def test_one_sigterm_ends_a_read_stuck_in_the_system_before_the_first_folder(self):
+    def test_one_sigterm_ends_a_read_stuck_in_the_system(self):
         # A FUSE folder whose daemon never answers stands in for a stalled
         # network folder: the read waits inside the system, where only a signal
         # left at its default action can end it. Needs root and /dev/fuse.
@@ -892,12 +1061,10 @@ class Pack(TestCase):
             self.assertEqual(sorted(p.name for p in (t / "out").iterdir()), ["M"])
 
     def test_the_full_output_path_is_printed(self):
-        import contextlib
-        import io as stdio
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
             build(t / "M", {"README.md": b"# card\n"})
-            printed = stdio.StringIO()
+            printed = io.StringIO()
             with contextlib.redirect_stdout(printed):
                 self.assertEqual(pack.main(["pack", str(t / "out"), f"M:v1:{t / 'M'}"]), 0)
             self.assertIn(str((t / "out" / "M" / "M-v1-c0ffee1.zip").resolve()), printed.getvalue())

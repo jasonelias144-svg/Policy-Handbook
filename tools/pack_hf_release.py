@@ -34,39 +34,44 @@ those real paths.
 
 For the zip and the copies it reads each file once, checks those bytes against
 the manifest again, and builds the zip in memory. It writes the release into a
-new private folder beside OUT/NAME/ (OUT/.NAME.partial-XXXXXXXX, which only its
-owner can open), creating each file there as new, reads the zip back, checks
-every member, both copies, SHA256SUMS.txt and the written bytes, and only then
-renames the folder to OUT/NAME/, in one step. An empty OUT/NAME/ is replaced by
-the rename; anything else found there by then, a symbolic link included, makes
-the rename fail and is left as it is. So OUT/NAME/ is either a complete,
-checked release or not there at all. Packing needs up to about five times the
-release's size in memory.
+new private folder beside OUT/NAME/ (OUT/.NAME.partial-, then 16 random hex
+digits; only its owner can open it, on file systems that keep Unix modes),
+creating each file there as new, reads the zip back, checks every member, both
+copies, SHA256SUMS.txt and the written bytes, and only then renames the folder
+to OUT/NAME/, in one step. An empty OUT/NAME/ is replaced by the rename, and
+the release takes on its mode; anything else found there by then, a symbolic
+link included, makes the rename fail and is left as it is. So OUT/NAME/ is
+either a complete, checked release or as it was before the run (missing, or an
+empty folder). A power cut is another matter: nothing is synced to disk.
+Packing needs up to about five times the release's size in memory.
 
 If anything fails while writing a release, for any reason, it removes the
-private folder, and any folders it made for OUT if they are empty, and stops
-with exit code 1. An interrupt (Ctrl-C) is cleaned up the same way and then
-passed on. It catches no other signal: SIGTERM, SIGHUP or SIGKILL end it at
-once, as they would any program, including in a read or write stuck on a
-stalled network or FUSE folder wherever the system itself can end it (Ctrl-C
-can't, there, since Python catches it). A run ended that way leaves at most its
-private folder, which is not a release and can be deleted (the next run for the
-same NAME says it is there), and any folders it made for OUT. Releases already
-written by the same run are kept. These guarantees assume that nothing else
-writes into OUT while it runs: it checks just before it makes the private
-folder that OUT is still the real folder, and its cleanup removes nothing
-through a folder that has been swapped for a link.
+private folder, and any folders it made for OUT if they are still empty, and
+stops with exit code 1. An interrupt (Ctrl-C) is cleaned up the same way and
+then passed on; every folder is recorded before it is made, so an interrupt at
+any moment is cleaned up, though a second one during the cleanup can stop it.
+It catches no other signal: SIGTERM, SIGHUP or SIGKILL end it at once, as they
+would any program, including in a read or write stuck on a stalled network or
+FUSE folder wherever the system itself can end it (Ctrl-C can't, there, since
+Python catches it). A run ended that way leaves at most its private folder,
+which is not a release and can be deleted (the next run for the same NAME says
+it is there), and any folders it made for OUT. Releases already written by the
+same run are kept. These guarantees assume that nothing else writes into OUT
+while it runs: it checks just before it makes the private folder that OUT is
+still the real folder, and its cleanup removes nothing through a folder that
+has been swapped for a link.
 """
 import hashlib
 import io
 import json
 import math
+import errno
 import os
 import re
+import secrets
 import shutil
 import stat
 import sys
-import tempfile
 import unicodedata
 import zipfile
 import zlib
@@ -130,7 +135,7 @@ def fold(text):
 
 
 def resolved(path):
-    """The real path, symbolic links followed; a loop or an unreadable path is refused."""
+    """The real path, symbolic links followed; a path that can't be resolved is refused."""
     try:
         return Path(path).resolve()
     except (OSError, RuntimeError) as e:
@@ -241,22 +246,22 @@ def pack(out, name, version, folder):
     then rename it to OUT/NAME/. Returns (zip path, its SHA-256, file count)."""
     folder = Path(folder)
     manifest, files, dest, raw = check(out, name, version, folder)
-    made, tmp = [], None
+    made, private = [], []  # each recorded before it is made, so an interrupt can't skip one
     try:
         make_folders(dest.parent, made)
-        if dest.parent.is_symlink() or resolved(dest.parent) != dest.parent:
-            raise PackError(f"{dest.parent} changed after it was checked")
         left = sorted(p.name for p in dest.parent.glob(f".{name}.partial-*"))
         if left:
-            say(f"{dest.parent}: {', '.join(left)} left by a run that was stopped; "
-                "not a release, and it can be deleted")
-        tmp = Path(tempfile.mkdtemp(prefix=f".{name}.partial-", dir=dest.parent))
+            say(f"{dest.parent}: {', '.join(left)} left by a run that was stopped, or by one "
+                "still running; not a release, and once no other run is going it can be deleted")
+        if dest.parent.is_symlink() or resolved(dest.parent) != dest.parent:
+            raise PackError(f"{dest.parent} changed after it was checked")
+        tmp = make_private(dest.parent, name, private)
         zname, zsha = write(tmp, name, version, folder, manifest, files, raw)
         publish(tmp, dest)
-        tmp = None  # it is OUT/NAME/ now
+        private.clear()  # it is OUT/NAME/ now
         return dest / zname, zsha, len(files)
     except BaseException as e:
-        failures = clean(tmp, made)
+        failures = clean(private, made)
         if isinstance(e, PackError) or not isinstance(e, Exception):
             raise
         kept = "some files could not be removed (see above)" if failures else "nothing kept"
@@ -272,11 +277,25 @@ def make_folders(dest, made):
             break
         missing.append(parent)
     for path in reversed(missing):
+        made.insert(0, path)
         try:
             path.mkdir()
         except FileExistsError:
-            continue
-        made.insert(0, path)
+            made.remove(path)  # someone else made it: not this run's to remove
+
+
+def make_private(parent, name, private):
+    """Make a new folder in parent that only its owner can open, recording its
+    path in private before it is made."""
+    for _ in range(100):
+        path = parent / f".{name}.partial-{secrets.token_hex(8)}"
+        private.append(path)
+        try:
+            os.mkdir(path, 0o700)
+            return path
+        except FileExistsError:
+            private.remove(path)
+    raise PackError(f"{parent}: can't make a private folder there")
 
 
 def create(path, data):
@@ -285,14 +304,16 @@ def create(path, data):
         f.write(data)
 
 
-def clean(tmp, made):
+def clean(private, made):
     """Remove the private folder, whose files this run wrote, then the folders
-    this run made for OUT if they are empty. Nothing is removed through a
-    folder that is no longer the real one. Returns how many could not be
-    removed."""
+    this run made for OUT if they are empty (one that holds something now is
+    not this run's to remove). Nothing is removed through a folder that is no
+    longer the real one. Returns how many could not be removed."""
     failures = 0
-    if tmp is not None and (tmp.exists() or tmp.is_symlink()):
+    for tmp in private:
         try:
+            if not tmp.exists() and not tmp.is_symlink():
+                continue
             if tmp.is_symlink() or resolved(tmp) != tmp:
                 raise OSError(f"{tmp} is no longer the folder this run made")
             shutil.rmtree(tmp)
@@ -305,6 +326,8 @@ def clean(tmp, made):
                 continue
             if path.is_symlink() or resolved(path) != path:
                 raise OSError(f"{path} is no longer the folder this run made")
+            if any(path.iterdir()):
+                continue
             path.rmdir()
         except (OSError, PackError) as e:
             failures += 1
@@ -322,12 +345,22 @@ def write(tmp, name, version, folder, manifest, files, raw):
         raise PackError(f"{folder}: HF_RELEASE.json changed while packing")
     zname = f"{name}-{version}-{manifest['commit'][:7]}.zip"
     buffer = io.BytesIO()
-    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as z:
-        for rel in files:
-            info = zipfile.ZipInfo(rel, date_time=DATE)
-            info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o644 << 16
-            z.writestr(info, data[rel])
+    z = None
+    try:
+        with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as z:
+            for rel in files:
+                info = zipfile.ZipInfo(rel, date_time=DATE)
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = 0o644 << 16
+                z.writestr(info, data[rel])
+    except ValueError as e:
+        # An interrupt inside a member leaves it open, and zipfile then refuses
+        # to close the zip with a ValueError: pass the interrupt on instead.
+        if isinstance(e.__context__, KeyboardInterrupt):
+            if z is not None:
+                z.fp = None  # the zip is dropped: keep zipfile from closing it again when collected
+            raise e.__context__ from None
+        raise
     zbytes = buffer.getvalue()
     zsha = sha(zbytes)
     create(tmp / zname, zbytes)
@@ -359,16 +392,34 @@ def read_back(zpath, dest, data, zsha):
 def publish(tmp, dest):
     """Rename the checked private folder to dest in one step. dest must still be
     missing or an empty folder: the rename replaces an empty folder and fails
-    on anything else, a link included, which it leaves as it is."""
+    on anything else, a link included, which it leaves as it is. First the
+    folder is given the mode dest would have: an empty dest's own, or else the
+    one a new folder gets (with the setgid bit it inherited, if any)."""
     try:
-        mask = os.umask(0)
-        os.umask(mask)
-        os.chmod(tmp, 0o777 & ~mask)  # the mode a new folder gets
-        if os.name == "nt" and dest.is_dir() and not dest.is_symlink():
+        before = os.lstat(dest)
+    except FileNotFoundError:
+        before = None
+    except OSError as e:
+        raise PackError(f"{dest}: can't be checked ({e.strerror or e})")
+    folder_before = before is not None and stat.S_ISDIR(before.st_mode)
+    try:
+        if folder_before:
+            mode = stat.S_IMODE(before.st_mode)
+        else:
+            mask = os.umask(0)
+            os.umask(mask)
+            mode = (0o777 & ~mask) | (os.stat(tmp).st_mode & stat.S_ISGID)
+        os.chmod(tmp, mode)
+    except OSError as e:
+        say(f"{tmp}: its mode can't be set ({e.strerror or e}); the release stays readable only by its owner")
+    try:
+        if os.name == "nt" and folder_before:
             dest.rmdir()  # Windows renames only onto a missing name; this fails if dest holds anything
         os.rename(tmp, dest)
     except OSError as e:
-        raise PackError(f"{dest}: {e.strerror or e}; it changed after it was checked")
+        if e.errno in (errno.ENOTEMPTY, errno.EEXIST, errno.ENOTDIR, errno.EISDIR):
+            raise PackError(f"{dest}: {e.strerror}; it changed after it was checked")
+        raise PackError(f"{dest}: can't be written ({e.strerror or e})")
 
 
 def main(argv):
