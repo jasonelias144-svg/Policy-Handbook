@@ -44,10 +44,10 @@ connection strings, and connector URLs that carry a key.
   and so are his time zone
   ([decision 0040](../decisions/0040-time-zones-in-the-records.md)) and the
   details listed in
-  [decision 0041](../decisions/0041-anonymity-is-not-privacy.md): his age, his
-  date of birth where it is relevant, and the years he went to school. His
-  current address and location, and anything else he has not released, stay
-  private.
+  [decision 0041](../decisions/0041-anonymity-is-not-privacy.md): his age
+  (implied, and stated where it is relevant), his date of birth where it is
+  relevant, and the years he went to school. His current address and location,
+  and any other personal information he has not released, stay private.
   Everyone else's follows the rules above.
 
 ## Identity

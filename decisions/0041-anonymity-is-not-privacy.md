@@ -3,7 +3,7 @@
 - **Status:** proposed (waits for the director's confirmation of the final
   text)
 - **Date:** 2026-12-31 UTC (2026-12-30 Pacific)
-- **Decided by:** founder and director, Jason
+- **Decided by:** founder and director, Jason (on acceptance)
 - **Recorded by:** Claude, technical lead
 - **Builds on:** [decision 0040](0040-time-zones-in-the-records.md) (his time
   zone)
@@ -74,25 +74,27 @@ layers", and at 04:44 UTC, on his date of birth:
   - give his date of birth where it is relevant; it is not hidden, and it is
     not added for its own sake;
   - give the years he went to school.
-- **His current address and location, and anything else he has not
-  released, stay private** until he releases them, "as needed, in layers".
+- **His current address and location, and any other personal information he
+  has not released, stay private** until he releases them, "as needed, in
+  layers".
 - **Decision 0016's first exception is read with this.** The details listed
   above are not among the personal data or "the founder's personal
-  circumstances" that it keeps private; everything else of his stays there.
+  circumstances" that it keeps private; the rest of his personal data and
+  circumstances stays there.
 - **Everything else stands.** Other people's personal data stays out
-  ([P8](../protocols/P8-access.md#peoples-data)). What he has shared with one
-  agent only stays with that agent until he releases it, and what he asks to
-  hold back stays private for as long as he asks (decision 0032, item 2).
+  ([P8](../protocols/P8-access.md#peoples-data)), and what he asks to hold
+  back stays private for as long as he asks (decision 0032, item 2).
 
 ## Consequences
 
 - P8's line on the founder's information, and the writing standard's
   "People" rule, point here as well as to decisions 0010 and 0040.
 - Cuts of the details listed above may be undone, each in its own reviewed
-  change; the keep-out list the reviews follow drops those details and keeps
-  the rest.
+  change; the list of what he asked to keep out, which the technical lead's
+  review briefs carry, drops those details and keeps the rest.
 - Reviews of records stop treating these details as a privacy problem; his
-  address, his location, and anything he has not released still are.
+  address, his location, and any other personal information he has not
+  released still are.
 - On acceptance, the status lines of decisions 0010 and 0016 point here.
 
 ## Dissent
