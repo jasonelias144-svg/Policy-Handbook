@@ -26,10 +26,11 @@ collide on file systems that ignore them (case on macOS and Windows, Unicode
 form on macOS); with a whole-number size and a 64-character lowercase
 SHA-256, its commit is a hexadecimal commit id (7 to 40 characters), and its
 name is NAME. It refuses symbolic links, empty folders and anything that is
-not a regular file (HF_RELEASE.json is checked before it is read), an OUT/NAME/ that is a symbolic link, a file or a folder
-that already holds files, and an OUT inside FOLDER. OUT's own symbolic links
-are followed before `..` is applied, so OUT names the folder it really is; the
-paths it prints are those real paths.
+not a regular file (HF_RELEASE.json is checked before it is read), an
+OUT/NAME/ that is a symbolic link, a file or a folder that already holds
+files, and an OUT inside FOLDER. OUT's own symbolic links are followed before
+`..` is applied, so OUT names the folder it really is; the paths it prints are
+those real paths.
 
 For the zip and the copies it reads each file once, checks those bytes against
 the manifest again, and builds the zip in memory. It creates every file it
@@ -40,23 +41,39 @@ five times the release's size in memory.
 
 If anything fails while writing a release, for any reason, it removes the
 files it created for that release, and any folders it made for it if they are
-empty, and stops with exit code 1. While main() runs, an interrupt (Ctrl-C), a
-termination signal (SIGTERM) or a hang-up (SIGHUP) is only recorded when it
-arrives, and acted on at the next step: between files, before each file is
-written and between the checks. So a signal can't come between creating a file
-and recording it, or during the cleanup, and two signals together are acted on
-once. An interrupt is cleaned up and then passed on; SIGTERM and SIGHUP are
-cleaned up and stop it with exit code 128 plus the signal's number. Files are
-compressed and read back in 4 MiB pieces, with a check between pieces, so a
-signal is acted on within seconds even for a large file. The same signal sent
-again (Ctrl-C pressed twice, or SIGTERM sent twice) ends the run at once, as
-the system would, without cleaning up: that is the way out of a step that
-never returns, such as a read from a stalled network folder. A signal that is
-ignored when it starts (as SIGHUP is under nohup) stays ignored. Releases
-already written by the same run are kept. These guarantees assume nothing else
-writes into OUT/NAME/ while it runs: it checks again just before writing that
-OUT/NAME/ is still the real folder, and its cleanup removes nothing through a
-folder that has been swapped for a link, at OUT/NAME/ or above it.
+empty, and stops with exit code 1.
+
+Until it makes its first folder it has written nothing, and an interrupt
+(Ctrl-C), a termination signal (SIGTERM) or a hang-up (SIGHUP) acts as it does
+for any program that doesn't catch it: SIGTERM and SIGHUP end the run where it
+stands, which the system can do even in most reads stuck on a stalled network
+or FUSE folder. From the first folder until the run ends, the three are only
+recorded when they arrive, and acted on at the next step: between files, before
+each file is written and between the checks. So a signal can't come between
+creating a file and recording it, or during the cleanup, and two signals
+together are acted on once. An interrupt is cleaned up and then passed on;
+SIGTERM and SIGHUP are cleaned up and stop it with exit code 128 plus the
+signal's number. Files are compressed and read back in 4 MiB pieces, with a
+check between pieces, so on a local disk a signal is acted on within seconds
+for files of up to a few GiB: reading a whole file to check its size and hash,
+hashing the zip and writing it are single steps, which take longer for larger
+files and on slow storage. The same signal sent again, a second or more after
+the first (Ctrl-C pressed again, or SIGTERM sent again), ends the run at once,
+as the system would, without cleaning up. A copy that comes sooner is taken as
+the same signal: GNU timeout sends SIGTERM to the packer and then to its
+process group, and a launcher may pass on a Ctrl-C that the terminal also
+sends. The repeat ends a step that waits for something that never comes, such
+as a pipe that is never written. It does not end a read or write stuck inside
+the system itself, as on a stalled network or FUSE folder: no signal the packer
+catches wakes such a step. After the first folder only SIGKILL (kill -9) ends
+it, and not even that once a FUSE daemon has taken the request; the files it
+had written are then left in OUT/NAME/ and must be removed by hand. A signal
+that is ignored when it starts (as SIGHUP is under nohup) stays ignored.
+Releases already written by the same run are kept. These guarantees assume
+nothing else writes into OUT/NAME/ while it runs: it checks again just before
+writing that OUT/NAME/ is still the real folder, and its cleanup removes
+nothing through a folder that has been swapped for a link, at OUT/NAME/ or
+above it.
 """
 import hashlib
 import io
@@ -67,6 +84,7 @@ import re
 import signal
 import stat
 import sys
+import time
 import unicodedata
 import zipfile
 import zlib
@@ -74,6 +92,7 @@ from pathlib import Path
 
 DATE = (2026, 12, 31, 0, 0, 0)
 CHUNK = 4 * 1024 * 1024  # bytes compressed or read back between two checkpoints
+REPEAT = 1.0  # seconds: a copy of a signal sooner than this is the same signal
 WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 COMMIT = re.compile(r"[0-9a-f]{7,40}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
@@ -95,18 +114,31 @@ class Stopped(BaseException):
 
 CAUGHT = [getattr(signal, n) for n in ("SIGINT", "SIGTERM", "SIGHUP") if hasattr(signal, n)]
 received = []  # signals recorded since main() began
+recorded_at = {}  # when each was first recorded (time.monotonic())
+
+
+def forget_signals():
+    received.clear()
+    recorded_at.clear()
 
 
 def note(signum, frame):
-    """main()'s signal handler: record the signal and nothing else. The same
-    signal again ends the run at once, as the system would, without cleaning
-    up, for a step that never returns to a checkpoint."""
+    """main()'s signal handler, from the first folder on: record the signal and
+    nothing else. The same signal sent again REPEAT seconds or more after the
+    first ends the run at once, as the system would, without cleaning up: a way
+    out of a step that waits for something that never comes, but not of one
+    stuck inside the system. A copy that comes sooner is the same signal (GNU
+    timeout sends SIGTERM to the packer and then to its process group)."""
+    now = time.monotonic()
     if signum in received:
+        if now - recorded_at[signum] < REPEAT:
+            return
         if os.name == "posix":
             signal.signal(signum, signal.SIG_DFL)
             os.kill(os.getpid(), signum)
         os._exit(128 + signum)
     received.append(signum)
+    recorded_at[signum] = now
 
 
 def checkpoint():
@@ -119,8 +151,10 @@ def checkpoint():
 
 def catch_signals():
     """Record SIGINT, SIGTERM and SIGHUP instead of acting on them at once.
-    A signal that is ignored stays ignored. Returns the handlers to restore."""
-    received.clear()
+    main() calls it just before the first folder is made; until then they keep
+    the actions they had. A signal that is ignored stays ignored. Returns the
+    handlers to restore."""
+    forget_signals()
     previous = {}
     for signum in CAUGHT:
         try:
@@ -134,7 +168,10 @@ def catch_signals():
 
 
 def say(message):
-    """Print to stderr; a closed terminal (EIO) or broken pipe does not stop the run."""
+    """Print to stderr; a closed terminal (EIO) or broken pipe does not stop the
+    run, and with no stderr at all (2>&-) nothing is printed."""
+    if sys.stderr is None:
+        return
     try:
         print(f"pack_hf_release: {message}", file=sys.stderr)
     except (OSError, ValueError):
@@ -284,10 +321,14 @@ def check(out, name, version, folder):
     return manifest, files, dest, raw
 
 
-def pack(out, name, version, folder):
+def pack(out, name, version, folder, before_writing=None):
+    """Write one release. before_writing, if given, is called just before the
+    first folder is made: main() uses it to start recording signals."""
     folder = Path(folder)
     manifest, files, dest, raw = check(out, name, version, folder)
     made, created = [], []
+    if before_writing is not None:
+        before_writing()
     try:
         make_folders(dest, made)
         if dest.is_symlink() or resolved(dest) != dest or any(dest.iterdir()):
@@ -431,9 +472,21 @@ def read_back(zpath, dest, data, zsha):
 
 def main(argv):
     if len(argv) < 3:
-        print(f"usage: {USAGE}", file=sys.stderr)
+        if sys.stderr is not None:
+            try:
+                print(f"usage: {USAGE}", file=sys.stderr)
+            except (OSError, ValueError):
+                pass
         return 2
-    previous = catch_signals()
+    forget_signals()
+    previous = {}  # the handlers to restore, once recording has started
+    started = []
+
+    def start_recording():
+        if not started:
+            started.append(True)
+            previous.update(catch_signals())
+
     written = []
     try:
         specs = []
@@ -449,7 +502,7 @@ def main(argv):
             check(argv[1], *parts)
         for parts in specs:
             checkpoint()
-            path, zsha, count = pack(argv[1], *parts)
+            path, zsha, count = pack(argv[1], *parts, before_writing=start_recording)
             written.append(parts[0])
             try:
                 print(f"{path}: {path.stat().st_size} bytes, {count} files, sha256 {zsha}")
@@ -473,12 +526,35 @@ def main(argv):
         say("interrupted" + (f"; kept: {', '.join(written)}" if written else ""))
         raise
     finally:
-        received.clear()
+        forget_signals()
         sigint = getattr(signal, "SIGINT", None)
         for signum in sorted(previous, key=lambda n: n == sigint):  # SIGINT last
             signal.signal(signum, previous[signum])
     return 0
 
 
+def settle_output():
+    """Flush stdout and stderr. If that fails (a closed terminal or pipe, or a
+    full disk), point them at os.devnull: what could not be printed is dropped,
+    and Python's own flush at exit can't change the exit code, which says
+    whether the releases were written and checked."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.flush()
+        except (OSError, ValueError, AttributeError):
+            try:
+                devnull = os.open(os.devnull, os.O_WRONLY)
+                try:
+                    os.dup2(devnull, stream.fileno())
+                finally:
+                    os.close(devnull)
+            except (OSError, ValueError, AttributeError):
+                pass
+
+
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    try:
+        code = main(sys.argv)
+    finally:
+        settle_output()
+    sys.exit(code)
