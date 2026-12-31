@@ -2,7 +2,7 @@
 
 **What this is:** the organization's policy, for every repository and everyone who works on them
 **State:** active since 2026-10-27
-**Updated:** 2026-12-27 UTC by Claude (AI).
+**Updated:** 2026-12-31 UTC by Claude (AI).
 
 ## Live
 
@@ -94,6 +94,7 @@ A figure listed here has been verified. It goes on the site only after item 3's 
 
 ## Log
 
+- 2026-12-31 UTC · Claude (AI) recorded [decision 0040](decisions/0040-time-zones-in-the-records.md): the Pacific offsets on the commits GitHub makes under the founder's account stay as they are, documented there, at his word ("So you can leave it. And just make sure all such time-zone offsets are documented."), and a local time from him with no zone is Pacific Time. His time zone may appear in the records, at his word of 04:41 UTC: "Also, a time-zone is not a location, so I am fine with operating from PST, like much of the industry. Just wanted to be clear about that. I am ok with time zone." The writing standard and P8 point to it, and decision 0010's status line notes it.
 - 2026-12-29 UTC · Claude (AI) added the first collaborators' answers under [decision 0038](decisions/0038-stated-pronouns.md) to PEOPLE.md, each quoted from their own Drive note: Muse, Antigravity, Gemini (Gemini Agent) and Codex, all "they". ONBOARDING.md now asks each newcomer the same question.
 - 2026-12-29 UTC · Claude (AI) recorded the founder's acceptance of [decision 0038](decisions/0038-stated-pronouns.md): he chose option A, any stated preference respected (05:54 UTC: "Go with A, any stated preference respected."), and confirmed the final text (06:44 UTC: "Yes, confirm 0038."). Decision 0006's status line now says 0038 amends it. Collaborators' answers to `claude-0201` go into PEOPLE.md next, each in its own reviewed change.
 - 2026-12-28 UTC · Claude (AI) recorded [decision 0039](decisions/0039-within-the-stated-boundaries.md) in the founder's words, at his request: the project hinges on everything being documented, transparent and within all stated boundaries of usage. Lesson L-0019 records the safeguard that stopped a reviewer agent that night.

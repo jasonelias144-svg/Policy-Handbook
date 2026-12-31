@@ -55,7 +55,10 @@ linked from the README.
 
 - Lead with the outcome, then the evidence, then what's left.
 - Name things exactly: file paths, commands, pull request numbers, commit SHAs.
-- Dates as `YYYY-MM-DD`; times in UTC unless a local time is stated.
+- Dates as `YYYY-MM-DD`; times in UTC unless a local time is stated. The
+  founder works in Pacific Time, and the commits GitHub makes under his
+  account carry a Pacific offset, `-07:00` or `-08:00`
+  ([decision 0040](../decisions/0040-time-zones-in-the-records.md)).
 
 ## People
 
@@ -74,7 +77,9 @@ linked from the README.
   [PEOPLE.md, "Pronouns"](../PEOPLE.md#pronouns); what of a
   person's is public is in [P8, "People's data"](../protocols/P8-access.md#peoples-data);
   and for the founder, his pronouns and what of his is public rest on
-  [decision 0010](../decisions/0010-the-founders-information-is-public.md).
+  [decision 0010](../decisions/0010-the-founders-information-is-public.md) and,
+  for his time zone,
+  [decision 0040](../decisions/0040-time-zones-in-the-records.md).
   Check there, not in your own notes ([L-0015](../LESSONS.md)).
 - Name AI contributors by product ("ChatGPT", "Claude", "Grok"), and say when
   something was written by an AI.

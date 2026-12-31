@@ -1,6 +1,7 @@
 # 0010. The founder's own information is public
 
-- **Status:** accepted
+- **Status:** accepted; [decision 0040](0040-time-zones-in-the-records.md) adds
+  his time zone
 - **Date:** 2026-11-27
 - **Decided by:** founder, Jason
 - **Recorded by:** Claude (technical lead)
