@@ -230,5 +230,50 @@ class Pack(TestCase):
                 pack.pack(t / "file", "M", "v1", t / "M")
 
 
+    def test_manifest_paths_listed_once_as_text(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            good = json.loads((t / "M" / "HF_RELEASE.json").read_text())
+            wrong = {"path": "README.md", "bytes": 999, "sha256": "0" * 64}
+            for files, message in (([wrong] + good["files"], "more than once"),
+                                   (good["files"] + [wrong], "more than once"),
+                                   (good["files"] + [{"path": 7, "bytes": 1, "sha256": "0" * 64}], "text paths")):
+                m = dict(good, files=files)
+                (t / "M" / "HF_RELEASE.json").write_text(json.dumps(m))
+                with self.assertRaisesRegex(pack.PackError, message):
+                    pack.pack(t / "out", "M", "v1", t / "M")
+            self.assertFalse((t / "out").exists())
+
+    def test_out_inside_the_folder_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            with self.assertRaisesRegex(pack.PackError, "inside"):
+                pack.pack(t / "M" / "out", "M", "v1", t / "M")
+            self.assertFalse((t / "M" / "out").exists())
+
+    def test_checksum_file_is_read_back(self):
+        real = pack.read_back
+
+        def damage_sums_then_check(zpath, dest, *rest):
+            (dest / "SHA256SUMS.txt").write_text("0" * 64 + "  x.zip\n")
+            return real(zpath, dest, *rest)
+
+        def unexpected(*args):
+            raise NotImplementedError("compression type 99")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            for hook in (damage_sums_then_check, unexpected):
+                pack.read_back = hook
+                try:
+                    self.assertEqual(pack.main(["pack", str(t / "out"), f"M:v1:{t / 'M'}"]), 1)
+                finally:
+                    pack.read_back = real
+                self.assertFalse((t / "out").exists(), hook.__name__)
+
+
 if __name__ == "__main__":
     main()

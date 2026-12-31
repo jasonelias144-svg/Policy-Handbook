@@ -19,20 +19,22 @@ OUT/NAME/, which must be empty or missing, with:
 It checks every release before writing any, and stops, writing nothing,
 unless each folder holds exactly the files its manifest lists (plus the
 manifest itself), each a regular file with the listed size and hash, the
-manifest lists README.md, its commit is a hexadecimal commit id (7 to 40
-characters), and its name is NAME. It refuses symbolic links, empty folders
-and anything that is not a regular file, and an OUT/NAME/ that already holds
-files, or a path that is not valid UTF-8. It reads each file once and builds
-the zip and both copies from those bytes, checked again against the
-manifest. The zip is written under a temporary name; it reads it back, checks
-every member against those bytes, checks the copies and the checksum, and
-only then gives the zip its name. If anything fails while writing a release,
+manifest lists README.md and lists each path once, as text that is valid
+UTF-8, its commit is a hexadecimal commit id (7 to 40 characters), and its
+name is NAME. It refuses symbolic links, empty folders and anything that is
+not a regular file, an OUT/NAME/ that already holds files or is a file, and
+an OUT inside FOLDER. For the zip and the copies it reads each file once,
+checks those bytes against the manifest again, and builds the zip in memory.
+It writes the zip under a temporary name, reads it back, checks every member,
+both copies, SHA256SUMS.txt and the written bytes, and only then gives the
+zip its name. If anything fails while writing a release,
 for any reason, it removes what it wrote for that release (and any folders
 it made for it) and stops with exit code 1; an interrupt is cleaned up the
 same way and then passed on. Releases already written by the same run are
 kept.
 """
 import hashlib
+import io
 import json
 import os
 import re
@@ -59,22 +61,31 @@ def check_folder(folder, name):
     """Return (manifest, sorted file list) if the folder matches its manifest."""
     try:
         manifest = json.loads((folder / "HF_RELEASE.json").read_text(encoding="utf-8"))
-        listed = {e["path"]: e for e in manifest["files"]}
+        entries = manifest["files"]
+        listed = {e["path"]: e for e in entries}
         commit = manifest["commit"]
         for entry in listed.values():
             int(entry["bytes"]), str(entry["sha256"])
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError, RecursionError):
         raise PackError(f"{folder}: no readable HF_RELEASE.json")
+    if not isinstance(entries, list) or not all(isinstance(path, str) for path in listed):
+        raise PackError(f"{folder}: the manifest's files are not a list of text paths")
+    if len(listed) != len(entries):
+        raise PackError(f"{folder}: the manifest lists a path more than once")
     if "README.md" not in listed:
         raise PackError(f"{folder}: the manifest lists no README.md (the card)")
-    for path in folder.rglob("*"):
-        if path.is_symlink():
-            raise PackError(f"{folder}: {path.relative_to(folder)} is a symbolic link")
-        if path.is_dir():
-            if not any(path.iterdir()):
-                raise PackError(f"{folder}: {path.relative_to(folder)} is an empty folder")
-        elif not path.is_file():
-            raise PackError(f"{folder}: {path.relative_to(folder)} is not a regular file")
+    try:
+        found = list(folder.rglob("*"))
+        for path in found:
+            if path.is_symlink():
+                raise PackError(f"{folder}: {path.relative_to(folder)} is a symbolic link")
+            if path.is_dir():
+                if not any(path.iterdir()):
+                    raise PackError(f"{folder}: {path.relative_to(folder)} is an empty folder")
+            elif not path.is_file():
+                raise PackError(f"{folder}: {path.relative_to(folder)} is not a regular file")
+    except OSError as e:
+        raise PackError(f"{folder}: can't list its files ({e.strerror or e})")
     for path in listed:
         try:
             path.encode("utf-8")
@@ -82,7 +93,7 @@ def check_folder(folder, name):
             raise PackError(f"{folder}: {path!r} is not a valid UTF-8 path")
     if manifest.get("name") != name:
         raise PackError(f"{folder}: manifest names {manifest.get('name')!r}, not {name!r}")
-    files = sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file())
+    files = sorted(p.relative_to(folder).as_posix() for p in found if p.is_file())
     expected = sorted(set(listed) | {"HF_RELEASE.json"})
     if files != expected:
         extra = sorted(set(files) - set(expected))
@@ -113,10 +124,16 @@ def check(out, name, version, folder):
             raise PackError(f"not a plain name or version: {word!r}")
     manifest, files = check_folder(Path(folder), name)
     dest = Path(os.path.abspath(Path(out) / name))
-    if dest.exists() and not dest.is_dir():
-        raise PackError(f"{dest} is a file, not a folder")
-    if dest.is_dir() and any(dest.iterdir()):
-        raise PackError(f"{dest} already holds files; pack into an empty folder")
+    source = Path(os.path.abspath(folder))
+    if dest == source or source in dest.parents:
+        raise PackError(f"{dest} is inside {source}; pack outside the release folder")
+    try:
+        if dest.exists() and not dest.is_dir():
+            raise PackError(f"{dest} is a file, not a folder")
+        if dest.is_dir() and any(dest.iterdir()):
+            raise PackError(f"{dest} already holds files; pack into an empty folder")
+    except OSError as e:
+        raise PackError(f"{dest}: can't be checked ({e.strerror or e})")
     return manifest, files, dest
 
 
@@ -163,15 +180,18 @@ def write(dest, name, version, folder, manifest, files):
         raise PackError(f"{folder}: HF_RELEASE.json changed while packing")
     zname = f"{name}-{version}-{manifest['commit'][:7]}.zip"
     partial = dest / (zname + ".partial")
-    with zipfile.ZipFile(partial, "w", zipfile.ZIP_DEFLATED) as z:
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as z:
         for rel in files:
             info = zipfile.ZipInfo(rel, date_time=DATE)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             z.writestr(info, data[rel])
+    zbytes = buffer.getvalue()
+    zsha = sha(zbytes)
+    partial.write_bytes(zbytes)
     for copied in ("README.md", "HF_RELEASE.json"):
         (dest / copied).write_bytes(data[copied])
-    zsha = sha(partial.read_bytes())
     (dest / "SHA256SUMS.txt").write_text(f"{zsha}  {zname}\n", encoding="utf-8")
     read_back(partial, dest, data, zsha)
     partial.rename(dest / zname)
@@ -181,7 +201,8 @@ def write(dest, name, version, folder, manifest, files):
 
 
 def read_back(zpath, dest, data, zsha):
-    """Open the written zip and check every member, the copies and the checksum."""
+    """Open the written zip and check every member, the copies, SHA256SUMS.txt
+    and the written bytes against the zip built in memory."""
     with zipfile.ZipFile(zpath) as z:
         if sorted(z.namelist()) != sorted(data):
             raise PackError(f"{zpath.name}: the zip's file list differs from the folder")
@@ -191,8 +212,11 @@ def read_back(zpath, dest, data, zsha):
     for copied in ("README.md", "HF_RELEASE.json"):
         if (dest / copied).read_bytes() != data[copied]:
             raise PackError(f"{dest / copied}: differs from the zip")
+    zname = zpath.name[:-len(".partial")] if zpath.name.endswith(".partial") else zpath.name
+    if (dest / "SHA256SUMS.txt").read_text(encoding="utf-8") != f"{zsha}  {zname}\n":
+        raise PackError(f"{dest / 'SHA256SUMS.txt'}: differs from the zip's checksum")
     if sha(zpath.read_bytes()) != zsha:
-        raise PackError(f"{zpath.name}: differs from its checksum")
+        raise PackError(f"{zpath.name}: differs from the zip that was built")
 
 
 def main(argv):
