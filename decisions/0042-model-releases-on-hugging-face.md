@@ -13,11 +13,14 @@ On 2026-12-31 the project prepared its first models for Hugging Face: Glion,
 MycoNet and Glion[MycoNet], untrained, shared as they stand for others to
 train (Glion #10, MycoNet #5). The founder asked to "record the process for
 future builds". He also set the order: "So I would imagine starting with Glion and MycoNet. And later bringing in Mycelia and other project architectures. We'll save the NeuroMod release for last, even though the code is already in the repos, let's wait until we post the first NeuroMod model, probably some Judan version, or something along those lines, we can work to that point. So everything besides NeuroMod first." An independent check that day found that
-Glion[MycoNet], as packaged, is a one-way composite: Glion's shell filters
-prompts, and MycoNet inside it behaves exactly as MycoNet alone. The founder
-had asked, "if this model composition: Glion[MycoNet] does nothing to warrant
-being considered its own unique architecture, we should say that", and chose
-the wording "a one-way composite architecture, not yet a coupled one".
+Glion[MycoNet], as packaged, is a one-way composite: Glion's shell decides
+which prompts MycoNet sees, and MycoNet inside it behaves exactly as MycoNet
+alone. The founder had asked, "if this model composition: Glion[MycoNet] does
+nothing to warrant being considered its own unique architecture, we should
+say that", and then chose the wording: "Yes, use the one-way composite
+wording". A survey of other fields' terms the same day led the technical lead
+to say "two-way" rather than a bare "coupled" for the next step, and to add a
+feedback check to the replay test.
 
 GOVERNANCE.md lets the technical lead change protocols, and asks that a change
 that alters how people work be noted in a decision record so the director sees
@@ -40,9 +43,9 @@ P6 gains a section, [Model releases on Hugging Face](../protocols/P6-releases.md
 what the model's repository holds, what a card says, how a package is built,
 checked, staged on the Drive, posted, verified, recorded and taken down. Each
 post, and the account it goes to, stays the founder's decision. A composed
-model is a composite architecture, and is called a new architecture of its own
-only when tests show its parts are coupled and it does something they don't
-do alone; until then its card calls it a one-way composite.
+model is a composite, and is called a new architecture of its own only when
+tests show influence between its parts runs both ways and it does something
+they don't do alone; until then its card calls it a one-way composite.
 `tools/pack_hf_release.py` stages a built folder on the Drive.
 
 ## Consequences
