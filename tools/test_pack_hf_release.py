@@ -528,6 +528,11 @@ class Pack(TestCase):
         finally:
             fresh.rmdir()
 
+    def odd_mode(self, parent):
+        """A folder mode that differs from the one a new folder gets in parent,
+        under any umask."""
+        return 0o700 if self.new_folder_mode(parent) & 0o777 != 0o700 else 0o750
+
     def test_a_killed_run_leaves_no_release(self):
         if os.name != "posix":
             self.skipTest("POSIX signals only")
@@ -796,13 +801,14 @@ class Pack(TestCase):
             calls.append(mode)
             return real(path, mode & ~0o2000, *args, **kwargs)  # as a system does for a non-member
 
-        for dest_mode in (None, 0o750):  # None: the mode a new folder gets, so nothing to set
+        for odd in (False, True):  # False: the mode a new folder gets, so nothing to set
             with tempfile.TemporaryDirectory() as tmp:
                 t = Path(tmp)
                 build(t / "M", {"README.md": b"# card\n"})
                 (t / "out").mkdir()
                 usual = self.new_folder_mode(t / "out")
                 (t / "out" / "M").mkdir()
+                dest_mode = self.odd_mode(t / "out") if odd else None
                 want = usual if dest_mode is None else dest_mode | 0o2000
                 os.chmod(t / "out" / "M", want)
                 if (t / "out" / "M").stat().st_mode & 0o7777 != want:
@@ -818,11 +824,11 @@ class Pack(TestCase):
                 if dest_mode is None:
                     self.assertEqual(calls, [])
                     self.assertEqual((t / "out" / "M").stat().st_mode & 0o7777, usual)
-                    self.assertNotIn("can't be set", err.getvalue())
+                    self.assertNotIn("can't be given to the release", err.getvalue())
                 else:
                     self.assertEqual(calls, [want])
-                    self.assertIn("can't be set", err.getvalue())  # the dropped bit is noticed and said
-                    self.assertEqual((t / "out" / "M").stat().st_mode & 0o7777, 0o750)
+                    self.assertIn("can't be given to the release", err.getvalue())  # the dropped bit is noticed and said
+                    self.assertEqual((t / "out" / "M").stat().st_mode & 0o7777, dest_mode)
 
     def test_a_refused_mode_change_still_writes_the_release(self):
         real = pack.os.chmod
@@ -834,8 +840,8 @@ class Pack(TestCase):
             t = Path(tmp)
             build(t / "M", {"README.md": b"# card\n"})
             (t / "out" / "M").mkdir(parents=True)
-            os.chmod(t / "out" / "M", 0o750)  # an empty destination: the only case with a mode to set
             usual = self.new_folder_mode(t / "out")
+            os.chmod(t / "out" / "M", self.odd_mode(t / "out"))  # an empty destination: the only case with a mode to set
             err = io.StringIO()
             pack.os.chmod = refuse
             try:
@@ -844,7 +850,7 @@ class Pack(TestCase):
             finally:
                 pack.os.chmod = real
             self.assertTrue((t / "out" / "M" / "M-v1-c0ffee1.zip").is_file())
-            self.assertIn("can't be set", err.getvalue())
+            self.assertIn("can't be given to the release", err.getvalue())
             self.assertEqual((t / "out" / "M").stat().st_mode & 0o7777, usual)
 
     def test_the_release_keeps_the_mode_of_an_empty_destination(self):
@@ -852,9 +858,10 @@ class Pack(TestCase):
             t = Path(tmp)
             build(t / "M", {"README.md": b"# card\n"})
             (t / "out" / "M").mkdir(parents=True)
-            os.chmod(t / "out" / "M", 0o750)
+            odd = self.odd_mode(t / "out")
+            os.chmod(t / "out" / "M", odd)
             pack.pack(t / "out", "M", "v1", t / "M")
-            self.assertEqual((t / "out" / "M").stat().st_mode & 0o7777, 0o750)
+            self.assertEqual((t / "out" / "M").stat().st_mode & 0o7777, odd)
 
     def test_a_setgid_out_is_inherited_as_a_new_folder_would(self):
         if not sys.platform.startswith("linux"):
@@ -1205,6 +1212,112 @@ class Pack(TestCase):
             self.assertEqual(len(self.private_folders(t / "out")), 1)  # left, as after a SIGTERM
             self.assertFalse((t / "out" / "M").exists())
 
+    def test_an_interrupt_as_rmtree_closes_a_folder_is_held_not_lost(self):
+        real_read_back, real_rmtree, real_close = pack.read_back, pack.shutil.rmtree, os.close
+        sent = []
+
+        def fail(*args):
+            real_read_back(*args)
+            raise pack.PackError("read-back failed")
+
+        def close_then_interrupted(fd):
+            real_close(fd)
+            if not sent:
+                sent.append(fd)
+                raise KeyboardInterrupt  # as Python takes a Ctrl-C when close returns; 3.11 and 3.12's rmtree then fail with EBADF
+
+        def rmtree(path, *args, **kwargs):
+            os.close = close_then_interrupted
+            try:
+                return real_rmtree(path, *args, **kwargs)
+            finally:
+                os.close = real_close
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            err = io.StringIO()
+            pack.read_back, pack.shutil.rmtree = fail, rmtree
+            try:
+                with contextlib.redirect_stderr(err), self.assertRaises(KeyboardInterrupt):
+                    pack.main(["pack", str(t / "deep" / "out"), f"M:v1:{t / 'M'}"])
+            finally:
+                pack.read_back, pack.shutil.rmtree, os.close = real_read_back, real_rmtree, real_close
+            self.assertTrue(sent)
+            self.assertFalse((t / "deep").exists())
+            self.assertNotIn("Bad file descriptor", err.getvalue())
+            self.assertIn("read-back failed", err.getvalue())
+
+    def test_a_second_interrupt_in_a_later_step_stops_the_cleanup(self):
+        real_read_back, real_rmtree, real_remove_made = pack.read_back, pack.shutil.rmtree, pack.remove_made
+        interrupts = []
+
+        def fail(*args):
+            real_read_back(*args)
+            raise pack.PackError("read-back failed")
+
+        def rmtree_interrupted_once(path, *args, **kwargs):
+            if not interrupts:
+                interrupts.append("rmtree")
+                raise KeyboardInterrupt
+            return real_rmtree(path, *args, **kwargs)
+
+        def remove_made_interrupted_once(path):
+            if len(interrupts) == 1:
+                interrupts.append("remove_made")
+                raise KeyboardInterrupt  # a second Ctrl-C, in another step
+            return real_remove_made(path)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            pack.read_back, pack.shutil.rmtree, pack.remove_made = fail, rmtree_interrupted_once, remove_made_interrupted_once
+            try:
+                with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(KeyboardInterrupt):
+                    pack.pack(t / "deep" / "out", "M", "v1", t / "M")
+            finally:
+                pack.read_back, pack.shutil.rmtree, pack.remove_made = real_read_back, real_rmtree, real_remove_made
+            self.assertEqual(interrupts, ["rmtree", "remove_made"])
+            self.assertEqual(self.private_folders(t / "deep" / "out"), [])  # the first was held: its step finished
+            self.assertTrue((t / "deep" / "out").is_dir())  # the second stopped the cleanup
+
+    def test_an_empty_destination_of_another_user_is_refused(self):
+        if not hasattr(os, "geteuid") or os.geteuid() != 0:
+            self.skipTest("needs root, to give a folder to another user")
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            (t / "out" / "M").mkdir(parents=True)
+            os.chown(t / "out" / "M", 65534, 65534)
+            with self.assertRaisesRegex(pack.PackError, "belongs to another user; pack into"):  # refused in the checks
+                pack.pack(t / "out", "M", "v1", t / "M")
+            self.assertEqual((t / "out" / "M").stat().st_uid, 65534)
+            self.assertEqual(list((t / "out" / "M").iterdir()), [])
+            self.assertEqual(self.private_folders(t / "out"), [])
+
+    def test_an_empty_destination_given_to_another_user_during_the_write_is_left(self):
+        if not hasattr(os, "geteuid") or os.geteuid() != 0:
+            self.skipTest("needs root, to give a folder to another user")
+        real = pack.read_back
+
+        def give_the_destination_away(*args):
+            os.chown(t / "out" / "M", 65534, 65534)
+            return real(*args)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            (t / "out" / "M").mkdir(parents=True)
+            pack.read_back = give_the_destination_away
+            try:
+                with self.assertRaisesRegex(pack.PackError, "belongs to another user now"):
+                    pack.pack(t / "out", "M", "v1", t / "M")
+            finally:
+                pack.read_back = real
+            self.assertEqual((t / "out" / "M").stat().st_uid, 65534)
+            self.assertEqual(list((t / "out" / "M").iterdir()), [])
+            self.assertEqual(self.private_folders(t / "out"), [])
+
     def test_a_folder_someone_else_made_first_is_not_removed(self):
         real_read_back, real_mkdir = pack.read_back, Path.mkdir
 
@@ -1271,7 +1384,8 @@ class Pack(TestCase):
                 tmp_folder.mkdir(parents=True)
                 (tmp_folder / "README.md").write_bytes(b"# card\n")
                 dest.mkdir()
-                os.chmod(dest, 0o750)
+                odd = self.odd_mode(t / "out")
+                os.chmod(dest, odd)
                 pack.os.rename, Path.rmdir = rename, rmdir
                 pack.os.name = "nt"  # only publish() reads it; the paths stay POSIX ones
                 try:
@@ -1281,8 +1395,23 @@ class Pack(TestCase):
                     pack.os.name, pack.os.rename, Path.rmdir = real_name, real_rename, real_rmdir
                 self.assertTrue(dest.is_dir(), raised)
                 self.assertEqual(list(dest.iterdir()), [], raised)
-                self.assertEqual(dest.stat().st_mode & 0o7777, 0o750, raised)
+                self.assertEqual(dest.stat().st_mode & 0o7777, odd, raised)
                 self.assertTrue((tmp_folder / "README.md").is_file(), raised)
+
+    def test_on_windows_a_missing_destination_is_simply_renamed_to(self):
+        real_name = pack.os.name
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            tmp_folder, dest = t / "out" / ".M.partial-0123456789abcdef", t / "out" / "M"
+            tmp_folder.mkdir(parents=True)
+            (tmp_folder / "README.md").write_bytes(b"# card\n")
+            pack.os.name = "nt"  # only publish() reads it
+            try:
+                pack.publish(tmp_folder, dest)
+            finally:
+                pack.os.name = real_name
+            self.assertEqual((dest / "README.md").read_bytes(), b"# card\n")
+            self.assertFalse(tmp_folder.exists())
 
     def test_a_destination_swapped_while_the_zip_is_built_is_refused(self):
         real = pack.matches

@@ -27,10 +27,10 @@ form on macOS); with a whole-number size and a 64-character lowercase
 SHA-256, its commit is a hexadecimal commit id (7 to 40 characters), and its
 name is NAME. It refuses symbolic links, empty folders and anything that is
 not a regular file (HF_RELEASE.json is checked before it is read), an
-OUT/NAME/ that is a symbolic link, a file or a folder that already holds
-files, and an OUT inside FOLDER. OUT's own symbolic links are followed before
-`..` is applied, so OUT names the folder it really is; the paths it prints are
-those real paths.
+OUT/NAME/ that is a symbolic link, a file, a folder that already holds
+files or an empty folder that belongs to another user, and an OUT inside
+FOLDER. OUT's own symbolic links are followed before `..` is applied, so OUT
+names the folder it really is; the paths it prints are those real paths.
 
 For the zip and the copies it reads each file once, checks those bytes against
 the manifest again, and builds the zip in memory. It writes the release into a
@@ -47,7 +47,8 @@ symbolic link included, makes the rename fail and is left as it is. So
 OUT/NAME/ is either a complete, checked release or as it was before the run
 (missing, or an empty folder). On Windows, which renames only onto a missing
 name, an empty OUT/NAME/ is removed just before the rename and made again if
-the rename fails; a kill at that instant leaves it missing. A power cut is
+the rename fails or is interrupted (a note says so if it can't be); a kill at
+that instant leaves it missing. A power cut is
 another matter: nothing is synced to disk. Packing needs up to about five
 times the release's size in memory.
 
@@ -56,9 +57,10 @@ private folder, and any folders it made for OUT if they are still empty, and
 stops with exit code 1. An interrupt (Ctrl-C) is cleaned up the same way and
 then passed on: every folder is recorded before it is made, and an interrupt
 that lands while the cleanup is removing a folder is held, once, until the
-cleanup is done. One that lands at another moment of a failure or of the
-cleanup (in a slow call that then fails, say, or as the cleanup starts) can
-stop the cleanup, which then leaves what a SIGTERM leaves. It catches no other
+cleanup is done, unless that removal then fails. One that lands at another
+moment of a failure or of the cleanup (in a slow call that then fails, say,
+or before the cleanup's first removal) can stop the cleanup, which then
+leaves what a SIGTERM leaves. It catches no other
 signal: SIGTERM, SIGHUP or SIGKILL end it at once, as they
 would any program, including in a read or write stuck on a stalled network or
 FUSE folder wherever the system itself can end it (Ctrl-C can't, there, since
@@ -245,6 +247,8 @@ def check(out, name, version, folder):
             raise PackError(f"{dest} is a file, not a folder")
         if dest.is_dir() and any(dest.iterdir()):
             raise PackError(f"{dest} already holds files; pack into an empty folder")
+        if dest.is_dir() and not owned(dest.stat()):
+            raise PackError(f"{dest} belongs to another user; pack into a missing folder or an empty one of your own")
     except OSError as e:
         raise PackError(f"{dest}: can't be checked ({e.strerror or e})")
     return manifest, files, dest, raw
@@ -340,9 +344,11 @@ def remove_made(path):
 def clean(private, made):
     """Remove the private folder, whose files this run wrote, then the folders
     this run made for OUT if they are empty. Nothing is removed through a
-    folder that is no longer the real one. A Ctrl-C during the cleanup is held
-    until it is done (the step it stopped is tried again) and then passed on; a
-    second one stops it. Returns how many could not be removed."""
+    folder that is no longer the real one. A Ctrl-C that lands while a folder
+    is being removed is held, once: that step is tried again, the cleanup goes
+    on, and the interrupt is passed on at the end. One that lands at another
+    moment of the cleanup, or a second one, stops it. Returns how many could
+    not be removed."""
     failures = 0
     held = None
     for step, paths in ((remove_private, private), (remove_made, made)):
@@ -356,6 +362,11 @@ def clean(private, made):
                         raise
                     held = e
                 except (OSError, PackError) as e:
+                    if isinstance(e.__context__, KeyboardInterrupt):  # rmtree on 3.11 and 3.12 can turn one into EBADF
+                        if held is not None:
+                            raise e.__context__ from None
+                        held = e.__context__
+                        continue
                     failures += 1
                     say(f"could not remove {path}: {e}")
                     break
@@ -418,6 +429,12 @@ def read_back(zpath, dest, data, zsha):
         raise PackError(f"{zpath.name}: differs from the zip that was built")
 
 
+def owned(st):
+    """Whether this run's user owns the file st describes (always, where the
+    system has no user ids)."""
+    return not hasattr(os, "geteuid") or st.st_uid == os.geteuid()
+
+
 def publish(tmp, dest):
     """Rename the checked private folder to dest in one step. dest must still be
     missing or an empty folder: the rename replaces an empty folder and fails
@@ -434,6 +451,8 @@ def publish(tmp, dest):
     except OSError as e:
         raise PackError(f"{dest}: can't be checked ({e.strerror or e})")
     folder_before = before is not None and stat.S_ISDIR(before.st_mode)
+    if folder_before and not owned(before):
+        raise PackError(f"{dest}: it belongs to another user now; it changed after it was checked")
     if folder_before:
         want = stat.S_IMODE(before.st_mode)
         try:
@@ -442,7 +461,7 @@ def publish(tmp, dest):
                 if stat.S_IMODE(os.stat(tmp).st_mode) != want:
                     raise OSError(errno.EPERM, f"the system set {oct(stat.S_IMODE(os.stat(tmp).st_mode))}, not {oct(want)}")
         except OSError as e:
-            say(f"{tmp}: the mode of the empty {dest.name} it replaces can't be set ({e.strerror or e}); "
+            say(f"{dest}: the empty folder's mode can't be given to the release ({e.strerror or e}); "
                 "the release keeps the mode the system gave it")
     removed = False
     try:
