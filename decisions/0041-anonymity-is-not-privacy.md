@@ -20,10 +20,10 @@
 
 Decision 0010 made public the founder's name, email addresses, account names
 and pronouns, and decision 0040 his time zone. Hints of his age were kept out
-of the records, as a kind of detail he had asked to keep out: one was cut,
-for example, from his own message about a teacher. On 2026-12-31, at 04:23
-UTC, he wrote that such details are "more concerns of anonymity than
-privacy":
+of the records, as a kind of detail he had asked to keep out: one was cut
+(a-mathematical-theory-of-opposites #17), for example, from his own message
+about a teacher. On 2026-12-31, at 04:23 UTC, he wrote that such details are
+"more concerns of anonymity than privacy":
 
 > We must understand that my days of anonymity are probably going to be over
 > soon. And those details are more concerns of anonymity than privacy. I
