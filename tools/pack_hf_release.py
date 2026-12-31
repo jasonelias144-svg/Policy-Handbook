@@ -40,8 +40,9 @@ itself must be writable and the release gets the mode, group and default
 access list a new OUT/NAME/ gets. It creates each file there as new, reads the
 zip back, checks every member, both copies, SHA256SUMS.txt and the written
 bytes, and only then renames the folder to OUT/NAME/, in one step. An empty
-OUT/NAME/ is replaced by the rename, and the release takes on its mode (not
-its owner, group or access list); anything else found there by then, a
+OUT/NAME/ is replaced by the rename, and the release is given its mode first
+if that differs (not its owner, group or access list; a note says so if the
+mode can't be given); anything else found there by then, a
 symbolic link included, makes the rename fail and is left as it is. So
 OUT/NAME/ is either a complete, checked release or as it was before the run
 (missing, or an empty folder). On Windows, which renames only onto a missing
@@ -53,10 +54,12 @@ times the release's size in memory.
 If anything fails while writing a release, for any reason, it removes the
 private folder, and any folders it made for OUT if they are still empty, and
 stops with exit code 1. An interrupt (Ctrl-C) is cleaned up the same way and
-then passed on. Every folder is recorded before it is made, and an interrupt
-that lands during the cleanup of a failure is held until the cleanup is done,
-so one interrupt is cleaned up wherever it lands; a second one during the
-cleanup stops it. It catches no other signal: SIGTERM, SIGHUP or SIGKILL end it at once, as they
+then passed on: every folder is recorded before it is made, and an interrupt
+that lands while the cleanup is removing a folder is held, once, until the
+cleanup is done. One that lands at another moment of a failure or of the
+cleanup (in a slow call that then fails, say, or as the cleanup starts) can
+stop the cleanup, which then leaves what a SIGTERM leaves. It catches no other
+signal: SIGTERM, SIGHUP or SIGKILL end it at once, as they
 would any program, including in a read or write stuck on a stalled network or
 FUSE folder wherever the system itself can end it (Ctrl-C can't, there, since
 Python catches it). A run ended that way leaves at most its private folder,
@@ -420,9 +423,10 @@ def publish(tmp, dest):
     missing or an empty folder: the rename replaces an empty folder and fails
     on anything else, a link included, which it leaves as it is. The private
     folder was made as a new folder there would be; one that replaces an empty
-    dest is first given that folder's mode. On Windows, which renames only
-    onto a missing name, an empty dest is removed just before the rename and
-    made again if the rename fails."""
+    dest is first given that folder's mode, if it differs, and the mode is
+    checked after. On Windows, which renames only onto a missing name, an
+    empty dest is removed just before the rename and made again if the rename
+    fails or is interrupted."""
     try:
         before = os.lstat(dest)
     except FileNotFoundError:
@@ -431,16 +435,20 @@ def publish(tmp, dest):
         raise PackError(f"{dest}: can't be checked ({e.strerror or e})")
     folder_before = before is not None and stat.S_ISDIR(before.st_mode)
     if folder_before:
+        want = stat.S_IMODE(before.st_mode)
         try:
-            os.chmod(tmp, stat.S_IMODE(before.st_mode))
+            if stat.S_IMODE(os.stat(tmp).st_mode) != want:
+                os.chmod(tmp, want)  # a system may drop the setgid bit here: checked below
+                if stat.S_IMODE(os.stat(tmp).st_mode) != want:
+                    raise OSError(errno.EPERM, f"the system set {oct(stat.S_IMODE(os.stat(tmp).st_mode))}, not {oct(want)}")
         except OSError as e:
             say(f"{tmp}: the mode of the empty {dest.name} it replaces can't be set ({e.strerror or e}); "
-                "the release keeps the mode a new folder gets")
+                "the release keeps the mode the system gave it")
     removed = False
     try:
         if os.name == "nt" and folder_before:
+            removed = True  # set first: an interrupt as rmdir returns must still make dest again
             dest.rmdir()  # this fails if dest holds anything
-            removed = True
         os.rename(tmp, dest)
     except BaseException as e:
         if removed:

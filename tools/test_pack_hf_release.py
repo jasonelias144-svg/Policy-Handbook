@@ -634,7 +634,7 @@ class Pack(TestCase):
             self.assertEqual(self.private_folders(t / "out"), [])
 
     def test_a_new_destination_gets_the_mode_a_new_folder_gets(self):
-        for umask in (0o022, 0o027, 0o077):
+        for umask in (0o022, 0o027, 0o077, 0o002, 0o000):
             with tempfile.TemporaryDirectory() as tmp:
                 t = Path(tmp)
                 build(t / "M", {"README.md": b"# card\n"})
@@ -762,6 +762,67 @@ class Pack(TestCase):
                 self.assertIn("could not remove", err.getvalue(), target)
                 self.assertIn("Input/output error", err.getvalue(), target)
                 self.assertIn("some files could not be removed", err.getvalue(), target)
+
+    def test_a_default_access_list_on_out_is_honoured_as_for_a_new_folder(self):
+        if not sys.platform.startswith("linux") or not hasattr(os, "setxattr"):
+            self.skipTest("Linux access lists only")
+        import struct
+        # system.posix_acl_default for u::rwx,g::rwx,o::r-x (version 2; tag, perm, id per entry)
+        acl = struct.pack("<I", 2) + b"".join(struct.pack("<HHI", tag, perm, 0xFFFFFFFF)
+                                              for tag, perm in ((0x01, 7), (0x04, 7), (0x20, 5)))
+        for umask in (0o022, 0o077):
+            with tempfile.TemporaryDirectory() as tmp:
+                t = Path(tmp)
+                build(t / "M", {"README.md": b"# card\n"})
+                (t / "out").mkdir()
+                try:
+                    os.setxattr(t / "out", "system.posix_acl_default", acl)
+                except OSError:
+                    self.skipTest("this file system keeps no access lists")
+                old = os.umask(umask)
+                try:
+                    usual = self.new_folder_mode(t / "out")
+                    pack.pack(t / "out", "M", "v1", t / "M")
+                finally:
+                    os.umask(old)
+                self.assertEqual(usual & 0o070, 0o070, oct(umask))  # the access list, not the umask, set the group's access
+                self.assertEqual((t / "out" / "M").stat().st_mode & 0o7777, usual, oct(umask))
+
+    def test_an_empty_destinations_mode_is_set_only_if_it_differs_and_checked(self):
+        real = pack.os.chmod
+        calls = []
+
+        def chmod_that_drops_setgid(path, mode, *args, **kwargs):
+            calls.append(mode)
+            return real(path, mode & ~0o2000, *args, **kwargs)  # as a system does for a non-member
+
+        for dest_mode in (None, 0o750):  # None: the mode a new folder gets, so nothing to set
+            with tempfile.TemporaryDirectory() as tmp:
+                t = Path(tmp)
+                build(t / "M", {"README.md": b"# card\n"})
+                (t / "out").mkdir()
+                usual = self.new_folder_mode(t / "out")
+                (t / "out" / "M").mkdir()
+                want = usual if dest_mode is None else dest_mode | 0o2000
+                os.chmod(t / "out" / "M", want)
+                if (t / "out" / "M").stat().st_mode & 0o7777 != want:
+                    self.skipTest("this file system does not keep the setgid bit")
+                calls.clear()
+                err = io.StringIO()
+                pack.os.chmod = chmod_that_drops_setgid
+                try:
+                    with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+                        self.assertEqual(pack.main(["pack", str(t / "out"), f"M:v1:{t / 'M'}"]), 0)
+                finally:
+                    pack.os.chmod = real
+                if dest_mode is None:
+                    self.assertEqual(calls, [])
+                    self.assertEqual((t / "out" / "M").stat().st_mode & 0o7777, usual)
+                    self.assertNotIn("can't be set", err.getvalue())
+                else:
+                    self.assertEqual(calls, [want])
+                    self.assertIn("can't be set", err.getvalue())  # the dropped bit is noticed and said
+                    self.assertEqual((t / "out" / "M").stat().st_mode & 0o7777, 0o750)
 
     def test_a_refused_mode_change_still_writes_the_release(self):
         real = pack.os.chmod
@@ -1087,30 +1148,33 @@ class Pack(TestCase):
         real_read_back, real_rmtree = pack.read_back, pack.shutil.rmtree
         calls = []
 
-        def fail(*args):
-            real_read_back(*args)
-            raise pack.PackError("read-back failed")
-
         def interrupted_once(path, *args, **kwargs):
             calls.append(path)
             if len(calls) == 1:
                 raise KeyboardInterrupt  # as a Ctrl-C landing in a slow rmtree
             return real_rmtree(path, *args, **kwargs)
 
-        with tempfile.TemporaryDirectory() as tmp:
-            t = Path(tmp)
-            build(t / "M", {"README.md": b"# card\n"})
-            err = io.StringIO()
-            pack.read_back, pack.shutil.rmtree = fail, interrupted_once
-            try:
-                with contextlib.redirect_stderr(err), self.assertRaises(KeyboardInterrupt):
-                    pack.main(["pack", str(t / "deep" / "out"), f"M:v1:{t / 'M'}"])
-            finally:
-                pack.read_back, pack.shutil.rmtree = real_read_back, real_rmtree
-            self.assertEqual(len(calls), 2)  # the step it stopped was tried again
-            self.assertFalse((t / "deep").exists())
-            self.assertIn("read-back failed", err.getvalue())  # the failure is still said
-            self.assertIn("interrupted", err.getvalue())
+        for failure, said in ((pack.PackError("read-back failed"), "read-back failed"),
+                              (OSError(errno.EIO, "Input/output error"), "OSError: [Errno 5] Input/output error")):
+            def fail(*args):
+                real_read_back(*args)
+                raise failure
+
+            calls.clear()
+            with tempfile.TemporaryDirectory() as tmp:
+                t = Path(tmp)
+                build(t / "M", {"README.md": b"# card\n"})
+                err = io.StringIO()
+                pack.read_back, pack.shutil.rmtree = fail, interrupted_once
+                try:
+                    with contextlib.redirect_stderr(err), self.assertRaises(KeyboardInterrupt):
+                        pack.main(["pack", str(t / "deep" / "out"), f"M:v1:{t / 'M'}"])
+                finally:
+                    pack.read_back, pack.shutil.rmtree = real_read_back, real_rmtree
+                self.assertEqual(len(calls), 2, said)  # the step it stopped was tried again
+                self.assertFalse((t / "deep").exists(), said)
+                self.assertIn(said, err.getvalue())  # the failure is still said
+                self.assertIn("interrupted", err.getvalue())
 
     def test_a_second_interrupt_during_the_cleanup_stops_it(self):
         real_read_back, real_rmtree = pack.read_back, pack.shutil.rmtree
@@ -1186,29 +1250,39 @@ class Pack(TestCase):
                 self.assertFalse((t / "out").exists(), code)
 
     def test_on_windows_an_empty_destination_is_made_again_if_the_rename_fails(self):
-        real_name, real_rename = pack.os.name, pack.os.rename
+        real_name, real_rename, real_rmdir = pack.os.name, pack.os.rename, Path.rmdir
 
         def refuse(*args, **kwargs):
             raise PermissionError(errno.EACCES, "Access is denied")  # as when a scanner holds a file
 
-        with tempfile.TemporaryDirectory() as tmp:
-            t = Path(tmp)
-            tmp_folder, dest = t / "out" / ".M.partial-0123456789abcdef", t / "out" / "M"
-            tmp_folder.mkdir(parents=True)
-            (tmp_folder / "README.md").write_bytes(b"# card\n")
-            dest.mkdir()
-            os.chmod(dest, 0o750)
-            pack.os.rename = refuse
-            pack.os.name = "nt"  # only publish() reads it; the paths stay POSIX ones
-            try:
-                with self.assertRaisesRegex(pack.PackError, "can't be written"):
-                    pack.publish(tmp_folder, dest)
-            finally:
-                pack.os.name, pack.os.rename = real_name, real_rename
-            self.assertTrue(dest.is_dir())
-            self.assertEqual(list(dest.iterdir()), [])
-            self.assertEqual(dest.stat().st_mode & 0o7777, 0o750)
-            self.assertTrue((tmp_folder / "README.md").is_file())
+        def interrupted(*args, **kwargs):
+            raise KeyboardInterrupt
+
+        def rmdir_then_interrupted(path):
+            real_rmdir(path)
+            raise KeyboardInterrupt  # a Ctrl-C taken as rmdir returns
+
+        cases = [(refuse, real_rmdir, pack.PackError), (interrupted, real_rmdir, KeyboardInterrupt),
+                 (real_rename, rmdir_then_interrupted, KeyboardInterrupt)]
+        for rename, rmdir, raised in cases:
+            with tempfile.TemporaryDirectory() as tmp:
+                t = Path(tmp)
+                tmp_folder, dest = t / "out" / ".M.partial-0123456789abcdef", t / "out" / "M"
+                tmp_folder.mkdir(parents=True)
+                (tmp_folder / "README.md").write_bytes(b"# card\n")
+                dest.mkdir()
+                os.chmod(dest, 0o750)
+                pack.os.rename, Path.rmdir = rename, rmdir
+                pack.os.name = "nt"  # only publish() reads it; the paths stay POSIX ones
+                try:
+                    with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(raised):
+                        pack.publish(tmp_folder, dest)
+                finally:
+                    pack.os.name, pack.os.rename, Path.rmdir = real_name, real_rename, real_rmdir
+                self.assertTrue(dest.is_dir(), raised)
+                self.assertEqual(list(dest.iterdir()), [], raised)
+                self.assertEqual(dest.stat().st_mode & 0o7777, 0o750, raised)
+                self.assertTrue((tmp_folder / "README.md").is_file(), raised)
 
     def test_a_destination_swapped_while_the_zip_is_built_is_refused(self):
         real = pack.matches
