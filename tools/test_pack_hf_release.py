@@ -53,6 +53,35 @@ class Pack(TestCase):
             with self.assertRaisesRegex(pack.PackError, "no readable"):
                 pack.pack(t / "out", "M", "v1", t / "nowhere")
 
+    def test_more_refusals(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n", "a.py": b"x\n"})
+            pack.pack(t / "out", "M", "v1", t / "M")
+            with self.assertRaisesRegex(pack.PackError, "already holds files"):
+                pack.pack(t / "out", "M", "v2", t / "M")
+            for bad in ("v1/../x", "", "v 1"):
+                with self.assertRaisesRegex(pack.PackError, "plain name"):
+                    pack.pack(t / "out2", "M", bad, t / "M")
+            build(t / "N", {"a.py": b"x\n"}, name="N")
+            with self.assertRaisesRegex(pack.PackError, "no README.md"):
+                pack.pack(t / "out3", "N", "v1", t / "N")
+            self.assertFalse((t / "out3").exists())
+            build(t / "K", {"README.md": b"# card\n"}, name="K")
+            m = json.loads((t / "K" / "HF_RELEASE.json").read_text())
+            del m["files"][0]["sha256"]
+            (t / "K" / "HF_RELEASE.json").write_text(json.dumps(m))
+            with self.assertRaisesRegex(pack.PackError, "no readable"):
+                pack.pack(t / "out4", "K", "v1", t / "K")
+            build(t / "L", {"README.md": b"# card\n"}, name="L")
+            (t / "L" / "link.py").symlink_to(t / "M" / "a.py")
+            with self.assertRaisesRegex(pack.PackError, "symbolic link"):
+                pack.pack(t / "out5", "L", "v1", t / "L")
+            build(t / "E", {"README.md": b"# card\n"}, name="E")
+            (t / "E" / "empty").mkdir()
+            with self.assertRaisesRegex(pack.PackError, "empty folder"):
+                pack.pack(t / "out6", "E", "v1", t / "E")
+
     def test_bad_spec(self):
         self.assertEqual(pack.main(["pack", "out", "M:v1"]), 1)
         self.assertEqual(pack.main(["pack", "out"]), 2)

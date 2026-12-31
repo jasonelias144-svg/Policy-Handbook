@@ -42,23 +42,24 @@ apart. Never test against real people's data when made-up data will do.
 ## Model releases on Hugging Face
 
 A model posted to Hugging Face is a release like any other, and these rules
-apply on top of the ones above. They were first used for Glion and MycoNet
-(2026-12-31: Glion #10, MycoNet #5).
+apply on top of the ones above. They come from the first release, of Glion and
+MycoNet (2026-12-31: Glion #10, MycoNet #5), and are recorded in
+[decision 0042](../decisions/0042-model-releases-on-hugging-face.md).
 
 ### What goes into the repository
 
 1. **The release is described in the model's repository:** `hf/release.json`
    lists each release folder (its name on Hugging Face, the files it takes or
    leaves out, its card), and `hf/` holds each card's front matter and
-   introduction. The card is the front matter, then the introduction, then the
-   repository's README.
+   introduction. The card is the front matter, then the introduction, then
+   the repository's README if the release names one.
 2. **The build is `tools/build_hf_release.py`,** the same file in every
    repository that releases a model, with its shared test
    `tests/test_build_hf_release_script.py`. Change it in one repository, then
    copy it byte for byte to the others in the same change. Its docstring says
    what it checks and what it doesn't.
-3. **CI builds every release folder** and runs the model's own tests from
-   inside the built folder, as a downloader would.
+3. **CI builds every release folder** and runs the model's own tests or
+   release check from inside the built folder, as a downloader would.
 
 ### What a card says
 
@@ -69,19 +70,27 @@ apply on top of the ones above. They were first used for Glion and MycoNet
    model does is checked against the code, or by running it. Say "prefers",
    not "avoids", when the code only weights a choice.
 6. **Numbers follow the public site's rule**
-   ([decision 0023](../decisions/0023-numbers-on-the-public-site.md)), because a
-   card is a public page too: none by default, no comparisons with other
-   models, and any number shown is verified, with its test public and linked.
-   This covers the repository README that the card includes.
-7. **A composed model, X[Y], is called an architecture of its own only if it
-   does something its parts don't do alone,** shown by tests that CI runs. One
-   of them is the open-loop check: a copy of the inner model, run on its own on
-   the inputs the shell passes it, must no longer give the same answers. (A
-   recording taken from inside the running composite always matches, so it
-   proves nothing.) Until then its card says plainly that it is a composition,
-   what the composition adds, and that it is not yet a distinct architecture.
-   Glion[MycoNet] is the first example: Glion's `docs/GLION_MYCONET_COMPOSITION.md`
-   sets out the rest of the test for a coupled version.
+   ([decision 0023](../decisions/0023-numbers-on-the-public-site.md)): none
+   by default, no comparisons with other models, and any result shown is
+   verified, listed in the handbook's STATUS, with its test public and
+   linked. This covers the repository README that the card includes. Numbers
+   that describe the code itself (an interface's limits, a file or test
+   count, a command's options) are specifications, as numbers inside an app
+   are in 0023's readings, and may stay where the code shows them. Applying
+   0023 to cards, and this line between results and specifications, are the
+   technical lead's reading, open for the founder in STATUS.
+7. **A composed model, X[Y], is a composite architecture. It is called a new
+   architecture of its own only if its parts are coupled and it does
+   something they don't do alone,** shown by tests that CI runs. One of them
+   is the open-loop check: a copy of the inner model, fed only what the
+   composite itself received (for the inputs the shell lets through), must no
+   longer give the same answers as the inner model inside the composite. A
+   recording taken from inside, or a copy fed what the shell passes on,
+   always matches, so neither proves anything. Until then its card says
+   plainly that it is a one-way composite, not yet a coupled one, and what
+   the composition adds. Glion[MycoNet] is the first example, and Glion's
+   `docs/GLION_MYCONET_COMPOSITION.md` sets out the rest of the test for a
+   coupled version.
 8. **The licence is CC0-1.0,** as in the source repositories, and the card
    credits who designed and built the model.
 
@@ -95,21 +104,37 @@ apply on top of the ones above. They were first used for Glion and MycoNet
     it, and scan it for personal data, keys and private records
     ([P8](P8-access.md)), with a positive control so that a scan that sees
     nothing can't pass.
-11. **Stage it on the project Drive,** in `OP-Hugging-Face/Ready/<Name>/`, with
-    this handbook's `tools/pack_hf_release.py`:
-    `python3 -I tools/pack_hf_release.py <out> <Name>:<version>:dist/hf/<Name>`.
-    It writes the zip, the card, the manifest and the zip's checksum, and
-    stops if the folder differs from its manifest. A composition built from
-    another model's repository takes that repository's version.
+11. **Stage it on the project Drive,** in `OP-Hugging-Face/Ready/<Name>/`,
+    with this handbook's `tools/pack_hf_release.py`, run from the model's
+    repository:
+    `python3 -I <handbook>/tools/pack_hf_release.py <out> <Name>:<version>:dist/hf/<Name>`.
+    It writes the zip, the card, the manifest and the zip's checksum into an
+    empty `<out>/<Name>/`, and stops if the folder differs from its manifest.
+    The version is the one the model's repository states (its README or
+    package metadata). A composition built from another model's repository
+    takes that repository's version, and its card names the commit of each
+    inner model it was tested with; a coupled version gets a new version or
+    name of its own. When a package is rebuilt, the contents of its
+    `Ready/<Name>/` folder are replaced, not added to.
 12. **Each post is the founder's decision,** package by package, because a
-    file posted to a public Hugging Face repository stays in that repository's
-    history even if it is later removed. He also decides the account.
-13. **Post by rebuilding with the real account** (`--owner <account>`, same
-    commit), checking that only the account changed, and uploading the folder
-    as it is: `hf upload <account>/<Name> dist/hf/<Name>`.
+    file posted to a public Hugging Face repository stays in that
+    repository's history even if it is later removed. Making something
+    public is his ([NEEDS-DIRECTOR](../NEEDS-DIRECTOR.md)), and so is the
+    account, and the write access that posting needs: a token kept as P8
+    says, or a connection he has authorised.
+13. **Post by rebuilding with the real account,** from the commit the staged
+    package names: `--owner <account> --commit <commit in HF_RELEASE.json>`.
+    Compare the two manifests: only `README.md` may differ. Create the
+    Hugging Face repository first, on purpose, and check that it is public
+    (`hf upload` creates a missing repository with the account's default
+    visibility). `hf upload` skips files that match the folder's
+    `.gitignore`, so check that no listed file matches it. Then upload the
+    folder as it is: `hf upload <account>/<Name> dist/hf/<Name>`.
 14. **Verify,** as rule 3 of the steps above asks: download the posted
     repository into an empty folder, check every file against
-    `HF_RELEASE.json`, and run the model's checks there.
+    `HF_RELEASE.json` (Hugging Face adds its own `.gitattributes`; no other
+    file may be there), confirm the repository is public, and run the
+    model's checks there. A composition is verified against its posted parts.
 15. **Record it** in the repository's `STATUS.md` under "Live" (date, commit,
     Hugging Face address, verification result), and move the Drive package to
     `OP-Hugging-Face/Posted/` with the address.

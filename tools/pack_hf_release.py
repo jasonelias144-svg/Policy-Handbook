@@ -7,25 +7,31 @@ Usage, from anywhere:
 FOLDER is one folder built by a repository's tools/build_hf_release.py: it
 holds the release's files, its card (README.md) and HF_RELEASE.json, which
 lists every other file with its size and SHA-256. For each release this writes
-OUT/NAME/ with:
+OUT/NAME/, which must be empty or missing, with:
 
 - NAME-VERSION-COMMIT.zip: the folder's files at the top of the zip, sorted,
-  with one fixed date, so the same folder always gives the same zip;
+  with one fixed date, so the same folder gives the same zip (with the same
+  Python and zlib);
 - README.md and HF_RELEASE.json, copied from the folder, to read on the Drive;
 - SHA256SUMS.txt: the zip's own SHA-256.
 
 It stops, and writes nothing for that release, unless the folder holds exactly
-the files its manifest lists (plus the manifest itself), each with the listed
-size and hash, and the manifest's name is NAME. After writing, it reads the zip
-back and checks every file against the manifest again.
+the files its manifest lists (plus the manifest itself), each a regular file
+with the listed size and hash, the manifest lists README.md, and the
+manifest's name is NAME. It refuses symbolic links, empty folders and anything
+that is not a regular file. After writing, it reads the zip back and checks
+every file against the manifest again.
 """
 import hashlib
 import json
+import re
 import sys
 import zipfile
 from pathlib import Path
 
 DATE = (2026, 12, 31, 0, 0, 0)
+WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
+USAGE = "python3 -I tools/pack_hf_release.py OUT NAME:VERSION:FOLDER [NAME:VERSION:FOLDER ...]"
 
 
 class PackError(Exception):
@@ -42,8 +48,20 @@ def check_folder(folder, name):
         manifest = json.loads((folder / "HF_RELEASE.json").read_text(encoding="utf-8"))
         listed = {e["path"]: e for e in manifest["files"]}
         commit = manifest["commit"]
+        for entry in listed.values():
+            int(entry["bytes"]), str(entry["sha256"])
     except (OSError, ValueError, KeyError, TypeError):
         raise PackError(f"{folder}: no readable HF_RELEASE.json")
+    if "README.md" not in listed:
+        raise PackError(f"{folder}: the manifest lists no README.md (the card)")
+    for path in folder.rglob("*"):
+        if path.is_symlink():
+            raise PackError(f"{folder}: {path.relative_to(folder)} is a symbolic link")
+        if path.is_dir():
+            if not any(path.iterdir()):
+                raise PackError(f"{folder}: {path.relative_to(folder)} is an empty folder")
+        elif not path.is_file():
+            raise PackError(f"{folder}: {path.relative_to(folder)} is not a regular file")
     if manifest.get("name") != name:
         raise PackError(f"{folder}: manifest names {manifest.get('name')!r}, not {name!r}")
     files = sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file())
@@ -62,12 +80,17 @@ def check_folder(folder, name):
 
 
 def pack(out, name, version, folder):
+    for word in (name, version):
+        if not WORD.fullmatch(word):
+            raise PackError(f"not a plain name or version: {word!r}")
     folder = Path(folder)
     manifest, files = check_folder(folder, name)
     dest = Path(out) / name
+    if dest.exists() and (not dest.is_dir() or any(dest.iterdir())):
+        raise PackError(f"{dest} already holds files; pack into an empty folder")
     dest.mkdir(parents=True, exist_ok=True)
     zname = f"{name}-{version}-{manifest['commit'][:7]}.zip"
-    with zipfile.ZipFile(dest / zname, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    with zipfile.ZipFile(dest / zname, "w", zipfile.ZIP_DEFLATED) as z:
         for rel in files:
             info = zipfile.ZipInfo(rel, date_time=DATE)
             info.compress_type = zipfile.ZIP_DEFLATED
@@ -89,7 +112,7 @@ def pack(out, name, version, folder):
 
 def main(argv):
     if len(argv) < 3:
-        print(__doc__.strip().split("\n\n")[1], file=sys.stderr)
+        print(f"usage: {USAGE}", file=sys.stderr)
         return 2
     try:
         for spec in argv[2:]:
