@@ -19,32 +19,44 @@ OUT/NAME/, which must be empty or missing, with:
 It checks every release before writing any, and stops, writing nothing, unless
 each folder holds exactly the files its manifest lists (plus the manifest
 itself), each a regular file with the listed size and hash, the manifest
-repeats no key, holds no NaN or Infinity, lists README.md and lists each path
-once, as text that is valid UTF-8, with no two paths that differ only in
-letter case or Unicode form (they would collide on Windows, macOS and the
-Drive), with a whole-number size and a 64-character lowercase SHA-256, its
-commit is a hexadecimal commit id (7 to 40 characters), and its name is NAME.
-It refuses symbolic links, empty folders and anything that is not a regular
-file, an OUT/NAME/ that is a symbolic link, a file or a folder that already
-holds files, and an OUT inside FOLDER. OUT's own symbolic links are followed
-before `..` is applied, so OUT names the folder it really is; the paths it
-prints are those real paths. For the zip and the copies it reads each file
-once, checks those bytes against the manifest again, and builds the zip in
-memory. It creates every file it writes as new, so it never overwrites a file,
-writes the zip under a temporary name, reads it back, checks every member,
-both copies, SHA256SUMS.txt and the written bytes, and only then gives the zip
-its name. Building the zip in memory needs up to about five times the
-release's size in memory. If anything fails while writing a release, for any
-reason, it removes the files it created for that release (and any folders it
-made for it, if they are empty) and stops with exit code 1. An interrupt
-(Ctrl-C) is cleaned up the same way and then passed on; a termination signal
-(SIGTERM, or SIGHUP when the terminal closes) is cleaned up the same way and
-stops it with exit code 128 plus the signal's number. Releases already written
-by the same run are kept.
+repeats no key, holds no NaN or infinite number, lists README.md and lists
+each path once, as text that is valid UTF-8, with no two paths (or folders on
+their paths) that differ only in letter case or Unicode form, since they would
+collide on file systems that ignore case or Unicode form, such as those of
+macOS and Windows; with a whole-number size and a 64-character lowercase
+SHA-256, its commit is a hexadecimal commit id (7 to 40 characters), and its
+name is NAME. It refuses symbolic links, empty folders and anything that is
+not a regular file, an OUT/NAME/ that is a symbolic link, a file or a folder
+that already holds files, and an OUT inside FOLDER. OUT's own symbolic links
+are followed before `..` is applied, so OUT names the folder it really is; the
+paths it prints are those real paths.
+
+For the zip and the copies it reads each file once, checks those bytes against
+the manifest again, and builds the zip in memory. It creates every file it
+writes as new, so it never overwrites a file, writes the zip under a temporary
+name, reads it back, checks every member, both copies, SHA256SUMS.txt and the
+written bytes, and only then gives the zip its name. Packing needs up to about
+five times the release's size in memory.
+
+If anything fails while writing a release, for any reason, it removes the
+files it created for that release, and any folders it made for it if they are
+empty, and stops with exit code 1. While main() runs, an interrupt (Ctrl-C), a
+termination signal (SIGTERM) or a hang-up (SIGHUP) is only recorded when it
+arrives, and acted on at the next step: between files, before each file is
+written and between the checks. So a signal can't come between creating a file
+and recording it, or during the cleanup, and two signals together are acted on
+once. An interrupt is cleaned up and then passed on; SIGTERM and SIGHUP are
+cleaned up and stop it with exit code 128 plus the signal's number. A signal
+that is ignored when it starts (as SIGHUP is under nohup) stays ignored.
+Releases already written by the same run are kept. These guarantees assume
+nothing else writes into OUT/NAME/ while it runs: it checks again just before
+writing that OUT/NAME/ is still the real folder, and its cleanup removes
+nothing through a folder that has been swapped for a link.
 """
 import hashlib
 import io
 import json
+import math
 import os
 import re
 import signal
@@ -66,18 +78,45 @@ class PackError(Exception):
 
 
 class Stopped(BaseException):
-    """A termination signal, raised so that pack() cleans up as for an interrupt."""
+    """A termination signal, acted on at a checkpoint so that pack() cleans up."""
 
     def __init__(self, signum):
         super().__init__(signum)
         self.signum = signum
+        self.during = None  # the release being written, if any
 
 
-def stop(signum, frame):
-    raise Stopped(signum)
+CAUGHT = [getattr(signal, n) for n in ("SIGINT", "SIGTERM", "SIGHUP") if hasattr(signal, n)]
+received = []  # signals recorded since main() began
 
 
-SIGNALS = [getattr(signal, n) for n in ("SIGINT", "SIGTERM", "SIGHUP") if hasattr(signal, n)]
+def note(signum, frame):
+    """main()'s signal handler: record the signal and nothing else."""
+    received.append(signum)
+
+
+def checkpoint():
+    """Act on the first signal recorded: Ctrl-C as an interrupt, others as Stopped."""
+    if received:
+        if received[0] == getattr(signal, "SIGINT", None):
+            raise KeyboardInterrupt
+        raise Stopped(received[0])
+
+
+def catch_signals():
+    """Record SIGINT, SIGTERM and SIGHUP instead of acting on them at once.
+    A signal that is ignored stays ignored. Returns the handlers to restore."""
+    received.clear()
+    previous = {}
+    for signum in CAUGHT:
+        try:
+            current = signal.getsignal(signum)
+            if current in (signal.SIG_IGN, None):
+                continue
+            previous[signum] = signal.signal(signum, note)
+        except (ValueError, OSError):  # not the main thread: leave signals alone
+            pass
+    return previous
 
 
 def sha(data):
@@ -97,9 +136,22 @@ def no_constant(name):
     raise ValueError(f"{name} is not a JSON number")
 
 
+def finite(text):
+    """json parse_float: refuse a number too large to be finite, such as 1e400."""
+    value = float(text)
+    if not math.isfinite(value):
+        raise ValueError(f"{text} is not a finite number")
+    return value
+
+
 def parse_manifest(raw):
     return json.loads(raw.decode("utf-8") if isinstance(raw, bytes) else raw,
-                      object_pairs_hook=unique, parse_constant=no_constant)
+                      object_pairs_hook=unique, parse_constant=no_constant, parse_float=finite)
+
+
+def fold(text):
+    """Unicode's canonical caseless form, NFD(casefold(NFD(text)))."""
+    return unicodedata.normalize("NFD", unicodedata.normalize("NFD", text).casefold())
 
 
 def resolved(path):
@@ -147,12 +199,14 @@ def check_folder(folder, name):
             path.encode("utf-8")
         except UnicodeEncodeError:
             raise PackError(f"{folder}: {path!r} is not a valid UTF-8 path")
-    folded = {}
+    seen = {}
     for path in sorted(set(listed) | {"HF_RELEASE.json"}):
-        key = unicodedata.normalize("NFC", path).casefold()
-        if key in folded:
-            raise PackError(f"{folder}: {folded[key]!r} and {path!r} differ only in letter case or Unicode form")
-        folded[key] = path
+        parts = path.split("/")
+        for i in range(1, len(parts) + 1):
+            prefix = "/".join(parts[:i])
+            first = seen.setdefault(fold(prefix), prefix)
+            if first != prefix:
+                raise PackError(f"{folder}: {first!r} and {prefix!r} differ only in letter case or Unicode form")
     if manifest.get("name") != name:
         raise PackError(f"{folder}: manifest names {manifest.get('name')!r}, not {name!r}")
     files = sorted(p.relative_to(folder).as_posix() for p in found if p.is_file())
@@ -162,6 +216,7 @@ def check_folder(folder, name):
         missing = sorted(set(expected) - set(files))
         raise PackError(f"{folder}: files differ from the manifest (extra {extra}, missing {missing})")
     for path, entry in listed.items():
+        checkpoint()
         matches(folder, path, entry)
     if not isinstance(commit, str) or not COMMIT.fullmatch(commit):
         raise PackError(f"{folder}: the manifest's commit is not a commit id")
@@ -204,58 +259,70 @@ def check(out, name, version, folder):
 def pack(out, name, version, folder):
     folder = Path(folder)
     manifest, files, dest, raw = check(out, name, version, folder)
-    made = []
-    for parent in [dest, *dest.parents]:
-        if parent.exists() or parent.is_symlink():
-            break
-        made.append(parent)
-    created = []
+    made, created = [], []
     try:
-        dest.mkdir(parents=True, exist_ok=True)
+        make_folders(dest, made)
         if dest.is_symlink() or resolved(dest) != dest or any(dest.iterdir()):
             raise PackError(f"{dest} changed after it was checked")
         return write(dest, name, version, folder, manifest, files, raw, created)
     except BaseException as e:
         clean(made, created)
+        if isinstance(e, Stopped) and e.during is None:
+            e.during = name
         if isinstance(e, PackError) or not isinstance(e, Exception):
             raise
         raise PackError(f"{dest}: {type(e).__name__}: {e}; nothing kept") from e
 
 
+def make_folders(dest, made):
+    """Make dest and its missing parents, recording (deepest first) only the
+    folders this run made."""
+    missing = []
+    for parent in [dest, *dest.parents]:
+        if parent.exists() or parent.is_symlink():
+            break
+        missing.append(parent)
+    for path in reversed(missing):
+        try:
+            path.mkdir()
+        except FileExistsError:
+            continue
+        made.insert(0, path)
+
+
 def create(path, data, created):
-    """Write data to a new file; never replace one that exists."""
+    """Write data to a new file and record it; never replace a file that exists.
+    No signal acts between the open and the record: main()'s handler only
+    records a signal, and the next checkpoint() acts on it."""
     with open(path, "xb") as f:
         created.append(path)
         f.write(data)
 
 
 def clean(made, created):
-    """Remove the files pack() created, and the folders it made if they are empty.
-    Signals wait until it is done."""
-    masked = hasattr(signal, "pthread_sigmask")
-    if masked:
-        old = signal.pthread_sigmask(signal.SIG_BLOCK, SIGNALS)
-    try:
-        for path in reversed(created):
-            try:
-                path.unlink(missing_ok=True)
-            except OSError as e:
-                print(f"pack_hf_release: could not remove {path}: {e}", file=sys.stderr)
-        for path in made:
-            try:
-                if path.is_dir() and not path.is_symlink():
-                    path.rmdir()
-            except OSError as e:
-                print(f"pack_hf_release: could not remove {path}: {e}", file=sys.stderr)
-    finally:
-        if masked:
-            signal.pthread_sigmask(signal.SIG_SETMASK, old)
+    """Remove the files pack() created, then the folders it made if they are
+    empty. Nothing is removed through a folder that is no longer the real one."""
+    for path in reversed(created):
+        try:
+            if path.parent.is_symlink() or resolved(path.parent) != path.parent:
+                raise OSError(f"{path.parent} is no longer the folder it was written into")
+            path.unlink(missing_ok=True)
+        except (OSError, PackError) as e:
+            print(f"pack_hf_release: could not remove {path}: {e}", file=sys.stderr)
+    for path in made:
+        try:
+            if path.is_dir() and not path.is_symlink():
+                path.rmdir()
+        except OSError as e:
+            print(f"pack_hf_release: could not remove {path}: {e}", file=sys.stderr)
 
 
 def write(dest, name, version, folder, manifest, files, raw, created):
     entries = {e["path"]: e for e in manifest["files"]}
-    data = {rel: matches(folder, rel, entries[rel]) if rel in entries else (folder / rel).read_bytes()
-            for rel in files}
+    data = {}
+    for rel in files:
+        checkpoint()
+        data[rel] = matches(folder, rel, entries[rel]) if rel in entries else (folder / rel).read_bytes()
     if data["HF_RELEASE.json"] != raw:
         raise PackError(f"{folder}: HF_RELEASE.json changed while packing")
     zname = f"{name}-{version}-{manifest['commit'][:7]}.zip"
@@ -263,21 +330,30 @@ def write(dest, name, version, folder, manifest, files, raw, created):
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as z:
         for rel in files:
+            checkpoint()
             info = zipfile.ZipInfo(rel, date_time=DATE)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             z.writestr(info, data[rel])
     zbytes = buffer.getvalue()
     zsha = sha(zbytes)
+    checkpoint()
+    if dest.is_symlink() or resolved(dest) != dest:
+        raise PackError(f"{dest} changed while the zip was built")
     create(partial, zbytes, created)
     for copied in ("README.md", "HF_RELEASE.json"):
+        checkpoint()
         create(dest / copied, data[copied], created)
+    checkpoint()
     create(dest / "SHA256SUMS.txt", f"{zsha}  {zname}\n".encode("utf-8"), created)
+    checkpoint()
     read_back(partial, dest, data, zsha)
+    checkpoint()
     create(dest / zname, b"", created)  # claims the name, so the rename replaces only this run's file
     os.replace(partial, dest / zname)
     if sha((dest / zname).read_bytes()) != zsha:
         raise PackError(f"{zname}: changed after it was checked")
+    checkpoint()
     return dest / zname, zsha, len(files)
 
 
@@ -288,6 +364,7 @@ def read_back(zpath, dest, data, zsha):
         if sorted(z.namelist()) != sorted(data):
             raise PackError(f"{zpath.name}: the zip's file list differs from the folder")
         for rel, expected in data.items():
+            checkpoint()
             if z.read(rel) != expected:
                 raise PackError(f"{zpath.name}: {rel} differs from the folder")
     for copied in ("README.md", "HF_RELEASE.json"):
@@ -304,13 +381,8 @@ def main(argv):
     if len(argv) < 3:
         print(f"usage: {USAGE}", file=sys.stderr)
         return 2
-    previous = {}
-    for signum in SIGNALS:
-        if signum != signal.SIGINT:
-            try:
-                previous[signum] = signal.signal(signum, stop)
-            except (ValueError, OSError):  # not the main thread
-                pass
+    previous = catch_signals()
+    written = []
     try:
         specs = []
         for spec in argv[2:]:
@@ -324,14 +396,21 @@ def main(argv):
         for parts in specs:
             check(argv[1], *parts)
         for parts in specs:
+            checkpoint()
             path, zsha, count = pack(argv[1], *parts)
+            written.append(parts[0])
             print(f"{path}: {path.stat().st_size} bytes, {count} files, sha256 {zsha}")
+        checkpoint()
     except PackError as e:
         print(f"pack_hf_release: {e}", file=sys.stderr)
         return 1
     except Stopped as e:
-        print(f"pack_hf_release: stopped by signal {e.signum}; the release being written was removed",
-              file=sys.stderr)
+        if e.during:
+            where = f"while writing {e.during}; the files it had written were removed"
+        else:
+            where = "while no release was being written"
+        kept = f"; kept: {', '.join(written)}" if written else ""
+        print(f"pack_hf_release: stopped by signal {e.signum} {where}{kept}", file=sys.stderr)
         return 128 + e.signum
     finally:
         for signum, handler in previous.items():

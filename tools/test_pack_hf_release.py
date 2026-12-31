@@ -1,12 +1,83 @@
 """The Drive packer must refuse a folder that differs from its manifest."""
 import hashlib
 import json
+import os
+import signal
+import subprocess
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
 from unittest import TestCase, main
 
 import pack_hf_release as pack
+
+# The child process for the signal tests: argv is TOOLS MODE OUT FOLDER.
+CHILD = r"""
+import builtins, os, signal, sys, zipfile
+sys.path.insert(0, sys.argv[1])
+import pack_hf_release as pack
+
+mode, out, folder = sys.argv[2:5]
+me = os.getpid()
+real_read_back, real_pack, real_matches = pack.read_back, pack.pack, pack.matches
+reads = []
+
+def read_back_then(*signals):
+    def hook(*args):
+        real_read_back(*args)
+        for s in signals:
+            os.kill(me, s)
+    return hook
+
+def open_then(s):
+    def hook(*args, **kwargs):
+        f = builtins.open(*args, **kwargs)
+        os.kill(me, s)
+        return f
+    return hook
+
+if mode == "term-in-read-back":
+    pack.read_back = read_back_then(signal.SIGTERM)
+elif mode == "two-signals-together":
+    def hook(*args):
+        real_read_back(*args)
+        signal.pthread_sigmask(signal.SIG_BLOCK, [signal.SIGTERM, signal.SIGHUP])
+        os.kill(me, signal.SIGTERM)
+        os.kill(me, signal.SIGHUP)
+        signal.pthread_sigmask(signal.SIG_UNBLOCK, [signal.SIGTERM, signal.SIGHUP])
+    pack.read_back = hook
+elif mode == "term-just-after-open":
+    pack.open = open_then(signal.SIGTERM)
+elif mode == "int-just-after-open":
+    pack.open = open_then(signal.SIGINT)
+elif mode == "term-during-zip":
+    class Info(zipfile.ZipInfo):
+        made = 0
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            Info.made += 1
+            if Info.made == 2:
+                os.kill(me, signal.SIGTERM)
+    pack.zipfile.ZipInfo = Info
+elif mode == "term-in-check":
+    def hook(*args):
+        reads.append(1)
+        if len(reads) == 1:
+            os.kill(me, signal.SIGTERM)
+        return real_matches(*args)
+    pack.matches = hook
+elif mode == "hup-ignored":
+    signal.signal(signal.SIGHUP, signal.SIG_IGN)
+    pack.read_back = read_back_then(signal.SIGHUP)
+elif mode == "term-after-writing":
+    def hook(*args):
+        result = real_pack(*args)
+        os.kill(me, signal.SIGTERM)
+        return result
+    pack.pack = hook
+sys.exit(pack.main(["pack", out, "M:v1:" + folder]))
+"""
 
 
 def build(folder, files, name="M", commit="c0ffee1234"):
@@ -440,31 +511,112 @@ class Pack(TestCase):
             self.assertEqual([p.name for p in (t / "out" / "M").iterdir()], ["README.md"])
             self.assertEqual((t / "out" / "M" / "README.md").read_bytes(), b"not the packer's card")
 
-    def test_a_termination_signal_is_cleaned_up_with_its_exit_code(self):
-        import os
-        import signal
-        if not hasattr(signal, "SIGTERM") or os.name != "posix":
+    def run_child(self, mode, t):
+        """Run the packer's main() in a child Python, with one hook set by mode,
+        so that a signal the packer fails to catch can't end the test run."""
+        child = t / "child.py"
+        child.write_text(CHILD)
+        build(t / "M", {"README.md": b"# card\n", "a.py": b"x = 1\n"})
+        return subprocess.run([sys.executable, "-I", str(child), str(Path(pack.__file__).parent),
+                               mode, str(t / "deep" / "out"), str(t / "M")],
+                              capture_output=True, text=True, timeout=60)
+
+    def test_signals_are_cleaned_up_and_exit_with_their_code(self):
+        if os.name != "posix":
             self.skipTest("POSIX signals only")
-        real = pack.read_back
-        before = signal.getsignal(signal.SIGTERM)
+        for mode in ("term-in-read-back", "two-signals-together", "term-just-after-open",
+                     "term-during-zip", "term-in-check"):
+            with tempfile.TemporaryDirectory() as tmp:
+                t = Path(tmp)
+                r = self.run_child(mode, t)
+                # With two pending, the system may deliver either first; one is acted on.
+                codes = {signal.SIGTERM, signal.SIGHUP} if mode == "two-signals-together" else {signal.SIGTERM}
+                self.assertIn(r.returncode - 128, codes, (mode, r.stderr))
+                self.assertFalse((t / "deep").exists(), mode)
+                self.assertNotIn("Traceback", r.stderr, mode)
+                self.assertNotIn("ValueError", r.stderr, mode)
+                self.assertEqual(r.stderr.count("stopped by signal"), 1, mode)
 
-        def terminated(*args):
-            os.kill(os.getpid(), signal.SIGTERM)
-            for _ in range(1000):  # the handler runs between bytecodes
-                pass
-            raise AssertionError("the signal did not arrive")
+    def test_an_interrupt_just_after_open_is_cleaned_up_and_passed_on(self):
+        if os.name != "posix":
+            self.skipTest("POSIX signals only")
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            r = self.run_child("int-just-after-open", t)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("KeyboardInterrupt", r.stderr)
+            self.assertFalse((t / "deep").exists())
 
+    def test_an_ignored_hangup_stays_ignored(self):
+        if not hasattr(signal, "SIGHUP"):
+            self.skipTest("no SIGHUP here")
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            r = self.run_child("hup-ignored", t)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertTrue((t / "deep" / "out" / "M" / "M-v1-c0ffee1.zip").is_file())
+
+    def test_a_signal_after_the_last_release_keeps_it(self):
+        if os.name != "posix":
+            self.skipTest("POSIX signals only")
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            r = self.run_child("term-after-writing", t)
+            self.assertEqual(r.returncode, 128 + signal.SIGTERM, r.stderr)
+            self.assertIn("while no release was being written; kept: M", r.stderr)
+            self.assertTrue((t / "deep" / "out" / "M" / "M-v1-c0ffee1.zip").is_file())
+
+    def test_main_restores_the_signal_handlers(self):
+        before = {s: signal.getsignal(s) for s in pack.CAUGHT}
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
             build(t / "M", {"README.md": b"# card\n"})
-            pack.read_back = terminated
+            self.assertEqual(pack.main(["pack", str(t / "out"), f"M:v1:{t / 'M'}"]), 0)
+        self.assertEqual({s: signal.getsignal(s) for s in pack.CAUGHT}, before)
+
+    def test_infinite_numbers_and_folded_folders_are_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            good = (t / "M" / "HF_RELEASE.json").read_text()
+            for number in ("1e400", "-1e999"):
+                (t / "M" / "HF_RELEASE.json").write_text(good[:-1] + ', "extra": {"x": [%s]}}' % number)
+                with self.assertRaisesRegex(pack.PackError, "no readable HF_RELEASE.json", msg=number):
+                    pack.pack(t / "out", "M", "v1", t / "M")
+        for files in ({"\u015b.py": b"1\n", "\u017f\u0301.py": b"2\n"},
+                      {"a": b"1\n", "A/b.py": b"2\n"},
+                      {"x/1.py": b"1\n", "X/2.py": b"2\n"}):
+            with tempfile.TemporaryDirectory() as tmp:
+                t = Path(tmp)
+                build(t / "M", {"README.md": b"# card\n", **files})
+                with self.assertRaisesRegex(pack.PackError, "differ only in letter case or Unicode form"):
+                    pack.pack(t / "out", "M", "v1", t / "M")
+                self.assertFalse((t / "out").exists())
+
+    def test_a_destination_swapped_while_the_zip_is_built_is_refused(self):
+        real = pack.matches
+        calls = []
+
+        def swap_on_the_second_read(folder, path, entry):
+            calls.append(path)
+            if len(calls) == 3:  # the check reads two files; this is the write's first read
+                dest = t / "out" / "M"
+                dest.rmdir()
+                dest.symlink_to(elsewhere)
+            return real(folder, path, entry)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            elsewhere = t / "elsewhere"
+            elsewhere.mkdir()
+            build(t / "M", {"README.md": b"# card\n", "a.py": b"x\n"})
+            pack.matches = swap_on_the_second_read
             try:
-                code = pack.main(["pack", str(t / "deep" / "out"), f"M:v1:{t / 'M'}"])
+                with self.assertRaisesRegex(pack.PackError, "changed while the zip was built"):
+                    pack.pack(t / "out", "M", "v1", t / "M")
             finally:
-                pack.read_back = real
-            self.assertEqual(code, 128 + signal.SIGTERM)
-            self.assertFalse((t / "deep").exists())
-        self.assertEqual(signal.getsignal(signal.SIGTERM), before)
+                pack.matches = real
+            self.assertEqual(list(elsewhere.iterdir()), [])
 
     def test_the_full_output_path_is_printed(self):
         import contextlib
