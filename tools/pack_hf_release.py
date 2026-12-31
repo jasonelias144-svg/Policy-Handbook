@@ -347,10 +347,12 @@ def clean(private, made):
     folder that is no longer the real one. A Ctrl-C that lands while a folder
     is being removed is held, once: that step is tried again, the cleanup goes
     on, and the interrupt is passed on at the end. One that lands at another
-    moment of the cleanup, or a second one, stops it. Returns how many could
-    not be removed."""
+    moment of the cleanup, or a second one, stops it. The Ctrl-C or failure
+    the cleanup is for is not one of these: a removal that fails after it is
+    said and counted. Returns how many could not be removed."""
     failures = 0
     held = None
+    started_by = sys.exc_info()[1]  # the failure or Ctrl-C this cleanup is for: the context of every error raised here
     for step, paths in ((remove_private, private), (remove_made, made)):
         for path in paths:
             for _ in range(2):
@@ -362,7 +364,8 @@ def clean(private, made):
                         raise
                     held = e
                 except (OSError, PackError) as e:
-                    if isinstance(e.__context__, KeyboardInterrupt):  # rmtree on 3.11 and 3.12 can turn one into EBADF
+                    if isinstance(e.__context__, KeyboardInterrupt) and e.__context__ is not started_by:
+                        # a Ctrl-C during this step, which rmtree on 3.11 and 3.12 can turn into EBADF
                         if held is not None:
                             raise e.__context__ from None
                         held = e.__context__

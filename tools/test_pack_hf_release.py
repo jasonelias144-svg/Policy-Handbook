@@ -863,6 +863,19 @@ class Pack(TestCase):
             pack.pack(t / "out", "M", "v1", t / "M")
             self.assertEqual((t / "out" / "M").stat().st_mode & 0o7777, odd)
 
+    def test_an_empty_destination_that_differs_only_in_a_special_bit_gives_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            (t / "out" / "M").mkdir(parents=True)
+            want = self.new_folder_mode(t / "out") | 0o1000  # the sticky bit alone
+            os.chmod(t / "out" / "M", want)
+            if (t / "out" / "M").stat().st_mode & 0o7777 != want:
+                self.skipTest("this file system does not keep the sticky bit on a folder")
+            with contextlib.redirect_stdout(io.StringIO()):
+                pack.pack(t / "out", "M", "v1", t / "M")
+            self.assertEqual((t / "out" / "M").stat().st_mode & 0o7777, want)
+
     def test_a_setgid_out_is_inherited_as_a_new_folder_would(self):
         if not sys.platform.startswith("linux"):
             self.skipTest("Linux setgid folders only")
@@ -1247,6 +1260,113 @@ class Pack(TestCase):
             self.assertFalse((t / "deep").exists())
             self.assertNotIn("Bad file descriptor", err.getvalue())
             self.assertIn("read-back failed", err.getvalue())
+
+    def test_a_cleanup_failure_after_a_ctrl_c_is_said_not_taken_for_another(self):
+        # After a Ctrl-C, every error in the cleanup has that Ctrl-C as its context.
+        real_read_back, real_rmtree, real_remove_private = pack.read_back, pack.shutil.rmtree, pack.remove_private
+
+        def interrupted(*args):
+            real_read_back(*args)
+            raise KeyboardInterrupt  # the run's own Ctrl-C, during the write
+
+        calls = []
+
+        def rmtree_refused(path, *args, **kwargs):
+            calls.append(path)
+            raise OSError(errno.EIO, "Input/output error")
+
+        def remove_private_refused(path):
+            calls.append(path)
+            raise pack.PackError(f"{path} is no longer the folder this run made")
+
+        for patch, said in (({"rmtree": rmtree_refused}, "Input/output error"),
+                            ({"remove_private": remove_private_refused}, "is no longer the folder this run made")):
+            calls.clear()
+            with tempfile.TemporaryDirectory() as tmp:
+                t = Path(tmp)
+                build(t / "M", {"README.md": b"# card\n"})
+                err = io.StringIO()
+                pack.read_back = interrupted
+                pack.shutil.rmtree = patch.get("rmtree", real_rmtree)
+                pack.remove_private = patch.get("remove_private", real_remove_private)
+                try:
+                    with contextlib.redirect_stderr(err), self.assertRaises(KeyboardInterrupt):
+                        pack.main(["pack", str(t / "out"), f"M:v1:{t / 'M'}"])
+                finally:
+                    pack.read_back, pack.shutil.rmtree, pack.remove_private = real_read_back, real_rmtree, real_remove_private
+                self.assertEqual(len(calls), 1, said)  # not tried again as if a second Ctrl-C had landed
+                self.assertIn("could not remove", err.getvalue(), said)
+                self.assertIn(said, err.getvalue())
+                self.assertIn("interrupted", err.getvalue())
+                self.assertFalse((t / "out" / "M").exists())
+
+    def test_a_ctrl_c_that_rmtree_turns_into_ebadf_is_held_after_a_ctrl_c(self):
+        real_read_back, real_rmtree = pack.read_back, pack.shutil.rmtree
+        calls = []
+
+        def interrupted(*args):
+            real_read_back(*args)
+            raise KeyboardInterrupt  # the run's own Ctrl-C
+
+        def rmtree_ebadf_once(path, *args, **kwargs):
+            calls.append(path)
+            if len(calls) == 1:
+                try:
+                    raise KeyboardInterrupt  # a new Ctrl-C, during the cleanup
+                except KeyboardInterrupt:
+                    raise OSError(errno.EBADF, "Bad file descriptor")
+            return real_rmtree(path, *args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            err = io.StringIO()
+            pack.read_back, pack.shutil.rmtree = interrupted, rmtree_ebadf_once
+            try:
+                with contextlib.redirect_stderr(err), self.assertRaises(KeyboardInterrupt):
+                    pack.main(["pack", str(t / "deep" / "out"), f"M:v1:{t / 'M'}"])
+            finally:
+                pack.read_back, pack.shutil.rmtree = real_read_back, real_rmtree
+            self.assertEqual(len(calls), 2)  # held once: the step was tried again
+            self.assertFalse((t / "deep").exists())
+            self.assertNotIn("could not remove", err.getvalue())
+
+    def test_a_second_interrupt_that_rmtree_turns_into_ebadf_stops_the_cleanup(self):
+        real_read_back, real_rmtree, real_remove_made = pack.read_back, pack.shutil.rmtree, pack.remove_made
+        calls, later_steps = [], []
+
+        def fail(*args):
+            real_read_back(*args)
+            raise pack.PackError("read-back failed")
+
+        def rmtree(path, *args, **kwargs):
+            calls.append(path)
+            if len(calls) == 1:
+                raise KeyboardInterrupt  # the first Ctrl-C in the cleanup: held
+            try:
+                raise KeyboardInterrupt  # a second one, which rmtree turns into EBADF
+            except KeyboardInterrupt:
+                raise OSError(errno.EBADF, "Bad file descriptor")
+
+        def remove_made(path):
+            later_steps.append(path)
+            return real_remove_made(path)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            err = io.StringIO()
+            pack.read_back, pack.shutil.rmtree, pack.remove_made = fail, rmtree, remove_made
+            try:
+                with contextlib.redirect_stderr(err), self.assertRaises(KeyboardInterrupt) as raised:
+                    pack.pack(t / "out", "M", "v1", t / "M")
+            finally:
+                pack.read_back, pack.shutil.rmtree, pack.remove_made = real_read_back, real_rmtree, real_remove_made
+            self.assertIs(type(raised.exception), KeyboardInterrupt)  # the interrupt, not rmtree's OSError
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(later_steps, [])  # the cleanup stopped at the second interrupt
+            self.assertEqual(len(self.private_folders(t / "out")), 1)  # left, as after a SIGTERM
+            self.assertNotIn("Bad file descriptor", err.getvalue())
 
     def test_a_second_interrupt_in_a_later_step_stops_the_cleanup(self):
         real_read_back, real_rmtree, real_remove_made = pack.read_back, pack.shutil.rmtree, pack.remove_made
