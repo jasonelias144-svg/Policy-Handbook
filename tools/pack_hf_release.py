@@ -22,11 +22,11 @@ itself), each a regular file with the listed size and hash, the manifest
 repeats no key, holds no NaN or infinite number, lists README.md and lists
 each path once, as text that is valid UTF-8, with no two paths (or folders on
 their paths) that differ only in letter case or Unicode form, since they would
-collide on file systems that ignore case or Unicode form, such as those of
-macOS and Windows; with a whole-number size and a 64-character lowercase
+collide on file systems that ignore them (case on macOS and Windows, Unicode
+form on macOS); with a whole-number size and a 64-character lowercase
 SHA-256, its commit is a hexadecimal commit id (7 to 40 characters), and its
 name is NAME. It refuses symbolic links, empty folders and anything that is
-not a regular file, an OUT/NAME/ that is a symbolic link, a file or a folder
+not a regular file (HF_RELEASE.json is checked before it is read), an OUT/NAME/ that is a symbolic link, a file or a folder
 that already holds files, and an OUT inside FOLDER. OUT's own symbolic links
 are followed before `..` is applied, so OUT names the folder it really is; the
 paths it prints are those real paths.
@@ -46,12 +46,17 @@ arrives, and acted on at the next step: between files, before each file is
 written and between the checks. So a signal can't come between creating a file
 and recording it, or during the cleanup, and two signals together are acted on
 once. An interrupt is cleaned up and then passed on; SIGTERM and SIGHUP are
-cleaned up and stop it with exit code 128 plus the signal's number. A signal
-that is ignored when it starts (as SIGHUP is under nohup) stays ignored.
-Releases already written by the same run are kept. These guarantees assume
-nothing else writes into OUT/NAME/ while it runs: it checks again just before
-writing that OUT/NAME/ is still the real folder, and its cleanup removes
-nothing through a folder that has been swapped for a link.
+cleaned up and stop it with exit code 128 plus the signal's number. Files are
+compressed and read back in 4 MiB pieces, with a check between pieces, so a
+signal is acted on within seconds even for a large file. The same signal sent
+again (Ctrl-C pressed twice, or SIGTERM sent twice) ends the run at once, as
+the system would, without cleaning up: that is the way out of a step that
+never returns, such as a read from a stalled network folder. A signal that is
+ignored when it starts (as SIGHUP is under nohup) stays ignored. Releases
+already written by the same run are kept. These guarantees assume nothing else
+writes into OUT/NAME/ while it runs: it checks again just before writing that
+OUT/NAME/ is still the real folder, and its cleanup removes nothing through a
+folder that has been swapped for a link, at OUT/NAME/ or above it.
 """
 import hashlib
 import io
@@ -60,6 +65,7 @@ import math
 import os
 import re
 import signal
+import stat
 import sys
 import unicodedata
 import zipfile
@@ -67,6 +73,7 @@ import zlib
 from pathlib import Path
 
 DATE = (2026, 12, 31, 0, 0, 0)
+CHUNK = 4 * 1024 * 1024  # bytes compressed or read back between two checkpoints
 WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 COMMIT = re.compile(r"[0-9a-f]{7,40}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
@@ -91,7 +98,14 @@ received = []  # signals recorded since main() began
 
 
 def note(signum, frame):
-    """main()'s signal handler: record the signal and nothing else."""
+    """main()'s signal handler: record the signal and nothing else. The same
+    signal again ends the run at once, as the system would, without cleaning
+    up, for a step that never returns to a checkpoint."""
+    if signum in received:
+        if os.name == "posix":
+            signal.signal(signum, signal.SIG_DFL)
+            os.kill(os.getpid(), signum)
+        os._exit(128 + signum)
     received.append(signum)
 
 
@@ -117,6 +131,14 @@ def catch_signals():
         except (ValueError, OSError):  # not the main thread: leave signals alone
             pass
     return previous
+
+
+def say(message):
+    """Print to stderr; a closed terminal (EIO) or broken pipe does not stop the run."""
+    try:
+        print(f"pack_hf_release: {message}", file=sys.stderr)
+    except (OSError, ValueError):
+        pass
 
 
 def sha(data):
@@ -164,6 +186,12 @@ def resolved(path):
 
 def check_folder(folder, name):
     """Return (manifest, sorted file list, manifest bytes) if the folder matches its manifest."""
+    try:
+        mode = os.lstat(folder / "HF_RELEASE.json").st_mode
+    except OSError:
+        raise PackError(f"{folder}: no readable HF_RELEASE.json")
+    if not stat.S_ISREG(mode):
+        raise PackError(f"{folder}: HF_RELEASE.json is not a regular file")
     try:
         raw = (folder / "HF_RELEASE.json").read_bytes()
         manifest = parse_manifest(raw)
@@ -266,12 +294,13 @@ def pack(out, name, version, folder):
             raise PackError(f"{dest} changed after it was checked")
         return write(dest, name, version, folder, manifest, files, raw, created)
     except BaseException as e:
-        clean(made, created)
+        failures = clean(made, created)
         if isinstance(e, Stopped) and e.during is None:
-            e.during = name
+            e.during, e.left = name, failures
         if isinstance(e, PackError) or not isinstance(e, Exception):
             raise
-        raise PackError(f"{dest}: {type(e).__name__}: {e}; nothing kept") from e
+        kept = "some files could not be removed (see above)" if failures else "nothing kept"
+        raise PackError(f"{dest}: {type(e).__name__}: {e}; {kept}") from e
 
 
 def make_folders(dest, made):
@@ -301,20 +330,28 @@ def create(path, data, created):
 
 def clean(made, created):
     """Remove the files pack() created, then the folders it made if they are
-    empty. Nothing is removed through a folder that is no longer the real one."""
+    empty. Nothing is removed through a folder that is no longer the real one.
+    Returns how many could not be removed."""
+    failures = 0
     for path in reversed(created):
         try:
             if path.parent.is_symlink() or resolved(path.parent) != path.parent:
                 raise OSError(f"{path.parent} is no longer the folder it was written into")
             path.unlink(missing_ok=True)
         except (OSError, PackError) as e:
-            print(f"pack_hf_release: could not remove {path}: {e}", file=sys.stderr)
+            failures += 1
+            say(f"could not remove {path}: {e}")
     for path in made:
         try:
-            if path.is_dir() and not path.is_symlink():
-                path.rmdir()
-        except OSError as e:
-            print(f"pack_hf_release: could not remove {path}: {e}", file=sys.stderr)
+            if not path.exists() and not path.is_symlink():
+                continue
+            if path.is_symlink() or resolved(path) != path:
+                raise OSError(f"{path} is no longer the folder this run made")
+            path.rmdir()
+        except (OSError, PackError) as e:
+            failures += 1
+            say(f"could not remove {path}: {e}")
+    return failures
 
 
 def write(dest, name, version, folder, manifest, files, raw, created):
@@ -334,7 +371,12 @@ def write(dest, name, version, folder, manifest, files, raw, created):
             info = zipfile.ZipInfo(rel, date_time=DATE)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
-            z.writestr(info, data[rel])
+            info.file_size = len(data[rel])  # as writestr() sets it, so the zip is the same
+            view = memoryview(data[rel])
+            with z.open(info, "w") as member:
+                for at in range(0, len(view), CHUNK):
+                    checkpoint()
+                    member.write(view[at:at + CHUNK])
     zbytes = buffer.getvalue()
     zsha = sha(zbytes)
     checkpoint()
@@ -365,7 +407,17 @@ def read_back(zpath, dest, data, zsha):
             raise PackError(f"{zpath.name}: the zip's file list differs from the folder")
         for rel, expected in data.items():
             checkpoint()
-            if z.read(rel) != expected:
+            at = 0
+            with z.open(rel) as member:
+                while True:
+                    piece = member.read(CHUNK)
+                    if not piece:
+                        break
+                    checkpoint()
+                    if piece != expected[at:at + len(piece)]:
+                        raise PackError(f"{zpath.name}: {rel} differs from the folder")
+                    at += len(piece)
+            if at != len(expected):
                 raise PackError(f"{zpath.name}: {rel} differs from the folder")
     for copied in ("README.md", "HF_RELEASE.json"):
         if (dest / copied).read_bytes() != data[copied]:
@@ -391,30 +443,40 @@ def main(argv):
                 raise PackError(f"expected NAME:VERSION:FOLDER, got {spec!r}")
             specs.append(parts)
         names = [parts[0] for parts in specs]
-        if len(set(names)) != len(names):
-            raise PackError("each NAME may appear only once")
+        if len({fold(name) for name in names}) != len(names):
+            raise PackError("each NAME may appear only once (letter case and Unicode form aside)")
         for parts in specs:
             check(argv[1], *parts)
         for parts in specs:
             checkpoint()
             path, zsha, count = pack(argv[1], *parts)
             written.append(parts[0])
-            print(f"{path}: {path.stat().st_size} bytes, {count} files, sha256 {zsha}")
+            try:
+                print(f"{path}: {path.stat().st_size} bytes, {count} files, sha256 {zsha}")
+            except (OSError, ValueError):
+                pass
         checkpoint()
     except PackError as e:
-        print(f"pack_hf_release: {e}", file=sys.stderr)
+        say(e)
         return 1
     except Stopped as e:
-        if e.during:
+        if e.during and getattr(e, "left", 0):
+            where = f"while writing {e.during}; some of its files could not be removed (see above)"
+        elif e.during:
             where = f"while writing {e.during}; the files it had written were removed"
         else:
             where = "while no release was being written"
         kept = f"; kept: {', '.join(written)}" if written else ""
-        print(f"pack_hf_release: stopped by signal {e.signum} {where}{kept}", file=sys.stderr)
+        say(f"stopped by signal {e.signum} {where}{kept}")
         return 128 + e.signum
+    except KeyboardInterrupt:
+        say("interrupted" + (f"; kept: {', '.join(written)}" if written else ""))
+        raise
     finally:
-        for signum, handler in previous.items():
-            signal.signal(signum, handler)
+        received.clear()
+        sigint = getattr(signal, "SIGINT", None)
+        for signum in sorted(previous, key=lambda n: n == sigint):  # SIGINT last
+            signal.signal(signum, previous[signum])
     return 0
 
 

@@ -1,11 +1,13 @@
 """The Drive packer must refuse a folder that differs from its manifest."""
 import hashlib
+import io
 import json
 import os
 import signal
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 from pathlib import Path
 from unittest import TestCase, main
@@ -20,6 +22,8 @@ import pack_hf_release as pack
 
 mode, out, folder = sys.argv[2:5]
 me = os.getpid()
+if mode.startswith("int-"):
+    signal.signal(signal.SIGINT, signal.default_int_handler)  # live, even if the test runner ignores it
 real_read_back, real_pack, real_matches = pack.read_back, pack.pack, pack.matches
 reads = []
 
@@ -70,6 +74,23 @@ elif mode == "term-in-check":
 elif mode == "hup-ignored":
     signal.signal(signal.SIGHUP, signal.SIG_IGN)
     pack.read_back = read_back_then(signal.SIGHUP)
+elif mode == "term-mid-member":
+    pack.CHUNK = 1000
+    calls = []
+    real_checkpoint = pack.checkpoint
+    def counted():
+        calls.append(1)
+        if len(calls) == 20:  # inside big.bin's twenty pieces in the zip build
+            os.kill(me, signal.SIGTERM)
+        real_checkpoint()
+    pack.checkpoint = counted
+elif mode == "block-in-check":
+    import time
+    def hook(*args):
+        print("ready", flush=True)
+        time.sleep(60)
+        return real_matches(*args)
+    pack.matches = hook
 elif mode == "term-after-writing":
     def hook(*args):
         result = real_pack(*args)
@@ -511,15 +532,130 @@ class Pack(TestCase):
             self.assertEqual([p.name for p in (t / "out" / "M").iterdir()], ["README.md"])
             self.assertEqual((t / "out" / "M" / "README.md").read_bytes(), b"not the packer's card")
 
-    def run_child(self, mode, t):
-        """Run the packer's main() in a child Python, with one hook set by mode,
-        so that a signal the packer fails to catch can't end the test run."""
+    def child_args(self, mode, t, files=None):
         child = t / "child.py"
         child.write_text(CHILD)
-        build(t / "M", {"README.md": b"# card\n", "a.py": b"x = 1\n"})
-        return subprocess.run([sys.executable, "-I", str(child), str(Path(pack.__file__).parent),
-                               mode, str(t / "deep" / "out"), str(t / "M")],
-                              capture_output=True, text=True, timeout=60)
+        build(t / "M", files or {"README.md": b"# card\n", "a.py": b"x = 1\n"})
+        return [sys.executable, "-I", str(child), str(Path(pack.__file__).parent),
+                mode, str(t / "deep" / "out"), str(t / "M")]
+
+    def run_child(self, mode, t, files=None):
+        """Run the packer's main() in a child Python, with one hook set by mode,
+        so that a signal the packer fails to catch can't end the test run."""
+        return subprocess.run(self.child_args(mode, t, files), capture_output=True, text=True, timeout=60)
+
+    def test_a_signal_between_pieces_of_a_large_file_is_acted_on(self):
+        if os.name != "posix":
+            self.skipTest("POSIX signals only")
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            r = self.run_child("term-mid-member", t, {"README.md": b"# card\n", "big.bin": os.urandom(20000)})
+            self.assertEqual(r.returncode, 128 + signal.SIGTERM, r.stderr)
+            self.assertFalse((t / "deep").exists())
+            self.assertNotIn("Traceback", r.stderr)
+
+    def test_the_same_signal_twice_ends_a_step_that_blocks(self):
+        if os.name != "posix":
+            self.skipTest("POSIX signals only")
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            p = subprocess.Popen(self.child_args("block-in-check", t), stdout=subprocess.PIPE,
+                                 stderr=subprocess.PIPE, text=True)
+            try:
+                self.assertEqual(p.stdout.readline().strip(), "ready")
+                p.send_signal(signal.SIGTERM)
+                time.sleep(0.5)
+                self.assertIsNone(p.poll(), "one SIGTERM is only recorded while the step blocks")
+                p.send_signal(signal.SIGTERM)
+                self.assertEqual(p.wait(timeout=20), -signal.SIGTERM)
+            finally:
+                if p.poll() is None:
+                    p.kill()
+                p.communicate()
+            self.assertFalse((t / "deep").exists())
+
+    def test_a_fifo_manifest_is_refused_without_reading_it(self):
+        if not hasattr(os, "mkfifo"):
+            self.skipTest("no FIFOs here")
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            (t / "M").mkdir()
+            os.mkfifo(t / "M" / "HF_RELEASE.json")
+            r = subprocess.run([sys.executable, "-I", pack.__file__, str(t / "out"), f"M:v1:{t / 'M'}"],
+                               capture_output=True, text=True, timeout=20)
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("HF_RELEASE.json is not a regular file", r.stderr)
+            self.assertFalse((t / "out").exists())
+
+    def test_cleanup_removes_no_folder_through_a_swapped_parent(self):
+        real = pack.read_back
+
+        def swap_a_parent_then_fail(zpath, dest, *rest):
+            (t / "a").rename(t / "a-moved")
+            (t / "a").symlink_to(t / "victim")
+            raise pack.PackError("read-back failed")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            (t / "victim" / "b" / "M").mkdir(parents=True)
+            pack.read_back = swap_a_parent_then_fail
+            try:
+                with self.assertRaisesRegex(pack.PackError, "read-back failed"):
+                    pack.pack(t / "a" / "b", "M", "v1", t / "M")
+            finally:
+                pack.read_back = real
+            self.assertTrue((t / "victim" / "b" / "M").is_dir())
+
+    def test_cleanup_removes_no_file_through_a_swapped_folder(self):
+        real = pack.read_back
+
+        def swap_the_destination_then_fail(zpath, dest, *rest):
+            dest.rename(t / "moved")
+            dest.symlink_to(t / "victim")
+            raise pack.PackError("read-back failed")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            (t / "victim").mkdir()
+            (t / "victim" / "README.md").write_bytes(b"someone's own card")
+            pack.read_back = swap_the_destination_then_fail
+            try:
+                with self.assertRaisesRegex(pack.PackError, "read-back failed"):
+                    pack.pack(t / "out", "M", "v1", t / "M")
+            finally:
+                pack.read_back = real
+            self.assertEqual((t / "victim" / "README.md").read_bytes(), b"someone's own card")
+            self.assertEqual(sorted(p.name for p in (t / "victim").iterdir()), ["README.md"])
+
+    def test_pieces_give_the_same_zip_as_writestr(self):
+        real = pack.CHUNK
+        big = os.urandom(10000) + b"0123456789" * 1000
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n", "big.bin": big, "empty.txt": b""})
+            pack.CHUNK = 777
+            try:
+                zpath, _, _ = pack.pack(t / "out", "M", "v1", t / "M")
+            finally:
+                pack.CHUNK = real
+            buffer = io.BytesIO()
+            with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as z:
+                for rel in sorted(["HF_RELEASE.json", "README.md", "big.bin", "empty.txt"]):
+                    info = zipfile.ZipInfo(rel, date_time=pack.DATE)
+                    info.compress_type = zipfile.ZIP_DEFLATED
+                    info.external_attr = 0o644 << 16
+                    z.writestr(info, (t / "M" / rel).read_bytes())
+            self.assertEqual(zpath.read_bytes(), buffer.getvalue())
+
+    def test_names_that_differ_only_in_case_are_refused_before_writing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            build(t / "M", {"README.md": b"# card\n"})
+            build(t / "m", {"README.md": b"# card\n"}, name="m")
+            self.assertEqual(pack.main(["pack", str(t / "out"), f"M:v1:{t / 'M'}", f"m:v1:{t / 'm'}"]), 1)
+            self.assertFalse((t / "out").exists())
 
     def test_signals_are_cleaned_up_and_exit_with_their_code(self):
         if os.name != "posix":
