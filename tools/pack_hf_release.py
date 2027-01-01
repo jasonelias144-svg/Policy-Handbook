@@ -56,11 +56,13 @@ If anything fails while writing a release, for any reason, it removes the
 private folder, and any folders it made for OUT if they are still empty, and
 stops with exit code 1. An interrupt (Ctrl-C) is cleaned up the same way and
 then passed on: every folder is recorded before it is made, and an interrupt
-that lands while the cleanup is removing a folder is held, once, until the
-cleanup is done, unless that removal then fails. One that lands at another
-moment of a failure or of the cleanup (in a slow call that then fails, say,
-or before the cleanup's first removal) can stop the cleanup, which then
-leaves what a SIGTERM leaves. It catches no other
+that Python raises while the cleanup is removing a folder is held, once,
+until the cleanup is done: that removal is tried again, and if it fails again
+the failure is said and the cleanup still goes on. A second interrupt, or one
+raised at another moment of a failure or of the cleanup, can stop the
+cleanup, which then leaves what a SIGTERM leaves: one that lands in a slow
+removal that then fails is raised only as the failure is handled, say, and
+one can land before the cleanup's first removal. It catches no other
 signal: SIGTERM, SIGHUP or SIGKILL end it at once, as they
 would any program, including in a read or write stuck on a stalled network or
 FUSE folder wherever the system itself can end it (Ctrl-C can't, there, since
@@ -345,8 +347,9 @@ def clean(private, made):
     """Remove the private folder, whose files this run wrote, then the folders
     this run made for OUT if they are empty. Nothing is removed through a
     folder that is no longer the real one. A Ctrl-C that lands while a folder
-    is being removed is held, once: that step is tried again, the cleanup goes
-    on, and the interrupt is passed on at the end. One that lands at another
+    is being removed is held, once: that step is tried again (a failure then
+    is said and counted), the cleanup goes on, and the interrupt is passed on
+    at the end. One that lands at another
     moment of the cleanup, or a second one, stops it. The Ctrl-C or failure
     the cleanup is for is not one of these: a removal that fails after it is
     said and counted. Returns how many could not be removed."""
