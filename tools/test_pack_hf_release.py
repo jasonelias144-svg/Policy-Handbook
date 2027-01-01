@@ -1348,27 +1348,33 @@ class Pack(TestCase):
                 self.assertFalse((t / "deep").exists(), name)
                 self.assertIn("interrupted", err.getvalue())  # and the held Ctrl-C is passed on, not lost
 
-    def test_a_second_interrupt_after_the_runs_own_ctrl_c_stops_the_cleanup_quietly(self):
-        real_read_back, real_rmtree = pack.read_back, pack.shutil.rmtree
+    def test_a_second_interrupt_in_the_cleanup_after_the_runs_own_ctrl_c_stops_it_quietly(self):
+        real_read_back, real_rmtree, real_remove_made = pack.read_back, pack.shutil.rmtree, pack.remove_made
+        later_steps = []
 
         def interrupted(*args):
             real_read_back(*args)
-            raise KeyboardInterrupt
+            raise KeyboardInterrupt  # the run's own Ctrl-C
 
         def always_interrupted(path, *args, **kwargs):
-            raise KeyboardInterrupt
+            raise KeyboardInterrupt  # the first in the cleanup is held; the second stops it
+
+        def remove_made(path):
+            later_steps.append(path)
+            return real_remove_made(path)
 
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
             build(t / "M", {"README.md": b"# card\n"})
             err = io.StringIO()
-            pack.read_back, pack.shutil.rmtree = interrupted, always_interrupted
+            pack.read_back, pack.shutil.rmtree, pack.remove_made = interrupted, always_interrupted, remove_made
             try:
                 with contextlib.redirect_stderr(err), self.assertRaises(KeyboardInterrupt):
-                    pack.main(["pack", str(t / "out"), f"M:v1:{t / 'M'}"])
+                    pack.main(["pack", str(t / "deep" / "out"), f"M:v1:{t / 'M'}"])
             finally:
-                pack.read_back, pack.shutil.rmtree = real_read_back, real_rmtree
-            left = self.private_folders(t / "out")
+                pack.read_back, pack.shutil.rmtree, pack.remove_made = real_read_back, real_rmtree, real_remove_made
+            self.assertEqual(later_steps, [])  # the cleanup stopped before the folders made for OUT
+            left = self.private_folders(t / "deep" / "out")
             self.assertEqual(len(left), 1)  # left, as after a SIGTERM
             self.assertRegex(left[0].name, r"^\.M\.partial-[0-9a-f]{16}$")
             self.assertNotIn("KeyboardInterrupt", err.getvalue())  # an interrupt is not said as a failure
@@ -1591,6 +1597,50 @@ class Pack(TestCase):
                 self.assertEqual(list(dest.iterdir()), [], raised)
                 self.assertEqual(dest.stat().st_mode & 0o7777, odd, raised)
                 self.assertTrue((tmp_folder / "README.md").is_file(), raised)
+
+    def test_on_windows_a_ctrl_c_raised_as_a_failed_rename_is_handled_still_makes_the_folder_again(self):
+        # On Windows the rename is not interrupted: it fails, and Python raises the
+        # Ctrl-C only as that failure is handled, on entry to make_again or inside it.
+        real_name, real_rename, real_make_again, real_mkdir = pack.os.name, pack.os.rename, pack.make_again, pack.os.mkdir
+
+        def refuse(*args, **kwargs):
+            raise PermissionError(errno.EACCES, "Access is denied")
+
+        for where in ("on entry", "after the mkdir"):
+            calls = []
+
+            def make_again(*args, **kwargs):
+                calls.append(kwargs.get("again", False))
+                if where == "on entry" and len(calls) == 1:
+                    raise KeyboardInterrupt
+                return real_make_again(*args, **kwargs)
+
+            def mkdir_then_interrupted(path, *args, **kwargs):
+                real_mkdir(path, *args, **kwargs)
+                if len(calls) == 1:
+                    raise KeyboardInterrupt  # before the mode is set
+
+            with tempfile.TemporaryDirectory() as tmp:
+                t = Path(tmp)
+                tmp_folder, dest = t / "out" / ".M.partial-0123456789abcdef", t / "out" / "M"
+                tmp_folder.mkdir(parents=True)
+                (tmp_folder / "README.md").write_bytes(b"# card\n")
+                dest.mkdir()
+                odd = self.odd_mode(t / "out")
+                os.chmod(dest, odd)
+                pack.os.name, pack.os.rename, pack.make_again = "nt", refuse, make_again
+                if where == "after the mkdir":
+                    pack.os.mkdir = mkdir_then_interrupted
+                try:
+                    with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(KeyboardInterrupt):
+                        pack.publish(tmp_folder, dest)
+                finally:
+                    pack.os.name, pack.os.rename, pack.make_again, pack.os.mkdir = real_name, real_rename, real_make_again, real_mkdir
+                self.assertEqual(calls, [False, True], where)  # made again after the Ctrl-C
+                self.assertTrue(dest.is_dir(), where)
+                self.assertEqual(list(dest.iterdir()), [], where)
+                self.assertEqual(dest.stat().st_mode & 0o7777, odd, where)  # with its mode
+                self.assertTrue((tmp_folder / "README.md").is_file(), where)
 
     def test_on_windows_a_destination_that_cannot_be_made_again_is_said(self):
         real_name, real_rename, real_mkdir, real_chmod = pack.os.name, pack.os.rename, pack.os.mkdir, pack.os.chmod

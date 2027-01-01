@@ -47,8 +47,9 @@ symbolic link included, makes the rename fail and is left as it is. So
 OUT/NAME/ is either a complete, checked release or as it was before the run
 (missing, or an empty folder). On Windows, which renames only onto a missing
 name, an empty OUT/NAME/ is removed just before the rename and made again if
-the rename fails or is interrupted (a note says so if it can't be); a kill at
-that instant leaves it missing. A power cut is
+the rename fails or is interrupted, including by a Ctrl-C that lands in a
+rename that then fails (a note says so if it can't be); a second Ctrl-C, or a
+kill at that instant, can leave it missing or without its mode. A power cut is
 another matter: nothing is synced to disk. Packing needs up to about five
 times the release's size in memory.
 
@@ -57,8 +58,8 @@ private folder, and any folders it made for OUT if they are still empty, and
 stops with exit code 1. An interrupt (Ctrl-C) is cleaned up the same way and
 then passed on: every folder is recorded before it is made, and an interrupt
 that Python raises while the cleanup is removing a folder is held, once,
-until the cleanup is done: that removal is tried again, and if it fails again
-the failure is said and the cleanup still goes on. A second interrupt, or one
+until the cleanup is done: that removal is tried again, and if the retry
+fails the failure is said and the cleanup still goes on. A second interrupt, or one
 raised at another moment of a failure or of the cleanup, can stop the
 cleanup, which then leaves what a SIGTERM leaves: one that lands in a slow
 removal that then fails is raised only as the failure is handled, say, and
@@ -346,11 +347,12 @@ def remove_made(path):
 def clean(private, made):
     """Remove the private folder, whose files this run wrote, then the folders
     this run made for OUT if they are empty. Nothing is removed through a
-    folder that is no longer the real one. A Ctrl-C that lands while a folder
-    is being removed is held, once: that step is tried again (a failure then
-    is said and counted), the cleanup goes on, and the interrupt is passed on
-    at the end. One that lands at another
-    moment of the cleanup, or a second one, stops it. The Ctrl-C or failure
+    folder that is no longer the real one. A Ctrl-C that Python raises while
+    a folder is being removed is held, once: that step is tried again (if the
+    retry fails, that is said and counted), the cleanup goes on, and the
+    interrupt is passed on at the end. One that lands in a removal that then
+    fails (Python raises it only as the failure is handled), one at another
+    moment of the cleanup, or a second one, can stop it. The Ctrl-C or failure
     the cleanup is for is not one of these: a removal that fails after it is
     said and counted. Returns how many could not be removed."""
     failures = 0
@@ -477,7 +479,13 @@ def publish(tmp, dest):
         os.rename(tmp, dest)
     except BaseException as e:
         if removed:
-            make_again(dest, before)
+            try:
+                make_again(dest, before)
+            except KeyboardInterrupt:
+                # A Ctrl-C that lands in a rename that then fails is raised only as the failure
+                # is handled (on Windows, the only order): make the folder again all the same.
+                make_again(dest, before, again=True)
+                raise
         if not isinstance(e, OSError):
             raise
         if e.errno in (errno.ENOTEMPTY, errno.EEXIST, errno.ENOTDIR, errno.EISDIR):
@@ -486,12 +494,23 @@ def publish(tmp, dest):
         raise PackError(f"{dest}: can't be written ({e.strerror or e})")
 
 
-def make_again(dest, before):
-    """Make again, as far as possible, the empty folder publish() removed."""
+def empty_folder(path):
+    """Whether path is a real, empty folder; False if that can't be told."""
+    try:
+        return path.is_dir() and not path.is_symlink() and not any(path.iterdir())
+    except OSError:
+        return False
+
+
+def make_again(dest, before, again=False):
+    """Make again, as far as possible, the empty folder publish() removed.
+    Called again after a Ctrl-C, it gives the mode to an empty folder the first
+    call made but had not yet given it."""
     try:
         os.mkdir(dest)
     except FileExistsError:
-        return  # the rename went through, or something else is there now: leave it
+        if not (again and empty_folder(dest)):
+            return  # the rename went through, or something else is there now: leave it
     except OSError as e:
         say(f"{dest}: the empty folder that was there could not be made again ({e.strerror or e})")
         return
