@@ -503,9 +503,10 @@ def empty_folder(path):
 
 
 def make_again(dest, before, again=False):
-    """Make again, as far as possible, the empty folder publish() removed.
-    Called again after a Ctrl-C, it gives the mode to an empty folder the first
-    call made but had not yet given it."""
+    """Make again, as far as possible, the empty folder publish() removed, with
+    its mode. Called again after a Ctrl-C, it gives that mode to an empty
+    folder there that lacks it (one the first call made); a folder that
+    already has it, or anything else there, is left as it is."""
     try:
         os.mkdir(dest)
     except FileExistsError:
@@ -515,7 +516,9 @@ def make_again(dest, before, again=False):
         say(f"{dest}: the empty folder that was there could not be made again ({e.strerror or e})")
         return
     try:
-        os.chmod(dest, stat.S_IMODE(before.st_mode))
+        want = stat.S_IMODE(before.st_mode)
+        if stat.S_IMODE(os.stat(dest).st_mode) != want:
+            os.chmod(dest, want)
     except OSError as e:
         say(f"{dest}: made again, but its mode can't be set ({e.strerror or e})")
 

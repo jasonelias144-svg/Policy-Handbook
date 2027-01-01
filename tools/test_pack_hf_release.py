@@ -828,6 +828,7 @@ class Pack(TestCase):
                 else:
                     self.assertEqual(calls, [want])
                     self.assertIn("can't be given to the release", err.getvalue())  # the dropped bit is noticed and said
+                    self.assertIn(f"the system set {oct(dest_mode)}, not {oct(want)}", err.getvalue())
                     self.assertEqual((t / "out" / "M").stat().st_mode & 0o7777, dest_mode)
 
     def test_a_refused_mode_change_still_writes_the_release(self):
@@ -1642,6 +1643,72 @@ class Pack(TestCase):
                 self.assertEqual(dest.stat().st_mode & 0o7777, odd, where)  # with its mode
                 self.assertTrue((tmp_folder / "README.md").is_file(), where)
 
+    def test_on_windows_the_remake_after_a_ctrl_c_leaves_other_things_alone(self):
+        # The retry after a Ctrl-C gives the mode only to an empty folder that lacks it.
+        real = (pack.os.name, pack.os.rename, pack.make_again, pack.os.chmod, Path.rmdir, Path.iterdir)
+
+        def refuse(*args, **kwargs):
+            raise PermissionError(errno.EACCES, "Access is denied")
+
+        for case in ("rmdir refused", "can't be listed", "a file there", "a folder with a file there"):
+            calls, chmods = [], []
+
+            def make_again(*args, **kwargs):
+                calls.append(kwargs.get("again", False))
+                if len(calls) == 1:
+                    raise KeyboardInterrupt  # raised as the failure is handled
+                return real[2](*args, **kwargs)
+
+            def chmod(path, *args, **kwargs):
+                chmods.append(Path(path).name)
+                return real[3](path, *args, **kwargs)
+
+            def iterdir(path):
+                if path.name == "M":
+                    raise OSError(errno.EIO, "Input/output error")
+                return real[5](path)
+
+            def rmdir_then_file(path):
+                real[4](path)
+                path.write_bytes(b"someone's file\n")  # not this run's
+
+            def rmdir_then_folder(path):
+                real[4](path)
+                path.mkdir()
+                (path / "theirs.txt").write_bytes(b"someone's file\n")  # a folder that isn't empty, not this run's
+                real[3](path, 0o700 if usual & 0o777 != 0o700 else 0o750)  # a mode the remake would give it
+
+            with tempfile.TemporaryDirectory() as tmp:
+                t = Path(tmp)
+                tmp_folder, dest = t / "out" / ".M.partial-0123456789abcdef", t / "out" / "M"
+                tmp_folder.mkdir(parents=True)
+                dest.mkdir()
+                usual = dest.stat().st_mode & 0o7777
+                pack.os.name, pack.os.rename, pack.make_again, pack.os.chmod = "nt", refuse, make_again, chmod
+                if case == "rmdir refused":
+                    Path.rmdir = refuse  # the original OUT/M stays, as when it is open in another program
+                elif case == "can't be listed":
+                    Path.rmdir, Path.iterdir = refuse, iterdir
+                elif case == "a file there":
+                    Path.rmdir = rmdir_then_file
+                else:
+                    Path.rmdir = rmdir_then_folder
+                try:
+                    with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(KeyboardInterrupt):
+                        pack.publish(tmp_folder, dest)  # the Ctrl-C is passed on, not an OSError
+                finally:
+                    pack.os.name, pack.os.rename, pack.make_again, pack.os.chmod, Path.rmdir, Path.iterdir = real
+                self.assertEqual(calls, [False, True], case)
+                self.assertNotIn("M", chmods, case)  # nothing there is changed
+                if case == "a file there":
+                    self.assertEqual(dest.read_bytes(), b"someone's file\n")
+                elif case == "a folder with a file there":
+                    self.assertEqual((dest / "theirs.txt").read_bytes(), b"someone's file\n")
+                    self.assertNotEqual(dest.stat().st_mode & 0o7777, usual)  # its mode left as it is
+                else:
+                    self.assertTrue(dest.is_dir(), case)
+                    self.assertEqual(dest.stat().st_mode & 0o7777, usual, case)
+
     def test_on_windows_a_destination_that_cannot_be_made_again_is_said(self):
         real_name, real_rename, real_mkdir, real_chmod = pack.os.name, pack.os.rename, pack.os.mkdir, pack.os.chmod
 
@@ -1653,7 +1720,9 @@ class Pack(TestCase):
                 t = Path(tmp)
                 tmp_folder, dest = t / "out" / ".M.partial-0123456789abcdef", t / "out" / "M"
                 tmp_folder.mkdir(parents=True)
-                dest.mkdir()  # the mode a new folder gets, so publish() sets none before the rename
+                dest.mkdir()
+                if broken == "chmod":
+                    os.chmod(dest, self.odd_mode(t / "out"))  # a mode the remade folder must be given
                 err = io.StringIO()
                 pack.os.name, pack.os.rename = "nt", refuse
                 try:
